@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="armanBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#162A4C"/>
+      <stop offset="100%" stop-color="#0B162B"/>
+    </radialGradient>
+    <linearGradient id="armanSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#armanBg)"/>
+  <!-- Architectural A + G Building Monogram -->
+  <g transform="translate(0, -10)">
+    <!-- Architectural base line -->
+    <line x1="128" y1="316" x2="384" y2="316" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+    <!-- Left Tower / Geometric A -->
+    <path d="M148 316 L216 144 L268 278" fill="none" stroke="url(#armanSilver)" stroke-width="15" stroke-linecap="square" stroke-linejoin="miter"/>
+    <line x1="176" y1="252" x2="250" y2="252" stroke="#94A3B8" stroke-width="11" stroke-linecap="square"/>
+    <!-- Vertical architectural facade ribs inside A -->
+    <line x1="216" y1="184" x2="216" y2="252" stroke="#64748B" stroke-width="4"/>
+    <rect x="205" y="274" width="22" height="42" fill="#475569"/>
+    <!-- Right Interlocking Architectural G -->
+    <path d="M358 184 C344 156 320 144 292 144 C248 144 224 178 224 230 C224 282 248 316 296 316 C336 316 362 292 362 252 V232 H298" fill="none" stroke="#CBD5E1" stroke-width="15" stroke-linecap="square" stroke-linejoin="miter"/>
+    <!-- Subtle architectural accent bar -->
+    <rect x="348" y="232" width="14" height="84" fill="#94A3B8"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="256" y="372" text-anchor="middle" fill="#E2E8F0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="8">ARMAN GROUP</text>
+</svg>

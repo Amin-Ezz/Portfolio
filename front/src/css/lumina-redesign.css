@@ -192,68 +192,6 @@ body.lumina-showcase-page p {
   }
 }
 
-/* ==========================================================================
-   TOP NAVBAR PERSISTENCE & OVERRIDES (جلوگیری از به هم ریختن رنگ نوار بالا روی پس‌زمینه سفید)
-   ========================================================================== */
-
-body.lumina-showcase-page .nav-3d-slab,
-body.lumina-showcase-page .nav-3d-slab.is-dark {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.75) 0%,
-    rgba(255, 255, 255, 0.48) 45%,
-    rgba(255, 255, 255, 0.68) 100%
-  ) !important;
-  backdrop-filter: blur(18px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
-  border: 1px solid rgba(0, 0, 0, 0.1) !important;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.95) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.04) inset,
-    0 14px 38px -8px rgba(0, 0, 0, 0.08),
-    0 4px 12px -2px rgba(0, 0, 0, 0.04) !important;
-}
-
-body.lumina-showcase-page .nav-3d-slab .nav-link-item,
-body.lumina-showcase-page .nav-3d-slab.is-dark .nav-link-item {
-  color: #000000 !important;
-  font-weight: 700 !important;
-}
-
-body.lumina-showcase-page .nav-3d-slab .nav-link-item:hover,
-body.lumina-showcase-page .nav-3d-slab.is-dark .nav-link-item:hover {
-  color: #000000 !important;
-  background: rgba(0, 0, 0, 0.08) !important;
-}
-
-body.lumina-showcase-page .nav-3d-slab .logo-txt-main,
-body.lumina-showcase-page .nav-3d-slab.is-dark .logo-txt-main {
-  color: #000000 !important;
-}
-
-body.lumina-showcase-page .nav-3d-slab .nav-logo-img,
-body.lumina-showcase-page .nav-logo-img,
-body.lumina-showcase-page .nav-logo:hover .nav-logo-img {
-  filter: brightness(0) contrast(1.2) !important;
-  opacity: 1 !important;
-}
-
-body.lumina-showcase-page .nav-3d-slab.is-dark .nav-logo-img {
-  filter: brightness(1) contrast(1.1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.45)) !important;
-  opacity: 1 !important;
-}
-
-body.lumina-showcase-page .nav-3d-slab .nav-slab-cta,
-body.lumina-showcase-page .nav-3d-slab.is-dark .nav-slab-cta {
-  background: #050505 !important;
-  color: #FFFFFF !important;
-}
-
-body.lumina-showcase-page .nav-3d-slab .mobile-nav-toggle span,
-body.lumina-showcase-page .nav-3d-slab.is-dark .mobile-nav-toggle span {
-  background-color: #000000 !important;
-}
-
 .lumina-breadcrumbs {
   display: flex;
   align-items: center;

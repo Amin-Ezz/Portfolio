@@ -1,0 +1,251 @@
+/* ==========================================================================
+   PORTFOLIO FOOTER (دسترسی سریع، لوگو و اطلاعات تماس)
+   ========================================================================== */
+.portfolio-footer {
+  background-color: #050507;
+  background-image:
+    radial-gradient(ellipse 55% 60% at 50% 0%, rgba(161, 161, 170, 0.08) 0%, transparent 72%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #F4F4F5;
+  padding: clamp(3.25rem, 6vw, 4.75rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  direction: rtl;
+  font-family: var(--font-vazir);
+}
+
+.pf-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
+}
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.25rem, 4vw, 3rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pf-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pf-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.pf-logo-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.pf-brand-name {
+  font-family: var(--font-syne, 'Inter', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+}
+
+.pf-brand-sub {
+  font-weight: 600;
+  color: #A1A1AA;
+}
+
+.pf-brand-bio {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: rgba(244, 244, 245, 0.62);
+  max-width: 360px;
+  margin: 0;
+}
+
+.pf-col-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0 0 1.1rem;
+}
+
+.pf-links-list,
+.pf-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.pf-link {
+  font-size: 0.92rem;
+  color: rgba(244, 244, 245, 0.68);
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: inline-block;
+}
+
+.pf-link:hover {
+  color: #FFFFFF;
+  transform: translateX(-4px);
+}
+
+.pf-contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.pf-contact-label {
+  color: rgba(244, 244, 245, 0.5);
+}
+
+.pf-contact-val {
+  color: #F4F4F5;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a.pf-contact-val:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.pf-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.25rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #09090B;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.pf-resume-btn:hover {
+  background: #E4E4E7;
+  transform: translateY(-2px);
+}
+
+.pf-giant-wordmark-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: ltr;
+  margin-top: clamp(2rem, 4.5vw, 3.25rem);
+  overflow: hidden;
+  user-select: none;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.pf-giant-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: ltr;
+  width: 100%;
+}
+
+.pf-char {
+  display: inline-block;
+  font-family: var(--font-syne, 'Inter', system-ui, -apple-system, sans-serif);
+  font-size: clamp(3.8rem, 15.2vw, 13.2rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(161, 161, 170, 0.08) 62%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  will-change: transform, opacity;
+}
+
+.pf-giant-wordmark-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  -webkit-mask-image: radial-gradient(
+    circle 195px at var(--mx, -999px) var(--my, -999px),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.55) 42%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    circle 195px at var(--mx, -999px) var(--my, -999px),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.55) 42%,
+    transparent 78%
+  );
+}
+
+.pf-giant-wordmark-wrap:hover .pf-giant-wordmark-glow {
+  opacity: 1;
+}
+
+.pf-giant-wordmark-glow .pf-char {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(228, 228, 231, 0.72) 65%,
+    rgba(161, 161, 170, 0.28) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pf-char-space {
+  width: clamp(1.4rem, 4.5vw, 3.8rem);
+}
+
+.pf-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  padding-inline-end: 3.75rem;
+}
+
+.pf-copyright {
+  font-size: 0.85rem;
+  color: rgba(244, 244, 245, 0.48);
+  margin: 0;
+}
+
+.pf-tagline {
+  font-size: 0.85rem;
+  color: rgba(244, 244, 245, 0.56);
+}
+
+@media (max-width: 900px) {
+  .pf-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+

@@ -1,564 +1,784 @@
 /* ==========================================================================
-   Editorial Transition Bridge — Darkened Canvas with Static Black Halos
-   Centered Headline & Text + Left-Side Interactive Transformation Path
+   Brands-to-Projects Editorial Bridge — گذر به پروژه‌ها و بخش‌های بعدی
+   Matches .brands-section Black & Gray Halo Background + Top/Bottom Rules
+   ========================================================================== */
+
+.brands-projects-bridge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #050506;
+  background-image:
+    radial-gradient(ellipse 52% 48% at 18% 52%, rgba(161, 161, 170, 0.12) 0%, rgba(113, 113, 122, 0.035) 48%, transparent 74%),
+    radial-gradient(ellipse 48% 52% at 82% 50%, rgba(180, 180, 190, 0.10) 0%, rgba(113, 113, 122, 0.03) 46%, transparent 72%);
+  padding-top: clamp(6rem, 10.5vh, 8.5rem);
+  padding-bottom: clamp(6rem, 10.5vh, 8.5rem);
+  overflow: hidden;
+  color: #F4F4F5;
+  direction: rtl;
+  text-align: center;
+}
+
+/* Inset horizontal divider lines above and below the content */
+.brands-projects-bridge::before,
+.brands-projects-bridge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1080px, 86vw);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.brands-projects-bridge::before {
+  top: clamp(2.1rem, 4vh, 3.25rem);
+}
+
+.brands-projects-bridge::after {
+  bottom: clamp(2.1rem, 4vh, 3.25rem);
+}
+
+/* ==========================================================================
+   Projects-to-Services Editorial Bridge — گذر از پروژه‌ها به راه‌های همکاری
+   Centered Editorial Copy + Collaboration Handshake Visual Beside It
+   ========================================================================== */
+
+.projects-services-bridge {
+  position: relative;
+  margin-top: -2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0B0B0F;
+  background-image:
+    radial-gradient(ellipse 52% 48% at 22% 45%, rgba(161, 161, 170, 0.11) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 50% at 80% 60%, rgba(113, 113, 122, 0.09) 0%, transparent 72%);
+  padding-top: clamp(4.5rem, 8vh, 6.75rem);
+  padding-bottom: clamp(4.5rem, 8vh, 6.75rem);
+  overflow: hidden;
+  color: #F4F4F5;
+  direction: rtl;
+  border-top: none;
+  border-bottom: none;
+}
+
+.projects-services-bridge::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  inset-inline: 0;
+  height: 140px;
+  background: linear-gradient(180deg, #060608 0%, #060608 14%, rgba(11, 11, 15, 0) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ps-bridge-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+}
+
+.ps-bridge-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  gap: 1.15rem;
+}
+
+.ps-bridge-headline {
+  font-family: var(--font-vazir);
+  font-size: clamp(1.7rem, 3.1vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.ps-bridge-headline-accent {
+  color: #A1A1AA;
+}
+
+.ps-bridge-copy {
+  font-family: var(--font-vazir);
+  font-size: clamp(0.95rem, 1.2vw, 1.06rem);
+  line-height: 1.95;
+  color: rgba(244, 244, 245, 0.72);
+  max-width: 520px;
+  margin: 0;
+}
+
+.ps-bridge-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps-studio-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #E8EAEE;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  direction: ltr;
+  user-select: none;
+}
+
+.ps-studio-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.ps-studio-brand-patch {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 24%;
+  height: 19%;
+  background: linear-gradient(135deg, #D9DCE2 0%, #E4E6EB 58%, #ECEEF2 100%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 95% at 15% 88%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 95% 95% at 15% 88%, #000 66%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ps-studio-brand {
+  position: absolute;
+  left: 4.5%;
+  bottom: 6%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  z-index: 5;
+}
+
+.ps-studio-brand-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+.ps-studio-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.ps-studio-brand-main {
+  font-family: var(--font-syne, 'Inter', sans-serif);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #111113;
+}
+
+.ps-studio-brand-sub {
+  font-family: var(--font-syne, 'Inter', sans-serif);
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #52525B;
+}
+
+@media (max-width: 860px) {
+  .ps-bridge-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .ps-bridge-text {
+    align-items: center;
+    text-align: center;
+  }
+
+  .ps-studio-card {
+    max-width: 420px;
+  }
+}
+
+.bridge-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.bridge-headline {
+  font-family: var(--font-vazir);
+  font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.bridge-headline-muted {
+  color: #A1A1AA;
+}
+
+.bridge-copy {
+  font-family: var(--font-vazir);
+  font-size: clamp(0.98rem, 1.35vw, 1.14rem);
+  font-weight: 400;
+  line-height: 2;
+  color: #787883;
+  max-width: 800px;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.bridge-copy-highlight {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.bridge-copy-hook {
+  display: block;
+  margin-top: 0.65rem;
+}
+
+/* ==========================================================================
+   Professional Experience Section — تجربیات حرفه‌ای
+   Dark-Gray Canvas (#191920) with Black Halos & Crisp White Design Accents
+   GSAP ScrollTrigger Scrubbed Timeline Rail + One-by-One Active Illumination
    ========================================================================== */
 
 .transition-section {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Checkered Grid Canvas identical to Services & Collaboration section («راه‌های همکاری با من») */
-  background-color: #FFFFFF;
+  background-color: #191920;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.035) 0%, transparent 70%);
-  background-size: 72px 72px, 72px 72px, 100% 100%;
-  padding-top: clamp(5rem, 9vh, 8rem);
-  padding-bottom: clamp(5rem, 9vh, 8rem);
+    radial-gradient(ellipse 48% 42% at 12% 32%, rgba(0, 0, 0, 0.72) 0%, rgba(5, 5, 8, 0.32) 48%, transparent 74%),
+    radial-gradient(ellipse 46% 46% at 88% 64%, rgba(0, 0, 0, 0.68) 0%, rgba(5, 5, 8, 0.28) 48%, transparent 74%),
+    radial-gradient(ellipse 52% 40% at 50% 94%, rgba(0, 0, 0, 0.56) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 38% at 82% 24%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  padding-top: clamp(6rem, 10vh, 8.5rem);
+  padding-bottom: clamp(5.5rem, 9vh, 8.5rem);
   box-sizing: border-box;
   overflow: hidden;
-  color: #0A0A0A;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-@media (max-width: 860px) {
-  .transition-section {
-    background-image:
-      linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.035) 0%, transparent 70%);
-    background-size: 54px 54px, 54px 54px, 100% 100%;
-  }
-}
-
-.transition-section::before,
-.transition-section::after,
-.transition-bottom-shadow {
-  display: none !important;
-}
-
-.transition-container {
-  position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ==========================================================================
-   Centered Headline & Content (کاملاً در وسط صفحه)
-   ========================================================================== */
-.transition-content {
-  max-width: 820px;
-  width: 100%;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  z-index: 2;
-  padding-inline: 1.5rem;
-}
-
-.transition-marker {
-  display: none;
-}
-
-.transition-headline {
-  font-family: var(--font-vazir);
-  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
-  font-weight: 900;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: #0A0A0A;
-  margin-bottom: clamp(1.4rem, 2.5vh, 2rem);
-  white-space: nowrap;
-  max-width: 100%;
-}
-
-/* "مسیر روشن" rendered in gray (طوسی) while the rest of the headline stays ink */
-.transition-headline-muted {
-  color: #71717A;
-}
-
-@media (max-width: 860px) {
-  .transition-headline {
-    white-space: nowrap !important;
-    font-size: clamp(1.02rem, 4.2vw, 1.6rem) !important;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.85rem;
-  }
-}
-
-.transition-lede {
-  font-family: var(--font-vazir);
-  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
-  font-weight: 400;
-  color: #52525B;
-  line-height: 2.15;
-  max-width: 780px;
-  margin-bottom: clamp(2.5rem, 4.5vh, 3.75rem);
-}
-
-/* ==========================================================================
-   Left-Side Pathway Component (سمت چپ صفحه)
-   Top: Confused -> Middle: Winding Track with Traveling Dot -> Bottom: Lit Lightbulb
-   ========================================================================== */
-.transition-side-journey {
-  position: absolute;
-  left: max(1.5rem, calc(50% - 410px - 145px));
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  z-index: 10;
-  width: 130px;
-  pointer-events: auto;
-  /* The page is RTL, but flex-start/flex-end must track the SVG's own left-to-right
-     coordinate system so each node lands on its endpoint. Labels restore RTL. */
-  direction: ltr;
-}
-
-/* 1. Start Node: Confused Person — centered exactly ON the path's first point */
-.side-journey-start {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  align-self: flex-start;
-  text-align: center;
-  width: 64px;
-}
-
-.side-journey-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: #FAFAFA;
-  border: 1.5px solid rgba(0, 0, 0, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
-  overflow: hidden;
-  /* Pull the circle down so its center lands on the track's y=0 point */
-  margin-bottom: -32px;
-}
-
-.side-journey-avatar:hover {
-  transform: scale(1.08);
-}
-
-.side-journey-avatar img {
-  max-width: 82%;
-  max-height: 82%;
-  object-fit: contain;
-}
-
-.side-journey-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #71717A;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  transition: all 0.3s ease;
+  color: #F4F4F5;
   direction: rtl;
-  unicode-bidi: isolate;
 }
 
-.side-journey-start .side-journey-label {
-  margin-bottom: 0.4rem;
-}
-
-.side-journey-end .side-journey-label {
-  margin-top: 0.4rem;
-}
-
-/* 2. Middle SVG Track (Directly connected to the icons) */
-.side-journey-track {
-  width: 130px;
-  height: 220px;
-  position: relative;
+/* Seamless black halo bridging the black Skills section into this dark-gray section */
+.transition-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: clamp(130px, 16vw, 220px);
+  background:
+    linear-gradient(
+      to bottom,
+      #060608 0%,
+      rgba(6, 6, 8, 0.92) 30%,
+      rgba(12, 12, 16, 0.56) 64%,
+      rgba(25, 25, 32, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 78% 100% at 50% 0%,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(5, 5, 6, 0.36) 55%,
+      transparent 100%
+    );
+  pointer-events: none;
   z-index: 1;
-  display: block;
-  margin: 0;
 }
 
-.side-journey-svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+/* Seamless black halo bridging Experience into the About section */
+.transition-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: clamp(95px, 12vw, 155px);
+  background:
+    linear-gradient(
+      to top,
+      #000000 0%,
+      rgba(3, 3, 4, 0.72) 40%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 80% 100% at 50% 100%,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(5, 5, 6, 0.4) 55%,
+      transparent 100%
+    );
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* 3. End Node: Lightbulb — centered exactly ON the path's last point */
-.side-journey-end {
+.experience-container {
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 1060px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* --------------------------------------------------------------------------
+   Section Header (Layered Geometric Watermark Behind Persian Title)
+   -------------------------------------------------------------------------- */
+.experience-header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  align-self: flex-end;
   text-align: center;
-  width: 64px;
+  margin-bottom: clamp(3rem, 5.5vw, 4.5rem);
+  padding-top: clamp(1.2rem, 2.4vw, 2rem);
 }
 
-.side-bulb-wrap {
+.experience-title-stack {
   position: relative;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: #FAFAFA;
-  border: 1.5px solid rgba(0, 0, 0, 0.12);
-  display: flex;
+  display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #71717A;
-  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: default;
-  /* Pull the circle up so its center lands on the track's y=220 point */
-  margin-top: -32px;
+  isolation: isolate;
+  margin-bottom: 1.1rem;
 }
 
-.bulb-halo {
+.experience-bg-title {
   position: absolute;
-  inset: -18px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.6) 0%, rgba(251, 191, 36, 0.25) 50%, transparent 75%);
-  filter: blur(12px);
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -76%);
+  z-index: 0;
+  font-family: 'Exo 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(2.4rem, 6.4vw, 5.1rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  direction: ltr;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 244, 245, 0.3) 0%,
+    rgba(161, 161, 170, 0.12) 58%,
+    rgba(113, 113, 122, 0.02) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
   pointer-events: none;
 }
 
-.side-bulb-icon {
-  color: #71717A;
-  transition: all 0.5s ease;
+.experience-headline {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-vazir);
+  font-size: clamp(1.9rem, 3.9vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
 }
 
-.bulb-ray {
-  opacity: 0;
-  transition: opacity 0.5s ease;
+.experience-headline-muted {
+  color: #A1A1AA;
 }
 
-/* 4. Illuminated State (هنگامی که نقطه به آخر مسیر می‌رسد و روشن می‌شود) */
-.side-journey-end.is-illuminated .side-bulb-wrap {
-  background: #FFFBEB;
-  border-color: #F59E0B;
-  box-shadow: 0 0 25px rgba(251, 191, 36, 0.55), 0 0 60px rgba(251, 191, 36, 0.28);
-  transform: scale(1.1);
+.experience-lede {
+  font-family: var(--font-vazir);
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  font-weight: 400;
+  color: rgba(244, 244, 245, 0.76);
+  line-height: 1.95;
+  max-width: 680px;
+  margin: 0;
 }
 
-.side-journey-end.is-illuminated .bulb-halo {
+/* --------------------------------------------------------------------------
+   Alternating S-Curve Roadmap with Lightweight GSAP Scroll Illumination
+   -------------------------------------------------------------------------- */
+.experience-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 3.75rem);
+  max-width: 960px;
+  margin-inline: auto;
+  padding-block: 1rem;
+}
+
+.experience-curve-svg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.experience-curve-fill {
+  will-change: stroke-dashoffset;
+}
+
+/* Each step sits in a 3-column grid: Content | Center Checkpoint | Icon Squircle */
+.experience-item {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 84px 1fr;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+  opacity: 0.34;
+  transition: opacity 0.4s ease;
+}
+
+.experience-item.is-active {
   opacity: 1;
-  transform: scale(1.35);
 }
 
-.side-journey-end.is-illuminated .side-bulb-icon {
-  color: #D97706;
-  fill: #FDE68A;
-  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.85));
+/* Odd items: Content right (col 1), Node center (col 2), Icon left (col 3) */
+.experience-item.is-odd .experience-content {
+  grid-column: 1;
+  text-align: right;
+  align-items: flex-start;
 }
 
-.side-journey-end.is-illuminated .bulb-ray {
-  opacity: 1;
-  stroke: #D97706;
-  filter: drop-shadow(0 0 4px #F59E0B);
+.experience-item.is-odd .experience-node-col {
+  grid-column: 2;
 }
 
-.side-journey-end.is-illuminated .end-dot {
-  background: #F59E0B;
-  box-shadow: 0 0 10px #F59E0B;
+.experience-item.is-odd .experience-icon-col {
+  grid-column: 3;
+  justify-content: flex-start;
 }
 
-.side-journey-end.is-illuminated .side-journey-label {
-  color: #B45309;
-  font-weight: 800;
-  text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+/* Even items: Icon right (col 1), Node center (col 2), Content left (col 3) */
+.experience-item.is-even .experience-icon-col {
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: flex-end;
 }
 
-/* Responsive Handling */
-@media (max-width: 1100px) {
-  .transition-side-journey {
-    left: 1rem;
-    transform: translateY(-50%) scale(0.9);
-  }
+.experience-item.is-even .experience-node-col {
+  grid-column: 2;
+  grid-row: 1;
 }
 
-@media (max-width: 860px) {
-  .transition-section {
-    min-height: 100vh !important;
-    min-height: 100svh !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding-top: clamp(2rem, 5vh, 3.5rem);
-    padding-bottom: clamp(2rem, 5vh, 3.5rem);
-    box-sizing: border-box;
-    overflow: hidden;
-  }
-
-  .transition-container {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(0.75rem, 2.5vw, 1.5rem);
-    padding-inline: clamp(0.85rem, 3vw, 1.5rem);
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .transition-side-journey {
-    position: relative;
-    left: auto;
-    top: auto;
-    margin: 0;
-    width: 130px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    direction: ltr;
-    transform: scale(0.68);
-    transform-origin: center center;
-    margin-inline: -16px;
-    pointer-events: auto;
-  }
-
-  .side-journey-track {
-    display: block !important;
-    width: 130px !important;
-    height: 220px !important;
-    position: relative;
-    z-index: 1;
-    margin: 0 !important;
-  }
-
-  .side-journey-svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .side-journey-start {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    align-self: flex-start !important;
-    text-align: center;
-    width: 64px !important;
-  }
-
-  .side-journey-end {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    align-self: flex-end !important;
-    text-align: center;
-    width: 64px !important;
-  }
-
-  .side-journey-avatar {
-    width: 64px !important;
-    height: 64px !important;
-    border-radius: 50%;
-    background: #FAFAFA;
-    border: 1.5px solid rgba(0, 0, 0, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
-    overflow: hidden;
-    margin-bottom: -32px !important;
-  }
-
-  .side-journey-avatar img {
-    max-width: 82% !important;
-    max-height: 82% !important;
-    width: auto !important;
-    height: auto !important;
-    object-fit: contain;
-  }
-
-  .side-bulb-wrap {
-    width: 64px !important;
-    height: 64px !important;
-    border-radius: 50%;
-    background: #FAFAFA;
-    border: 1.5px solid rgba(0, 0, 0, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #71717A;
-    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
-    margin-top: -32px !important;
-  }
-
-  .side-bulb-icon {
-    width: 32px !important;
-    height: 32px !important;
-  }
-
-  .side-journey-label {
-    font-size: 0.72rem !important;
-    font-weight: 700;
-    color: #71717A;
-    white-space: nowrap;
-    direction: rtl;
-    unicode-bidi: isolate;
-  }
-
-  .side-journey-start .side-journey-label {
-    margin-bottom: 0.4rem !important;
-  }
-
-  .side-journey-end .side-journey-label {
-    margin-top: 0.4rem !important;
-  }
-
-  .transition-content {
-    flex: 1;
-    min-width: 0;
-    padding-inline: 0.25rem;
-    text-align: right;
-    align-items: flex-start;
-  }
-
-  .transition-headline {
-    white-space: normal !important;
-    font-size: clamp(1.2rem, 4.4vw, 1.7rem) !important;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.65rem;
-    max-width: 100%;
-  }
-
-  .transition-lede {
-    text-align: right;
-    font-size: clamp(0.8rem, 2.7vw, 0.94rem);
-    line-height: 1.85;
-    margin-bottom: 1.15rem;
-    max-width: 100%;
-    color: #52525B;
-  }
-
-  .transition-cta-wrap {
-    align-self: flex-start;
-    margin-top: 0;
-  }
-
-  .transition-cta {
-    font-size: 0.95rem;
-  }
+.experience-item.is-even .experience-content {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: right;
+  align-items: flex-start;
 }
 
-@media (max-width: 480px) {
-  .transition-side-journey {
-    transform: scale(0.62);
-    margin-inline: -20px;
-  }
-
-  .transition-headline {
-    font-size: clamp(1.15rem, 5vw, 1.45rem) !important;
-  }
-
-  .transition-lede {
-    font-size: 0.82rem;
-    line-height: 1.8;
-  }
+.experience-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
 }
 
-@media (max-width: 360px) {
-  .transition-side-journey {
-    transform: scale(0.56);
-    margin-inline: -24px;
-  }
-
-  .transition-headline {
-    font-size: 1.1rem !important;
-  }
-
-  .transition-lede {
-    font-size: 0.78rem;
-    line-height: 1.75;
-  }
+.experience-step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
 }
 
-/* ==========================================================================
-   Transition CTA Link
-   ========================================================================== */
-.transition-cta-wrap {
-  display: inline-block;
-  margin-top: 0.5rem;
+.experience-index {
+  font-family: var(--font-vazir);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.25);
+  transition: color 0.35s ease;
+}
+
+.experience-item.is-active .experience-index {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.experience-role {
+  font-family: var(--font-vazir);
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.experience-summary {
+  font-family: var(--font-vazir);
+  font-size: clamp(0.88rem, 1vw, 0.96rem);
+  color: rgba(244, 244, 245, 0.72);
+  line-height: 1.85;
+  margin: 0;
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.experience-tag {
+  font-family: 'Exo 2', var(--font-vazir), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #D4D4D8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.18rem 0.52rem;
+  direction: ltr;
+  transition: border-color 0.35s ease, color 0.35s ease;
+}
+
+.experience-item.is-active .experience-tag {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Center Checkmark Checkpoint Node */
+.experience-node-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.experience-node {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1B1B20;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.experience-item.is-active .experience-node {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #09090B;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+}
+
+/* Opposite Icon Squircle */
+.experience-icon-col {
+  display: flex;
+  align-items: center;
+}
+
+.experience-icon-box {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.experience-item.is-active .experience-icon-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Footer Action Links
+   -------------------------------------------------------------------------- */
+.experience-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem 1.85rem;
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
 }
 
 .transition-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.65rem;
+  min-height: 44px;
   font-family: var(--font-vazir);
-  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
-  font-weight: 700;
-  color: #0A0A0A;
-  padding-bottom: 0.45rem;
+  font-size: clamp(0.96rem, 1.2vw, 1.08rem);
+  font-weight: 800;
+  color: #F4F4F5;
+  padding: 0.45rem 0.2rem;
   position: relative;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .transition-cta::after {
   content: "";
   position: absolute;
-  bottom: 0;
+  bottom: 4px;
   right: 0;
   width: 100%;
   height: 2px;
-  background: #0A0A0A;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.15);
+  background: #FFFFFF;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.55s var(--ease-out-expo);
 }
 
-.transition-cta:hover::after {
+.transition-cta:hover::after,
+.transition-cta:focus-visible::after {
   transform: scaleX(1);
+}
+
+.transition-cta:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .transition-cta-arrow {
   display: inline-block;
   transition: transform 0.55s var(--ease-out-expo);
-  color: #0A0A0A;
+  color: #F4F4F5;
 }
 
 .transition-cta:hover .transition-cta-arrow {
-  transform: translateY(5px);
+  transform: translateY(4px);
 }
 
-/* Pre-animation state — GSAP ScrollTrigger fades these up smoothly */
+.experience-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.6rem 1.45rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  color: #0A0A0D;
+  font-family: var(--font-vazir);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.experience-resume-btn:hover {
+  background: #E4E4E7;
+  border-color: #E4E4E7;
+  color: #0A0A0D;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+}
+
+.experience-resume-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* Pre-animation state — GSAP ScrollTrigger fades header & footer up smoothly */
 .transition-reveal {
   opacity: 0;
-  transform: translateY(36px);
+  transform: translateY(30px);
   will-change: opacity, transform;
 }
 
+/* --------------------------------------------------------------------------
+   Responsive Layout
+   -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
-  .transition-reveal {
-    will-change: opacity, transform;
+  .transition-section {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .experience-timeline {
+    gap: 2rem;
+  }
+
+  .experience-curve-svg {
+    display: none;
+  }
+
+  .experience-item,
+  .experience-item.is-odd,
+  .experience-item.is-even {
+    grid-template-columns: 44px 1fr;
+    gap: 1rem;
+  }
+
+  .experience-item.is-odd .experience-node-col,
+  .experience-item.is-even .experience-node-col {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .experience-item.is-odd .experience-content,
+  .experience-item.is-even .experience-content {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .experience-icon-col {
+    display: none;
   }
 }
 
@@ -567,4 +787,20 @@
     opacity: 1;
     transform: none;
   }
+
+  .experience-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .experience-rail-fill {
+    transform: scaleY(1);
+  }
+}
+
+/* Seamless dark canvas behind homepage sections — prevents the light page background from
+   showing as a thin white seam at sub-pixel section boundaries */
+main:has(> #projects),
+main:has(#projects) {
+  background-color: #060608;
 }

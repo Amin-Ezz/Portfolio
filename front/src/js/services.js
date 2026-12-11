@@ -58,29 +58,29 @@ export function initServicesSection() {
     }
 
     gsap.killTweensOf(cards);
-    gsap.fromTo(
-      cards,
-      {
-        y: isMobile ? 20 : 26,
-        opacity: 0,
-        filter: 'blur(6px)',
-        scale: 0.985
-      },
-      {
-        y: 0,
-        opacity: 1,
-        filter: 'blur(0px)',
-        scale: 1,
-        duration: 0.6,
-        ease: 'power3.out',
-        stagger: immediate ? 0.09 : 0.1,
-        overwrite: true,
-        onComplete: () => {
-          // Drop inline styles so hover transforms keep working
-          gsap.set(cards, { clearProps: 'all' });
-        }
+    const fromProps = {
+      y: isMobile ? 20 : 26,
+      opacity: 0,
+      scale: 0.985
+    };
+    const toProps = {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      duration: 0.6,
+      ease: 'power3.out',
+      stagger: immediate ? 0.09 : 0.1,
+      overwrite: true,
+      onComplete: () => {
+        // Drop inline styles so hover transforms keep working
+        gsap.set(cards, { clearProps: 'all' });
       }
-    );
+    };
+    if (!isMobile) {
+      fromProps.filter = 'blur(6px)';
+      toProps.filter = 'blur(0px)';
+    }
+    gsap.fromTo(cards, fromProps, toProps);
   }
 
   // --- Panel switching --------------------------------------------------------

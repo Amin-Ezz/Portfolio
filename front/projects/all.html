@@ -15,13 +15,16 @@
   <!-- Google Fonts: Vazirmatn & English Script Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Base & Dedicated Stylesheets -->
-  <link rel="stylesheet" href="/src/css/main.css?v=5" />
-  <link rel="stylesheet" href="/src/css/liquid-glass.css?v=5" />
-  <link rel="stylesheet" href="/src/css/lumina-redesign.css?v=5" />
-  <link rel="stylesheet" href="/src/css/projects-archive.css?v=5" />
+  <script type="module" src="/src/js/main.js"></script>
+  <link rel="stylesheet" href="/src/css/lumina-redesign.css?v=6" />
+  <link rel="stylesheet" href="/src/css/projects-archive.css?v=6" />
+  <link rel="stylesheet" href="/src/css/portfolio-footer.css?v=6" />
+  <link rel="stylesheet" href="/src/css/projects-dark.css?v=6" />
 
   <!-- Anti-flicker return transition style & script -->
   <script>
@@ -69,7 +72,7 @@
     }
   </style>
 </head>
-<body class="lumina-showcase-page projects-archive-page">
+<body data-theme="dark" class="lumina-showcase-page projects-archive-page">
 
   <!-- Transition Overlay Layer -->
   <div class="transition-overlay"></div>
@@ -88,20 +91,21 @@
        ======================================================================== -->
   <header class="fixed top-6 inset-x-0 z-50 pointer-events-none site-header"
     style="position: fixed; top: 1.5rem; left: 0; right: 0; z-index: 50;">
-    <div class="container-custom" style="display: flex; justify-content: center; position: relative;">
+    <div class="container-custom" style="display: flex; justify-content: center;">
 
-      <div class="nav-3d-slab pointer-events-auto" style="pointer-events: auto;">
+      <div class="nav-3d-slab is-dark pointer-events-auto" style="pointer-events: auto;">
 
         <!-- Glass slab surface layers -->
         <span class="nav-slab-edge" aria-hidden="true"></span>
 
-        <!-- Slab content: B&W Logo | Links | Actions -->
-        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN.EZ">
-          <span class="nav-logo-emblem">
-            <img src="/images/logo-transparent.png" alt="لوگوی AMIN.EZ" class="nav-logo-img" width="38" height="38" />
-          </span>
+        <!-- Slab content: Name | Logo | Links | Actions -->
+        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN EZ">
           <span class="nav-logo-name">
-            <span class="logo-txt-main">AMIN.EZ</span>
+            <span class="logo-txt-main">MIN</span>
+            <span class="logo-txt-sub">EZ</span>
+          </span>
+          <span class="nav-logo-emblem">
+            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" class="nav-logo-img" width="30" height="30" />
           </span>
         </a>
 
@@ -115,8 +119,7 @@
 
         <div class="nav-slab-actions">
           <a href="/#contact" class="nav-slab-cta" data-cursor="link">
-            <span class="pulse-dot"></span>
-            <span>همکاری</span>
+            <span>شروع همکاری</span>
           </a>
           <button id="mobileNavToggle" class="mobile-nav-toggle" aria-label="منوی ناوبری سایت" aria-expanded="false">
             <span class="hamburger-bar bar-1"></span>
@@ -282,7 +285,7 @@
               <img src="/images/fitpredict-hero-fill.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="work-card-shot">
-              <img src="/images/fitpredict-hero.webp" alt="FITPREDICT تحلیل هوشمند بیومتریک و تناسب اندام" loading="lazy"
+              <img src="/images/fitpredict-hero.webp" alt="FITPREDICT سیستم هوشمند تناسب اندام" loading="lazy"
                 decoding="async" width="1024" height="496" />
               <div class="card-sheen"></div>
               <span class="liquid-glass-pill work-card-index">پروژه ۰۳</span>
@@ -295,8 +298,8 @@
                 <span class="liquid-glass-pill">Machine Learning</span>
               </div>
               <h3 class="work-card-line work-card-title"><span
-                  class="work-card-line-inner">FITPREDICT — تحلیل هوشمند بیومتریک</span></h3>
-              <p class="work-card-desc">پلتفرم هوشمند تحلیل داده‌های فیزیولوژیک و تجویز بلادرنگ برنامه‌های تغذیه و تمرین دقیق ورزشی.</p>
+                  class="work-card-line-inner">FITPREDICT — سیستم هوشمند تناسب اندام</span></h3>
+              <p class="work-card-desc">پروژه ورزش و سلامت با هوش مصنوعی، شامل ارزیابی وضعیت بدن، برنامه تمرینی اختصاصی و رژیم غذایی دقیق.</p>
               <div class="work-card-cta">
                 <span>مشاهده پروژه</span>
               </div>
@@ -378,93 +381,79 @@
   </main>
 
   <!-- ========================================================================
-       MASTER SITE FOOTER (کادر دسترسی سریع، راه‌های ارتباطی و اطلاعات برند)
+       PORTFOLIO FOOTER (همان پاورقی صفحه اصلی بعد از بخش تماس)
        ======================================================================== -->
-  <footer class="site-master-footer">
-    <div class="site-footer-container">
-      
-      <div class="site-footer-grid">
-        
-        <!-- Column 1: Brand, Bio & Socials -->
-        <div class="site-footer-brand-wrap">
-          <a href="/" class="site-footer-logo-row" aria-label="صفحه اصلی امین اسماعیل زاده">
-            <img src="/images/logo-transparent.png" alt="AMIN.EZ" class="site-footer-logo-img" width="44" height="44" />
-            <span class="site-footer-brand-name">امین اسماعیل زاده</span>
+  <footer class="portfolio-footer" data-theme="dark" aria-label="پاورقی سایت">
+    <div class="pf-container">
+      <div class="pf-grid">
+        <!-- Brand & Logo Column -->
+        <div class="pf-brand-col">
+          <a href="/" class="pf-logo-link" data-cursor="link">
+            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" class="pf-logo-img" width="32" height="32" loading="lazy" decoding="async" />
+            <span class="pf-brand-name">AMIN <span class="pf-brand-sub">EZ</span></span>
           </a>
-          <p class="site-footer-bio" style="color: #ffffff;">
-            برنامه نویس و توسعه دهنده وب که با طراحی و توسعه وب سایت به کسب و کارها و برندها کمک میکنم تا بهتر دیده بشن
+          <p class="pf-brand-bio">
+            امین اسماعیل زاده توسعه دهنده وب و هوش مصنوعی
           </p>
-          <div class="site-footer-socials">
-            <a href="https://www.linkedin.com/in/amin-esmaeil-zadeh-a99503431" target="_blank" rel="noopener noreferrer" class="site-footer-social-btn" aria-label="لینکدین">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
-            </a>
-            <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer" class="site-footer-social-btn" aria-label="تلگرام">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
-              </svg>
-            </a>
-            <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer" class="site-footer-social-btn" aria-label="گیت‌هاب">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-              </svg>
-            </a>
-            <a href="mailto:amin.esmaeilzadehh@gmail.com" class="site-footer-social-btn" aria-label="ایمیل مستقیم">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-            </a>
-          </div>
         </div>
 
-        <!-- Column 2: Quick Links (دسترسی سریع) -->
-        <div class="site-footer-links-wrap">
-          <h3 class="site-footer-col-title">دسترسی سریع</h3>
-          <ul class="site-footer-links-list">
-            <li><a href="/" class="site-footer-link">صفحه اصلی</a></li>
-            <li><a href="/projects/all.html" class="site-footer-link">همه پروژه‌ها</a></li>
-            <li><a href="/#services" class="site-footer-link">خدمات و همکاری</a></li>
-            <li><a href="/#skills" class="site-footer-link">مهارت‌های فنی</a></li>
-            <li><a href="/#about" class="site-footer-link">درباره من</a></li>
-            <li><a href="/#contact" class="site-footer-link">ارتباط با من</a></li>
+        <!-- Quick Navigation Links -->
+        <nav class="pf-nav-col" aria-label="دسترسی سریع">
+          <h3 class="pf-col-title">دسترسی سریع</h3>
+          <ul class="pf-links-list">
+            <li><a href="/#projects" class="pf-link" data-cursor="link">پروژه‌های منتخب</a></li>
+            <li><a href="/#services" class="pf-link" data-cursor="link">راه‌های همکاری و خدمات</a></li>
+            <li><a href="/#skills" class="pf-link" data-cursor="link">مهارت‌های فنی</a></li>
+            <li><a href="/#experience" class="pf-link" data-cursor="link">تجربیات حرفه‌ای</a></li>
+            <li><a href="/#about" class="pf-link" data-cursor="link">درباره من</a></li>
+            <li><a href="/#contact" class="pf-link" data-cursor="link">تماس با من</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contact Info Column -->
+        <div class="pf-contact-col">
+          <h3 class="pf-col-title">اطلاعات تماس</h3>
+          <ul class="pf-contact-list">
+            <li>
+              <span class="pf-contact-label">ایمیل:</span>
+              <a href="mailto:amin.esmaeilzadehh@gmail.com" class="pf-contact-val" dir="ltr" data-cursor="link">amin.esmaeilzadehh@gmail.com</a>
+            </li>
+            <li>
+              <span class="pf-contact-label">تلفن:</span>
+              <a href="tel:09011312210" class="pf-contact-val" dir="ltr" data-cursor="link">09011312210</a>
+            </li>
+            <li>
+              <span class="pf-contact-label">موقعیت:</span>
+              <span class="pf-contact-val">گرگان، ایران (ریموت و حضوری)</span>
+            </li>
           </ul>
         </div>
+      </div>
 
-        <!-- Column 3: Contact Ways (راه‌های ارتباطی) -->
-        <div class="site-footer-contact-wrap">
-          <h3 class="site-footer-col-title">راه‌های ارتباطی</h3>
-          <div class="site-footer-contact-list">
-            <a href="tel:09011312210" class="site-footer-contact-item" dir="ltr">+98 901 131 2210</a>
-            <a href="mailto:amin.esmaeilzadehh@gmail.com" class="site-footer-contact-item" dir="ltr">amin.esmaeilzadehh@gmail.com</a>
-          </div>
-          <a href="/#contact" class="site-footer-send-btn">
-            <span>ارسال پیام</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
-          </a>
+      <!-- Giant Animated Brand Wordmark (Left-to-Right Letter Reveal + Circular Cursor Spotlight) -->
+      <div class="pf-giant-wordmark-wrap" aria-hidden="true" dir="ltr">
+        <div class="pf-giant-wordmark pf-giant-wordmark-base">
+          <span class="pf-char">A</span>
+          <span class="pf-char">M</span>
+          <span class="pf-char">I</span>
+          <span class="pf-char">N</span>
+          <span class="pf-char pf-char-space">&nbsp;</span>
+          <span class="pf-char">E</span>
+          <span class="pf-char">Z</span>
         </div>
-
+        <div class="pf-giant-wordmark pf-giant-wordmark-glow">
+          <span class="pf-char">A</span>
+          <span class="pf-char">M</span>
+          <span class="pf-char">I</span>
+          <span class="pf-char">N</span>
+          <span class="pf-char pf-char-space">&nbsp;</span>
+          <span class="pf-char">E</span>
+          <span class="pf-char">Z</span>
+        </div>
       </div>
-
-      <!-- Bottom Bar -->
-      <div class="site-footer-bottom-row">
-        <span>© ۲۰۲۶ امین اسماعیل زاده — تمامی حقوق محفوظ است.</span>
-        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="site-footer-top-btn" aria-label="بازگشت به بالای صفحه">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="18 15 12 9 6 15"></polyline>
-          </svg>
-        </a>
-      </div>
-
     </div>
   </footer>
 
-  <!-- Global Main JavaScript Module -->
-  <script type="module" src="/src/js/main.js"></script>
 
   <!-- Explicit Hash Navigation Handler for Cross-Page Anchors -->
   <script>

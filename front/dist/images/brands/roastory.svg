@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="roastBg" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#4A2C1D"/>
+      <stop offset="100%" stop-color="#24140D"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#roastBg)"/>
+  <!-- Stylized Coffee Bean Emblem -->
+  <g transform="translate(256, 206)">
+    <!-- Outer coffee bean body -->
+    <ellipse cx="0" cy="0" rx="58" ry="78" transform="rotate(26)" fill="#F5E6D3"/>
+    <!-- Curved S-seam inside coffee bean -->
+    <path d="M26 -64 C4 -28 16 8 -6 40 C-14 52 -20 60 -26 68" fill="none" stroke="#2D180F" stroke-width="11" stroke-linecap="round"/>
+    <!-- Subtle warm roasted highlight ring -->
+    <circle cx="0" cy="0" r="96" fill="none" stroke="#C69872" stroke-width="2.5" stroke-opacity="0.38"/>
+  </g>
+  <!-- Bold Modern Typography -->
+  <text x="256" y="368" text-anchor="middle" fill="#F5E6D3" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="7">ROASTORY</text>
+</svg>

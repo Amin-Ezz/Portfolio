@@ -110,6 +110,188 @@ function setupScrollAnimations() {
     }
   });
 
+  // Brands-to-Projects Editorial Bridge — lightweight GPU reveal for headline & copy
+  const brandsBridge = document.querySelector('.brands-projects-bridge');
+  if (brandsBridge) {
+    const bridgeHeadline = brandsBridge.querySelector('.bridge-headline');
+    const bridgeCopy = brandsBridge.querySelector('.bridge-copy');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion && (bridgeHeadline || bridgeCopy)) {
+      const bridgeTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: brandsBridge,
+          start: 'top 84%',
+          once: true
+        },
+        onComplete: () => {
+          gsap.set([bridgeHeadline, bridgeCopy].filter(Boolean), { clearProps: 'transform,opacity' });
+        }
+      });
+
+      if (bridgeHeadline) {
+        bridgeTl.fromTo(
+          bridgeHeadline,
+          { y: 26, opacity: 0, scale: 0.985 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.75, ease: 'power3.out' }
+        );
+      }
+
+      if (bridgeCopy) {
+        bridgeTl.fromTo(
+          bridgeCopy,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
+          bridgeHeadline ? '-=0.45' : 0
+        );
+      }
+    }
+  }
+
+  // Projects-to-Services Editorial Bridge — lightweight GPU reveal
+  const psBridge = document.querySelector('.projects-services-bridge');
+  if (psBridge) {
+    const psHeadline = psBridge.querySelector('.ps-bridge-headline');
+    const psCopy = psBridge.querySelector('.ps-bridge-copy');
+    const psCard = psBridge.querySelector('.ps-studio-card');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion && (psHeadline || psCopy || psCard)) {
+      const psTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: psBridge,
+          start: 'top 84%',
+          once: true
+        },
+        onComplete: () => {
+          gsap.set([psHeadline, psCopy, psCard].filter(Boolean), { clearProps: 'transform,opacity' });
+        }
+      });
+
+      if (psHeadline) {
+        psTl.fromTo(
+          psHeadline,
+          { y: 26, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }
+        );
+      }
+
+      if (psCopy) {
+        psTl.fromTo(
+          psCopy,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
+          psHeadline ? '-=0.45' : 0
+        );
+      }
+
+      if (psCard) {
+        psTl.fromTo(
+          psCard,
+          { y: 28, opacity: 0, scale: 0.97 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.75, ease: 'power3.out' },
+          '-=0.5'
+        );
+      }
+    }
+  }
+
+  // Services Section Header & Tabs — lightweight GPU reveal (cards animate in services.js)
+  const servicesSec = document.getElementById('services');
+  if (servicesSec) {
+    const servicesHeader = servicesSec.querySelector('.services-header-centered');
+    const servicesTabs = servicesSec.querySelector('.services-tabs');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion && (servicesHeader || servicesTabs)) {
+      const srvTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: servicesSec,
+          start: 'top 84%',
+          once: true
+        },
+        onComplete: () => {
+          gsap.set([servicesHeader, servicesTabs].filter(Boolean), { clearProps: 'transform,opacity' });
+        }
+      });
+
+      if (servicesHeader) {
+        srvTl.fromTo(
+          servicesHeader,
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }
+        );
+      }
+
+      if (servicesTabs) {
+        srvTl.fromTo(
+          servicesTabs,
+          { y: 18, opacity: 0, scale: 0.97 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' },
+          servicesHeader ? '-=0.4' : 0
+        );
+      }
+    }
+  }
+
+  // Decision Comparison Section («حالا انتخاب با توئه...») — lightweight GPU reveal
+  const choiceSec = document.querySelector('.about-choice-section');
+  if (choiceSec) {
+    const choiceTitle = choiceSec.querySelector('.choice-title');
+    const choiceCards = choiceSec.querySelectorAll('.choice-card');
+    const choiceOr = choiceSec.querySelector('.choice-or-badge');
+    const choiceCta = choiceSec.querySelector('.choice-cta-btn');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion && (choiceTitle || choiceCards.length > 0)) {
+      const choiceTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: choiceSec,
+          start: 'top 82%',
+          once: true
+        },
+        onComplete: () => {
+          gsap.set([choiceTitle, choiceOr, choiceCta, ...choiceCards].filter(Boolean), { clearProps: 'transform,opacity' });
+        }
+      });
+
+      if (choiceTitle) {
+        choiceTl.fromTo(
+          choiceTitle,
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' }
+        );
+      }
+
+      if (choiceCards.length > 0) {
+        choiceTl.fromTo(
+          choiceCards,
+          { y: 28, opacity: 0, scale: 0.98 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.7, stagger: 0.12, ease: 'power3.out' },
+          choiceTitle ? '-=0.4' : 0
+        );
+      }
+
+      if (choiceOr) {
+        choiceTl.fromTo(
+          choiceOr,
+          { scale: 0.8, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.6)' },
+          '-=0.55'
+        );
+      }
+
+      if (choiceCta) {
+        choiceTl.fromTo(
+          choiceCta,
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out' },
+          '-=0.35'
+        );
+      }
+    }
+  }
+
   // Transition bridge (Hero → Projects): lightweight smooth trigger reveal
   const transitionReveals = document.querySelectorAll('.transition-reveal');
   if (transitionReveals.length > 0) {
@@ -133,56 +315,50 @@ function setupScrollAnimations() {
     }
   }
 
-  // Side Journey Pathway Animation (runs ONCE upon entering section):
-  // Traveling dot moves from confused top -> reaches bottom -> lights up lightbulb!
-  const journeySection = document.querySelector('.transition-section');
-  const pathTrack = document.getElementById('journeyTrackPath');
-  const progressLine = document.getElementById('journeyProgressPath');
-  const travelingDot = document.getElementById('journeyTravelingDot');
-  const bulbEnd = document.getElementById('sideJourneyEnd');
+  // Professional Experience Roadmap — Lightweight GSAP ScrollTrigger SVG path draw & cumulative step illumination
+  const experienceTimeline = document.querySelector('.experience-timeline');
+  const experienceItems = document.querySelectorAll('.experience-item');
+  const curveFill = document.querySelector('.experience-curve-fill');
 
-  if (journeySection && pathTrack && travelingDot) {
-    let journeyHasRun = false;
-    const totalLength = pathTrack.getTotalLength ? pathTrack.getTotalLength() : 270;
+  if (experienceTimeline && experienceItems.length > 0) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (progressLine) {
-      progressLine.style.strokeDasharray = `${totalLength}`;
-      progressLine.style.strokeDashoffset = `${totalLength}`;
-    }
-
-    ScrollTrigger.create({
-      trigger: journeySection,
-      start: 'top 75%',
-      once: true,
-      onEnter: () => {
-        if (journeyHasRun) return;
-        journeyHasRun = true;
-
-        const animObj = { progress: 0 };
-        gsap.to(animObj, {
-          progress: 1,
-          duration: 1.8,
-          ease: 'power2.inOut',
-          onUpdate: () => {
-            if (pathTrack.getPointAtLength) {
-              const pt = pathTrack.getPointAtLength(animObj.progress * totalLength);
-              travelingDot.setAttribute('cx', pt.x);
-              travelingDot.setAttribute('cy', pt.y);
-            } else {
-              travelingDot.setAttribute('cy', animObj.progress * 220);
-            }
-            if (progressLine) {
-              progressLine.style.strokeDashoffset = `${totalLength * (1 - animObj.progress)}`;
-            }
-          },
-          onComplete: () => {
-            if (bulbEnd) {
-              bulbEnd.classList.add('is-illuminated');
-            }
+    if (reducedMotion) {
+      experienceItems.forEach(item => item.classList.add('is-active'));
+    } else {
+      // Lightweight single scrubbed SVG stroke draw down the roadmap curve
+      if (curveFill && typeof curveFill.getTotalLength === 'function') {
+        const pathLen = curveFill.getTotalLength();
+        gsap.set(curveFill, {
+          strokeDasharray: pathLen,
+          strokeDashoffset: pathLen
+        });
+        gsap.to(curveFill, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: experienceTimeline,
+            start: 'top 65%',
+            end: 'bottom 55%',
+            scrub: 0.25
           }
         });
       }
-    });
+
+      // First item starts active; remaining items illuminate cumulatively as scroll reaches them
+      experienceItems.forEach((item, index) => {
+        if (index === 0) {
+          item.classList.add('is-active');
+          return;
+        }
+        ScrollTrigger.create({
+          trigger: item,
+          start: 'top 64%',
+          onEnter: () => item.classList.add('is-active'),
+          onLeaveBack: () => item.classList.remove('is-active')
+        });
+      });
+    }
   }
   const sectionHeaders = document.querySelectorAll('.anim-section-header');
   sectionHeaders.forEach(header => {

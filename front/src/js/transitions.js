@@ -178,9 +178,9 @@ export function initTransitions() {
     }
   });
 
-  // Set return flag if user navigates back using browser Back button
+  // Set return flag ONLY if user navigates back from a project detail page using browser Back button
   window.addEventListener('pagehide', () => {
-    if (!sessionStorage.getItem('amin_return_hash') && sessionStorage.getItem('amin_project_origin')) {
+    if (isProjectDetailPage() && !sessionStorage.getItem('amin_return_hash') && sessionStorage.getItem('amin_project_origin')) {
       sessionStorage.setItem('amin_trigger_reverse_transition', 'true');
     }
   });
@@ -252,7 +252,7 @@ function executeCardExpansion(sourceElement, targetUrl, title, imageSrc) {
 
   sessionStorage.setItem('amin_project_origin', JSON.stringify(originData));
 
-  // Create temporary clone for expansion
+  // Create temporary clone for expansion (identical to aminez.ir, with contain: strict to avoid page reflow)
   const clone = document.createElement('div');
   clone.className = 'transition-clone-card';
   clone.style.cssText = `
@@ -264,22 +264,36 @@ function executeCardExpansion(sourceElement, targetUrl, title, imageSrc) {
     border-radius: 28px;
     overflow: hidden;
     z-index: 99999;
-    background: #FFFFFF;
-    box-shadow: 0 35px 80px rgba(0,0,0,0.18);
+    background: #191920;
+    box-shadow: 0 35px 80px rgba(0,0,0,0.35);
     pointer-events: none;
     transform-origin: center center;
+    transform: translateZ(0);
+    contain: strict;
     transition: none;
   `;
 
   if (imageSrc) {
-    clone.innerHTML = `
-      <div style="width: 100%; height: 100%; position: relative; overflow: hidden;">
-        <img src="${imageSrc}" style="width: 100%; height: 100%; object-fit: cover;" alt="${title}" />
-        <div class="card-gradient-overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%); display: flex; align-items: flex-end; padding: 3rem;">
-          <h2 style="color: #FFFFFF; font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 900; font-family: var(--font-vazir);">${title}</h2>
-        </div>
-      </div>
-    `;
+    const inner = document.createElement('div');
+    inner.style.cssText = 'width: 100%; height: 100%; position: relative; overflow: hidden;';
+
+    const img = document.createElement('img');
+    img.src = imageSrc;
+    img.alt = title;
+    img.style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
+
+    const grad = document.createElement('div');
+    grad.className = 'card-gradient-overlay';
+    grad.style.cssText = 'position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%); display: flex; align-items: flex-end; padding: 3rem;';
+
+    const h2 = document.createElement('h2');
+    h2.textContent = title;
+    h2.style.cssText = 'color: #FFFFFF; font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 900; font-family: var(--font-vazir);';
+
+    grad.appendChild(h2);
+    inner.appendChild(img);
+    inner.appendChild(grad);
+    clone.appendChild(inner);
   }
 
   document.body.appendChild(clone);
@@ -444,8 +458,9 @@ export function executeProjectExit(targetUrl = '/') {
     document.body.appendChild(overlay);
   }
 
-  // Set overlay background color to match current project page (pure white/light) so it never flashes dark
-  overlay.style.backgroundColor = '#FFFFFF';
+  // Set overlay background color to match the dark canvas so it never flashes bright white
+  const isReturningToWorks = finalTargetUrl === '/' || finalTargetUrl.includes('/#') || finalTargetUrl.includes('/projects/all');
+  overlay.style.backgroundColor = isReturningToWorks ? '#060608' : '#191920';
 
   // Smoothly fade in a clean white transition overlay
   tl.to(overlay, {
@@ -468,13 +483,16 @@ function handlePageReturn() {
   };
 
   const hashFromUrl = window.location.hash ? window.location.hash.replace('#', '') : null;
-  const returnHash = sessionStorage.getItem('amin_return_hash') || hashFromUrl;
+  const storedReturnHash = sessionStorage.getItem('amin_return_hash');
+  if (storedReturnHash) {
+    sessionStorage.removeItem('amin_return_hash');
+  }
+  const returnHash = storedReturnHash || hashFromUrl;
 
   const isArchive = window.location.pathname.includes('/projects/all') || !!document.querySelector('.projects-archive-page');
 
   // If returning to a specific section (e.g. contact, services, skills, about)
   if (!isArchive && returnHash && returnHash !== 'projects') {
-    sessionStorage.removeItem('amin_return_hash');
     sessionStorage.removeItem('amin_project_origin');
     sessionStorage.removeItem('amin_trigger_reverse_transition');
     clearReturnCover();
@@ -483,27 +501,25 @@ function handlePageReturn() {
   }
 
   const originStr = sessionStorage.getItem('amin_project_origin');
-  if (!originStr) {
+  const isReturning = sessionStorage.getItem('amin_trigger_reverse_transition') === 'true';
+  const navEntry = (typeof performance !== 'undefined' && performance.getEntriesByType)
+    ? performance.getEntriesByType('navigation')[0]
+    : null;
+  const isBackForward = navEntry ? navEntry.type === 'back_forward' : false;
+  const shouldRestoreProjectScroll = isReturning && (storedReturnHash === 'projects' || isBackForward);
+
+  if (!originStr || !shouldRestoreProjectScroll) {
+    // Clear any stale transition state so normal visits/reloads stay at top (Hero)
+    sessionStorage.removeItem('amin_project_origin');
+    sessionStorage.removeItem('amin_trigger_reverse_transition');
     clearReturnCover();
-    if (!isArchive && returnHash === 'projects') {
+    if (!isArchive && storedReturnHash === 'projects') {
       scrollToHomeSection('projects');
     }
     return;
   }
 
   try {
-    if (returnHash) {
-      sessionStorage.removeItem('amin_return_hash');
-    }
-
-    const isReturning = sessionStorage.getItem('amin_trigger_reverse_transition') === 'true';
-    if (!isReturning) {
-      clearReturnCover();
-      if (!isArchive && returnHash === 'projects') {
-        scrollToHomeSection('projects');
-      }
-      return;
-    }
     sessionStorage.removeItem('amin_trigger_reverse_transition');
 
     let originData;
@@ -570,19 +586,35 @@ function handlePageReturn() {
     border-radius: 0px;
     overflow: hidden;
     z-index: 99999;
-    background: #FFFFFF;
-    box-shadow: 0 35px 80px rgba(0,0,0,0.22);
+    background: #060608;
+    box-shadow: 0 35px 80px rgba(0,0,0,0.35);
     pointer-events: none;
+    transform: translateZ(0);
+    contain: strict;
   `;
 
-  returnClone.innerHTML = `
-    <div style="width: 100%; height: 100%; position: relative; overflow: hidden; background: #FFFFFF;">
-      <img src="${originData.imageSrc}" style="width: 100%; height: 100%; object-fit: cover;" alt="${originData.title}" />
-      <div class="card-gradient-overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%); display: flex; align-items: flex-end; padding: 3rem;">
-        <h2 style="color: #FFFFFF; font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 900; font-family: var(--font-vazir);">${originData.title}</h2>
-      </div>
-    </div>
-  `;
+  {
+    const inner = document.createElement('div');
+    inner.style.cssText = 'width: 100%; height: 100%; position: relative; overflow: hidden; background: #060608;';
+
+    const img = document.createElement('img');
+    img.src = originData.imageSrc || '';
+    img.alt = originData.title || '';
+    img.style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
+
+    const grad = document.createElement('div');
+    grad.className = 'card-gradient-overlay';
+    grad.style.cssText = 'position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%); display: flex; align-items: flex-end; padding: 3rem;';
+
+    const h2 = document.createElement('h2');
+    h2.textContent = originData.title || '';
+    h2.style.cssText = 'color: #FFFFFF; font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 900; font-family: var(--font-vazir);';
+
+    grad.appendChild(h2);
+    inner.appendChild(img);
+    inner.appendChild(grad);
+    returnClone.appendChild(inner);
+  }
 
   document.body.appendChild(returnClone);
 
@@ -684,7 +716,7 @@ function handlePageReturn() {
         reverseTl.to(gradientOverlay, { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0);
       }
 
-      // Shrink clone back to exact position and dimensions of the origin card
+      // Shrink clone back to exact position and dimensions of the origin card (isolated via contain: strict)
       reverseTl.to(returnClone, {
         top: targetRect.top,
         left: targetRect.left,
@@ -724,14 +756,18 @@ function handlePageEntrance() {
   const projectContent = document.querySelector('.project-case-content');
 
   if (projectHeroImage) {
+    const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 860;
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    // Initial state
-    gsap.set(projectHeroImage, {
+    // Initial state (skip live blur filter on mobile GPUs to avoid frame drops)
+    const initImgProps = {
       scale: 1.08,
-      filter: 'blur(12px)',
       opacity: 0.7
-    });
+    };
+    if (!isMobile) {
+      initImgProps.filter = 'blur(12px)';
+    }
+    gsap.set(projectHeroImage, initImgProps);
 
     if (projectHeroTitle) {
       gsap.set(projectHeroTitle, {
@@ -755,13 +791,16 @@ function handlePageEntrance() {
     }
 
     // Animate in
-    tl.to(projectHeroImage, {
+    const targetImgProps = {
       scale: 1,
-      filter: 'blur(0px)',
       opacity: 1,
       duration: 1.1,
       ease: 'power2.out'
-    }, 0.1);
+    };
+    if (!isMobile) {
+      targetImgProps.filter = 'blur(0px)';
+    }
+    tl.to(projectHeroImage, targetImgProps, 0.1);
 
     if (projectHeroTitle) {
       tl.to(projectHeroTitle, {

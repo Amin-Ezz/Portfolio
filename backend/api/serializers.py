@@ -1,22 +1,47 @@
+import re
 from rest_framework import serializers
 from .models import ContactMessage, Project, Skill, ProfileInfo
 
 
+_CONTROL_CHARS_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
+
+
 class ContactMessageSerializer(serializers.ModelSerializer):
+    # Hidden honeypot field (never persisted; catches automated spam bots)
+    website = serializers.CharField(required=False, allow_blank=True, write_only=True, max_length=255)
+    email = serializers.EmailField(max_length=254)
+    subject = serializers.CharField(required=False, allow_blank=True, max_length=200)
+
     class Meta:
         model = ContactMessage
-        fields = ['id', 'name', 'email', 'subject', 'message', 'created_at']
+        fields = ['id', 'name', 'email', 'subject', 'message', 'website', 'created_at']
         read_only_fields = ['id', 'created_at']
 
     def validate_name(self, value):
-        if not value or len(value.strip()) < 2:
+        cleaned = _CONTROL_CHARS_RE.sub('', value or '').strip()
+        if len(cleaned) < 2:
             raise serializers.ValidationError("لطفاً نام معتبری وارد کنید (حداقل ۲ نویسه).")
-        return value.strip()
+        if len(cleaned) > 120:
+            raise serializers.ValidationError("نام و نام‌خانوادگی نمی‌تواند بیشتر از ۱۲۰ نویسه باشد.")
+        return cleaned
+
+    def validate_subject(self, value):
+        cleaned = _CONTROL_CHARS_RE.sub('', value or '').strip()
+        if len(cleaned) > 200:
+            raise serializers.ValidationError("موضوع پیام نمی‌تواند بیشتر از ۲۰۰ نویسه باشد.")
+        return cleaned
 
     def validate_message(self, value):
-        if not value or len(value.strip()) < 5:
+        cleaned = _CONTROL_CHARS_RE.sub('', value or '').strip()
+        if len(cleaned) < 5:
             raise serializers.ValidationError("متن پیام باید حداقل شامل ۵ نویسه باشد.")
-        return value.strip()
+        if len(cleaned) > 4000:
+            raise serializers.ValidationError("متن پیام نمی‌تواند بیشتر از ۴۰۰۰ نویسه باشد.")
+        return cleaned
+
+    def create(self, validated_data):
+        validated_data.pop('website', None)
+        return super().create(validated_data)
 
 
 class ProjectSerializer(serializers.ModelSerializer):

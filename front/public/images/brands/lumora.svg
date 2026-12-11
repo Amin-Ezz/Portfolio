@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="lumoraCreamBg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#F2E4CE"/>
+      <stop offset="58%" stop-color="#DFC7A7"/>
+      <stop offset="100%" stop-color="#C7AA85"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm Cream Luxury Canvas -->
+  <rect width="512" height="512" fill="url(#lumoraCreamBg)"/>
+
+  <!-- Geometric Lumora Prism & Aura Emblem in Crisp Black -->
+  <g transform="translate(256, 206)">
+    <!-- Outer subtle black aura ring -->
+    <circle cx="0" cy="0" r="88" fill="none" stroke="#111111" stroke-width="2" stroke-opacity="0.32"/>
+    <!-- Rotated diamond prism frame -->
+    <rect
+      x="-54"
+      y="-54"
+      width="108"
+      height="108"
+      rx="10"
+      transform="rotate(45)"
+      fill="none"
+      stroke="#111111"
+      stroke-width="3.5"
+      stroke-opacity="0.9"
+    />
+    <!-- Stylized interlocking L-arch -->
+    <path
+      d="M-24 -44 V26 H30"
+      fill="none"
+      stroke="#111111"
+      stroke-width="11"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Radiant 4-point star jewel at upper-right -->
+    <path
+      d="M16 -36 C18 -20 22 -16 38 -14 C22 -12 18 -8 16 8 C14 -8 10 -12 -6 -14 C10 -16 14 -20 16 -36 Z"
+      fill="#111111"
+    />
+    <!-- Subtle black accent dot -->
+    <circle cx="-24" cy="-64" r="3.5" fill="#111111" opacity="0.85"/>
+  </g>
+
+  <!-- Refined Luxury Serif Wordmark in Crisp Black -->
+  <text
+    x="256"
+    y="376"
+    text-anchor="middle"
+    fill="#111111"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="44"
+    font-weight="400"
+    letter-spacing="13"
+  >LUMORA</text>
+  <line x1="186" y1="396" x2="326" y2="396" stroke="#111111" stroke-width="1.8" stroke-opacity="0.65"/>
+</svg>

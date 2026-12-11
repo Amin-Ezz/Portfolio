@@ -8,9 +8,14 @@ export function initNavigation() {
   const navSlab = document.querySelector('.nav-3d-slab');
   const backToTopBtn = document.getElementById('backToTop');
 
+  const isAlwaysDarkPage = document.body.classList.contains('lumina-showcase-page');
+
   if (navSlab || backToTopBtn) {
+    if (isAlwaysDarkPage && navSlab) {
+      navSlab.classList.add('is-dark');
+    }
     let ticking = false;
-    let lastNavDark = null;
+    let lastNavDark = isAlwaysDarkPage ? true : null;
     let lastBVisible = null;
     let lastBDark = null;
 
@@ -48,7 +53,7 @@ export function initNavigation() {
       const scrollY = window.scrollY;
       const innerHeight = window.innerHeight;
 
-      if (navSlab) {
+      if (navSlab && !isAlwaysDarkPage) {
         const checkY = scrollY + navFixedOffset;
         let isOverDark = false;
         for (let i = 0; i < darkBounds.length; i++) {

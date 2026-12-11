@@ -15,15 +15,17 @@
   <!-- Google Fonts: Vazirmatn & English Script Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
 
-  <!-- Stylesheets -->
-  <script type="module" crossorigin src="/assets/main-0eb1dB7p.js"></script>
-  <script type="module" crossorigin src="/assets/lumina-animations-BTYJ29-O.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-BVE48S-q.css">
-  <link rel="stylesheet" crossorigin href="/assets/lumina-redesign-CI9176Nw.css">
+  <!-- Stylesheets -->
+  <script type="module" crossorigin src="/assets/main-CxBdR49j.js"></script>
+  <script type="module" crossorigin src="/assets/lumina-animations-JB3W8UKg.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BazGKzlx.css">
+  <link rel="stylesheet" crossorigin href="/assets/projects-dark-BspEab6x.css">
 </head>
-<body class="lumina-showcase-page">
+<body data-theme="dark" class="lumina-showcase-page">
 
   <!-- Transition Overlay Layer -->
   <div class="transition-overlay"></div>
@@ -42,20 +44,21 @@
        ======================================================================== -->
   <header class="fixed top-6 inset-x-0 z-50 pointer-events-none site-header"
     style="position: fixed; top: 1.5rem; left: 0; right: 0; z-index: 50;">
-    <div class="container-custom" style="display: flex; justify-content: center; position: relative;">
+    <div class="container-custom" style="display: flex; justify-content: center;">
 
-      <div class="nav-3d-slab pointer-events-auto" style="pointer-events: auto;">
+      <div class="nav-3d-slab is-dark pointer-events-auto" style="pointer-events: auto;">
 
         <!-- Glass slab surface layers -->
         <span class="nav-slab-edge" aria-hidden="true"></span>
 
-        <!-- Slab content: B&W Logo | Links | Actions -->
-        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN.EZ">
-          <span class="nav-logo-emblem">
-            <img src="/images/logo-transparent.png" alt="لوگوی AMIN.EZ" class="nav-logo-img" width="38" height="38" />
-          </span>
+        <!-- Slab content: Name | Logo | Links | Actions -->
+        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN EZ">
           <span class="nav-logo-name">
-            <span class="logo-txt-main">AMIN.EZ</span>
+            <span class="logo-txt-main">MIN</span>
+            <span class="logo-txt-sub">EZ</span>
+          </span>
+          <span class="nav-logo-emblem">
+            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" class="nav-logo-img" width="30" height="30" />
           </span>
         </a>
 
@@ -69,8 +72,7 @@
 
         <div class="nav-slab-actions">
           <a href="/#contact" class="nav-slab-cta" data-cursor="link">
-            <span class="pulse-dot"></span>
-            <span>همکاری</span>
+            <span>شروع همکاری</span>
           </a>
           <button id="mobileNavToggle" class="mobile-nav-toggle" aria-label="منوی ناوبری سایت" aria-expanded="false">
             <span class="hamburger-bar bar-1"></span>
@@ -175,7 +177,7 @@
                 class="lumina-stage-img"
                 data-zoom-src="/images/tripos-hero.webp"
                 data-zoom-alt="نمای اصلی پلتفرم TRIP OS"
-              />
+              width="1910" height="925" decoding="async" fetchpriority="high" />
             </div>
           </section>
 
@@ -224,7 +226,7 @@
                       class="lumina-slide-img"
                       data-zoom-src="/images/tripos-dashboard.webp"
                       data-zoom-alt="داشبورد متمرکز و نمای کلی سفر در TRIP OS"
-                    />
+                    width="1910" height="925" loading="lazy" decoding="async" />
                     <button class="lumina-slide-zoom-btn" data-zoom-src="/images/tripos-dashboard.webp" data-zoom-alt="داشبورد متمرکز و نمای کلی سفر در TRIP OS" aria-label="بزرگ‌نمایی تصویر">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                     </button>
@@ -247,7 +249,7 @@
                       class="lumina-slide-img"
                       data-zoom-src="/images/tripos-itinerary.webp"
                       data-zoom-alt="برنامه روزانه و تایم‌لاین دقیق در TRIP OS"
-                    />
+                    width="1910" height="925" loading="lazy" decoding="async" />
                     <button class="lumina-slide-zoom-btn" data-zoom-src="/images/tripos-itinerary.webp" data-zoom-alt="برنامه روزانه و تایم‌لاین دقیق در TRIP OS" aria-label="بزرگ‌نمایی تصویر">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                     </button>
@@ -270,7 +272,7 @@
                       class="lumina-slide-img"
                       data-zoom-src="/images/tripos-destinations.webp"
                       data-zoom-alt="مدیریت مقاصد و هاب‌های سفر در TRIP OS"
-                    />
+                    width="1910" height="925" loading="lazy" decoding="async" />
                     <button class="lumina-slide-zoom-btn" data-zoom-src="/images/tripos-destinations.webp" data-zoom-alt="مدیریت مقاصد و هاب‌های سفر در TRIP OS" aria-label="بزرگ‌نمایی تصویر">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                     </button>
@@ -293,7 +295,7 @@
                       class="lumina-slide-img"
                       data-zoom-src="/images/tripos-workspace.webp"
                       data-zoom-alt="ورک‌اسپیس سفر و مدیریت فعالیت‌ها در TRIP OS"
-                    />
+                    width="1910" height="925" loading="lazy" decoding="async" />
                     <button class="lumina-slide-zoom-btn" data-zoom-src="/images/tripos-workspace.webp" data-zoom-alt="ورک‌اسپیس سفر و مدیریت فعالیت‌ها در TRIP OS" aria-label="بزرگ‌نمایی تصویر">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                     </button>
@@ -486,7 +488,7 @@
                 <img src="/images/fitpredict-hero-fill.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="work-card-shot">
-                <img src="/images/fitpredict-hero.webp" alt="FITPREDICT تحلیل هوشمند بیومتریک و تناسب اندام" loading="lazy"
+                <img src="/images/fitpredict-hero.webp" alt="FITPREDICT سیستم هوشمند تناسب اندام" loading="lazy"
                   decoding="async" width="1024" height="496" />
                 <div class="card-sheen"></div>
                 <span class="liquid-glass-pill work-card-index">پروژه ۰۳</span>
@@ -499,8 +501,8 @@
                   <span class="liquid-glass-pill">Machine Learning</span>
                 </div>
                 <h3 class="work-card-line work-card-title"><span
-                    class="work-card-line-inner">FITPREDICT — تحلیل هوشمند بیومتریک</span></h3>
-                <p class="work-card-desc">پلتفرم هوشمند تحلیل داده‌های فیزیولوژیک و تجویز بلادرنگ برنامه‌های تغذیه و تمرین دقیق ورزشی.</p>
+                    class="work-card-line-inner">FITPREDICT — سیستم هوشمند تناسب اندام</span></h3>
+                <p class="work-card-desc">پروژه ورزش و سلامت با هوش مصنوعی، شامل ارزیابی وضعیت بدن، برنامه تمرینی اختصاصی و رژیم غذایی دقیق.</p>
                 <div class="work-card-cta">
                   <span>مشاهده پروژه</span>
                 </div>
@@ -525,7 +527,7 @@
         <!-- Column 1: Brand, Bio & Socials -->
         <div class="site-footer-brand-wrap">
           <a href="/" class="site-footer-logo-row" aria-label="صفحه اصلی امین اسماعیل زاده">
-            <img src="/images/logo-transparent.png" alt="AMIN.EZ" class="site-footer-logo-img" width="44" height="44" />
+            <img src="/images/logo-transparent.png" alt="AMIN.EZ" class="site-footer-logo-img" width="44" height="44" loading="lazy" decoding="async" />
             <span class="site-footer-brand-name">امین اسماعیل زاده</span>
           </a>
           <p class="site-footer-bio" style="color: #ffffff;">
@@ -614,9 +616,8 @@
     <div class="lumina-lightbox-caption" id="luminaLightboxCaption"></div>
   </div>
 
-  <!-- Global Main JS Bundle (Provides Lenis, Cursor, Navigation, etc.) -->
 
-  <!-- Dedicated Lumina Carousel & Animations Engine -->
+  <!-- Dedicated Lumina Carousel & Animations Engine -->
 
   <!-- Explicit Hash Navigation Handler for Cross-Page Anchors -->
   <script>

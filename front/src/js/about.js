@@ -27,6 +27,9 @@ export function initAboutSection() {
 
   // 2. Zone 3: Dark Stats Bar & Live Numeric Counters
   setupStatsCounters();
+
+  // 3. Footer Giant Brand Wordmark (Left-to-Right Letter Reveal)
+  setupFooterWordmark();
 }
 
 /**
@@ -278,5 +281,46 @@ function setupAboutReadMore() {
     setTimeout(() => {
       ScrollTrigger.refresh();
     }, 450);
+  });
+}
+
+/**
+ * Footer Giant Wordmark ("AMIN EZ") — Left-to-Right Letter-by-Letter Reveal & Circular Cursor Spotlight
+ */
+export function setupFooterWordmark() {
+  const wrap = document.querySelector('.pf-giant-wordmark-wrap');
+  if (!wrap || wrap.dataset.wordmarkInit === 'true') return;
+  wrap.dataset.wordmarkInit = 'true';
+  const baseChars = wrap.querySelectorAll('.pf-giant-wordmark-base .pf-char');
+  const glowChars = wrap.querySelectorAll('.pf-giant-wordmark-glow .pf-char');
+  if (!baseChars.length) return;
+
+  const animateSet = (chars) => {
+    gsap.fromTo(
+      chars,
+      { opacity: 0, y: 26 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.65,
+        stagger: 0.085,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: wrap,
+          start: 'top 92%',
+          once: true
+        }
+      }
+    );
+  };
+
+  animateSet(baseChars);
+  if (glowChars.length) animateSet(glowChars);
+
+  // Circular radial spotlight tracking cursor position (pure white/silver, no purple)
+  wrap.addEventListener('mousemove', (e) => {
+    const rect = wrap.getBoundingClientRect();
+    wrap.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+    wrap.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
   });
 }

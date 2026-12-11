@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Project Pages — Dark Canvas Theme
+   - Single project pages: same canvas as "تجربیات حرفه‌ای" (#experience)
+   - All-projects archive: same canvas as "پروژه‌های منتخب" (#projects)
+   Loaded after lumina-redesign.css / projects-archive.css to override the light theme.
+   ========================================================================== */
+
+body.lumina-showcase-page {
+  --lumina-bw-bg: #191920;
+  --lumina-bw-surface: rgba(255, 255, 255, 0.03);
+  --lumina-bw-card: rgba(255, 255, 255, 0.04);
+  --lumina-bw-border: rgba(255, 255, 255, 0.09);
+  --lumina-bw-border-medium: rgba(255, 255, 255, 0.16);
+  --lumina-bw-border-dark: #F4F4F5;
+  --lumina-bw-text-head: #F4F4F5;
+  --lumina-bw-text-body: #A1A1AA;
+  --lumina-bw-text-muted: #8E8E99;
+  --lumina-bw-pill-bg: rgba(255, 255, 255, 0.06);
+  --lumina-bw-pill-border: rgba(255, 255, 255, 0.12);
+  --lumina-bw-pill-text: #E4E4E7;
+
+  /* Solid base on body; radial-gradient canvas moves to GPU-composited ::after layer */
+  position: relative;
+  isolation: isolate;
+  background-color: #191920;
+  background-image: none;
+  color: #F4F4F5;
+}
+
+body.lumina-showcase-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  background-color: #191920;
+  background-image:
+    radial-gradient(ellipse 48% 42% at 12% 32%, rgba(0, 0, 0, 0.72) 0%, rgba(5, 5, 8, 0.32) 48%, transparent 74%),
+    radial-gradient(ellipse 46% 46% at 88% 64%, rgba(0, 0, 0, 0.68) 0%, rgba(5, 5, 8, 0.28) 48%, transparent 74%),
+    radial-gradient(ellipse 52% 40% at 50% 94%, rgba(0, 0, 0, 0.56) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 38% at 82% 24%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  background-size: 100% 100%;
+}
+
+/* All-projects archive: Selected Works canvas */
+body.lumina-showcase-page.projects-archive-page {
+  --lumina-bw-bg: #060608;
+  background-color: #060608;
+  background-image: none;
+}
+
+body.lumina-showcase-page.projects-archive-page::after {
+  background-color: #060608;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 16%, rgba(180, 180, 195, 0.16) 0%, rgba(100, 100, 115, 0.08) 45%, transparent 75%),
+    radial-gradient(circle 600px at 8% 45%, rgba(150, 150, 165, 0.11) 0%, rgba(60, 60, 70, 0.04) 50%, transparent 75%),
+    radial-gradient(circle 650px at 92% 60%, rgba(150, 150, 165, 0.11) 0%, rgba(60, 60, 70, 0.04) 50%, transparent 75%),
+    radial-gradient(ellipse 85% 45% at 50% 88%, rgba(140, 140, 155, 0.10) 0%, rgba(50, 50, 60, 0.03) 55%, transparent 80%);
+  background-size: 100% 100%;
+}
+
+/* Breadcrumbs */
+body.lumina-showcase-page .lumina-breadcrumbs a:hover,
+body.lumina-showcase-page .lumina-breadcrumbs .active {
+  color: #FFFFFF;
+}
+
+/* Back button: keep readable on dark canvas */
+body.lumina-showcase-page .nav-back-glass-btn {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Glass card surfaces */
+body.lumina-showcase-page .lumina-info-card,
+body.lumina-showcase-page .lumina-stage-card,
+body.lumina-showcase-page .lumina-about-section,
+body.lumina-showcase-page .lumina-carousel-section,
+body.lumina-showcase-page .lumina-next-card,
+body.lumina-showcase-page .lumina-quick-contact-section {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+  color: #F4F4F5;
+}
+
+body.lumina-showcase-page .lumina-info-card:hover,
+body.lumina-showcase-page .lumina-next-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+
+body.lumina-showcase-page .lumina-info-card-top-tag {
+  background: #F4F4F5;
+  color: #0A0A0A;
+}
+
+body.lumina-showcase-page .lumina-pill:hover {
+  background: #F4F4F5;
+  color: #0A0A0A;
+  border-color: #F4F4F5;
+}
+
+/* Buttons */
+body.lumina-showcase-page .lumina-btn-primary {
+  background: #F4F4F5;
+  color: #0A0A0A !important;
+}
+body.lumina-showcase-page .lumina-btn-primary:hover { background: #FFFFFF; }
+body.lumina-showcase-page .lumina-btn-primary svg { stroke: #0A0A0A; }
+
+body.lumina-showcase-page .lumina-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #F4F4F5 !important;
+}
+body.lumina-showcase-page .lumina-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Stage & about */
+body.lumina-showcase-page .lumina-stage-frame { border-color: rgba(255, 255, 255, 0.1); }
+body.lumina-showcase-page .lumina-about-content p { color: #C4C4CC; }
+body.lumina-showcase-page .lumina-tech-summary-box {
+  background: rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Carousel */
+body.lumina-showcase-page .lumina-carousel-slide { background: rgba(255, 255, 255, 0.03); }
+body.lumina-showcase-page .lumina-slide-media { background: #111116; }
+body.lumina-showcase-page .lumina-slide-body { background: rgba(255, 255, 255, 0.02); }
+body.lumina-showcase-page .lumina-carousel-arrow {
+  background: rgba(255, 255, 255, 0.05);
+  color: #F4F4F5;
+}
+body.lumina-showcase-page .lumina-carousel-arrow:hover {
+  background: #F4F4F5;
+  color: #0A0A0A;
+  border-color: #F4F4F5;
+}
+body.lumina-showcase-page .lumina-carousel-dot { background: rgba(255, 255, 255, 0.2); }
+body.lumina-showcase-page .lumina-carousel-dot.active { background: #F4F4F5; }
+body.lumina-showcase-page .lumina-carousel-dot:hover:not(.active) { background: rgba(255, 255, 255, 0.45); }
+
+/* Next project card */
+body.lumina-showcase-page .lumina-next-media { background: #111116; }
+body.lumina-showcase-page .lumina-next-tag,
+body.lumina-showcase-page .lumina-next-desc { color: #A1A1AA; }
+body.lumina-showcase-page .lumina-next-title,
+body.lumina-showcase-page .lumina-next-btn-text { color: #F4F4F5; }
+
+/* Quick contact card */
+body.lumina-showcase-page .lumina-contact-card-tag,
+body.lumina-showcase-page .lumina-contact-card-title,
+body.lumina-showcase-page .lumina-channel-name,
+body.lumina-showcase-page .lumina-quick-nav-title { color: #F4F4F5; }
+body.lumina-showcase-page .lumina-contact-card-desc,
+body.lumina-showcase-page .lumina-channel-handle { color: #A1A1AA; }
+body.lumina-showcase-page .lumina-channel-item {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body.lumina-showcase-page .lumina-channel-item:hover {
+  background: #F4F4F5;
+  border-color: #F4F4F5;
+}
+body.lumina-showcase-page .lumina-channel-item:hover .lumina-channel-name { color: #0A0A0A; }
+body.lumina-showcase-page .lumina-channel-item:hover .lumina-channel-handle { color: #52525B; }
+body.lumina-showcase-page .lumina-channel-icon { background: #F4F4F5; color: #0A0A0A; }
+body.lumina-showcase-page .lumina-channel-item:hover .lumina-channel-icon { background: #0A0A0A; color: #FFFFFF; }
+body.lumina-showcase-page .lumina-quick-nav-block { border-top-color: rgba(255, 255, 255, 0.1); }
+body.lumina-showcase-page .lumina-quick-nav-link {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F4F4F5;
+}
+body.lumina-showcase-page .lumina-quick-nav-link:hover {
+  background: #F4F4F5;
+  color: #0A0A0A;
+  border-color: #F4F4F5;
+}
+body.lumina-showcase-page .lumina-back-top-link { color: #F4F4F5; }
+
+/* "Other works" heading & archive hero */
+body.lumina-showcase-page .project-other-subtitle,
+body.projects-archive-page .projects-script-subtitle {
+  color: #E4E4E7 !important;
+}
+body.projects-archive-page .archive-hero-title { color: #FFFFFF; }
+body.projects-archive-page .archive-hero { border-bottom-color: rgba(255, 255, 255, 0.08); }
+
+/* Return-transition flash cover should match the dark canvas */
+html.is-returning-from-project body.lumina-showcase-page::before {
+  background: #191920 !important;
+}
+html.is-returning-from-project body.projects-archive-page::before {
+  background: #060608 !important;
+}

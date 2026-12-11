@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="parsianBg" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#0E4F3E"/>
+      <stop offset="58%" stop-color="#083328"/>
+      <stop offset="100%" stop-color="#041E17"/>
+    </radialGradient>
+    <linearGradient id="parsianMint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Emerald Tech Canvas -->
+  <rect width="512" height="512" fill="url(#parsianBg)"/>
+
+  <!-- Subtle Geometric Hex Frame -->
+  <polygon
+    points="256,82 368,146 368,274 256,338 144,274 144,146"
+    fill="none"
+    stroke="#34D399"
+    stroke-width="2.5"
+    stroke-opacity="0.28"
+  />
+
+  <!-- Crisp White + Emerald Geometric PT Tech Monogram -->
+  <g transform="translate(0, -6)">
+    <!-- Letter P (Crisp White) -->
+    <path
+      d="M168 296 V148 H236 C268 148 288 166 288 194 C288 222 268 240 236 240 H198"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="18"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+    />
+    <!-- Circuit accent bar inside P -->
+    <path
+      d="M198 180 H234 C246 180 254 186 254 194 C254 202 246 208 234 208 H212"
+      fill="none"
+      stroke="url(#parsianMint)"
+      stroke-width="7"
+      stroke-linecap="round"
+    />
+    <circle cx="212" cy="208" r="6" fill="#6EE7B7"/>
+
+    <!-- Letter T (Interlocking Crisp White + Mint Accent) -->
+    <path
+      d="M276 176 H356"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="18"
+      stroke-linecap="square"
+    />
+    <path
+      d="M316 176 V296"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="18"
+      stroke-linecap="square"
+    />
+    <!-- Emerald signal trace & nodes -->
+    <path
+      d="M250 264 H284 V296"
+      fill="none"
+      stroke="url(#parsianMint)"
+      stroke-width="7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <circle cx="250" cy="264" r="6.5" fill="#FFFFFF"/>
+    <circle cx="352" cy="176" r="5" fill="#34D399"/>
+  </g>
+
+  <!-- Crisp White Wordmark -->
+  <text
+    x="256"
+    y="384"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+    font-size="34"
+    font-weight="700"
+    letter-spacing="7.5"
+  >PARSIAN TECH</text>
+  <rect x="218" y="402" width="76" height="3.5" rx="2" fill="url(#parsianMint)" opacity="0.9"/>
+</svg>

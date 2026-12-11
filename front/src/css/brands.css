@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Brands & Collaborations Section — افتخار همکاری با برندهای منتخب
+   Black Canvas with Soft Gray Halos & Seamless Black Top Fade from Hero
+   Compact Circular Brand Marks with Brand Name Below & Bespoke Brand Colors
+   ========================================================================== */
+
+.brands-section {
+  position: relative;
+  background-color: #050506;
+  background-image:
+    radial-gradient(ellipse 52% 48% at 18% 58%, rgba(161, 161, 170, 0.13) 0%, rgba(113, 113, 122, 0.04) 48%, transparent 74%),
+    radial-gradient(ellipse 48% 52% at 82% 68%, rgba(180, 180, 190, 0.11) 0%, rgba(113, 113, 122, 0.04) 46%, transparent 72%),
+    radial-gradient(ellipse 62% 45% at 50% 90%, rgba(135, 135, 145, 0.10) 0%, transparent 70%);
+  padding-top: clamp(4.5rem, 7.5vw, 6.5rem);
+  padding-bottom: clamp(4.5rem, 7.5vw, 6.5rem);
+  overflow: hidden;
+  color: #F4F4F5;
+  direction: rtl;
+  z-index: 2;
+}
+
+/* Seamless black fade at the top of Brands section matching Hero's black bottom */
+.brands-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: clamp(96px, 12vw, 160px);
+  background: linear-gradient(
+    to bottom,
+    #050506 0%,
+    rgba(5, 5, 6, 0.88) 38%,
+    rgba(5, 5, 6, 0.42) 72%,
+    rgba(5, 5, 6, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Header & Layered Geometric English Watermark Behind Persian Title
+   -------------------------------------------------------------------------- */
+.brands-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 4.2vw, 3.6rem);
+  padding-top: clamp(1.2rem, 2.4vw, 2rem);
+  position: relative;
+  z-index: 2;
+}
+
+.brands-title-stack {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.brands-bg-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -76%);
+  z-index: 0;
+  font-family: 'Exo 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(2.1rem, 5.8vw, 4.75rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  direction: ltr;
+  background: linear-gradient(
+    180deg,
+    rgba(228, 228, 231, 0.34) 0%,
+    rgba(161, 161, 170, 0.14) 58%,
+    rgba(113, 113, 122, 0.02) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+.brands-title {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-vazir);
+  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0;
+  text-wrap: balance;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.72);
+}
+
+.brands-title-muted {
+  color: #A1A1AA;
+}
+
+/* --------------------------------------------------------------------------
+   Infinite Loop Marquee Viewport & Track (Left-to-Right Motion)
+   -------------------------------------------------------------------------- */
+.brands-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  direction: ltr; /* LTR coordinates for pure left-to-right flow */
+  padding: 0.75rem 0 1.25rem;
+  z-index: 2;
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+.brands-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: flex-start;
+}
+
+.brands-marquee-group {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.8rem, 2.8vw, 2.65rem);
+  padding-right: clamp(1.8rem, 2.8vw, 2.65rem);
+  flex-shrink: 0;
+  will-change: transform;
+  transform: translateZ(0);
+  animation: brandsMarqueeLTR 20s linear infinite;
+}
+
+/* Smooth pause on hover or touch */
+.brands-marquee-viewport:hover .brands-marquee-group,
+.brands-marquee-viewport:active .brands-marquee-group {
+  animation-play-state: paused !important;
+}
+
+/* Continuous Translation from Left (-100%) to Right (0%) */
+@keyframes brandsMarqueeLTR {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Brand Item: Compact Circular Logo Disc + Brand Name Below
+   -------------------------------------------------------------------------- */
+.brand-card {
+  --brand-color: #E4E4E7;
+  --brand-tint: rgba(228, 228, 231, 0.14);
+  --brand-ring: rgba(228, 228, 231, 0.28);
+
+  position: relative;
+  direction: rtl;
+  flex: 0 0 auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.85rem;
+  text-align: center;
+  user-select: none;
+}
+
+/* Distinct brand color themes (6 selected brands) */
+.brand-card--modstyle {
+  --brand-color: #FFFFFF;
+  --brand-tint: rgba(255, 255, 255, 0.14);
+  --brand-ring: rgba(255, 255, 255, 0.34);
+  --brand-disc: linear-gradient(160deg, rgba(24, 24, 28, 0.94) 0%, rgba(8, 8, 10, 0.98) 100%);
+}
+
+.brand-card--arman {
+  --brand-color: #CBD5E1;
+  --brand-tint: rgba(30, 58, 138, 0.32);
+  --brand-ring: rgba(148, 163, 184, 0.38);
+  --brand-disc: linear-gradient(160deg, rgba(20, 35, 62, 0.94) 0%, rgba(10, 18, 34, 0.98) 100%);
+}
+
+.brand-card--parsian {
+  --brand-color: #60A5FA;
+  --brand-tint: rgba(59, 130, 246, 0.24);
+  --brand-ring: rgba(96, 165, 250, 0.42);
+  --brand-disc: linear-gradient(160deg, rgba(16, 36, 70, 0.92) 0%, rgba(9, 18, 36, 0.98) 100%);
+}
+
+.brand-card--mehr {
+  --brand-color: #F5EFE6;
+  --brand-tint: rgba(245, 239, 230, 0.14);
+  --brand-ring: rgba(245, 239, 230, 0.36);
+  --brand-disc: linear-gradient(160deg, rgba(22, 21, 20, 0.95) 0%, rgba(8, 8, 9, 0.98) 100%);
+}
+
+.brand-card--lumora {
+  --brand-color: #E6D5B8;
+  --brand-tint: rgba(198, 156, 109, 0.22);
+  --brand-ring: rgba(214, 182, 140, 0.4);
+  --brand-disc: linear-gradient(160deg, rgba(46, 36, 28, 0.92) 0%, rgba(24, 18, 14, 0.96) 100%);
+}
+
+.brand-card--roastory {
+  --brand-color: #F5E6D3;
+  --brand-tint: rgba(168, 114, 72, 0.26);
+  --brand-ring: rgba(198, 152, 114, 0.42);
+  --brand-disc: linear-gradient(160deg, rgba(52, 32, 22, 0.94) 0%, rgba(24, 14, 10, 0.98) 100%);
+}
+
+.brand-card-logo {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 25%, var(--brand-tint) 0%, transparent 68%),
+    var(--brand-disc, linear-gradient(160deg, rgba(34, 34, 40, 0.86) 0%, rgba(15, 15, 19, 0.94) 100%));
+  border: 1px solid var(--brand-ring);
+  color: var(--brand-color);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 10px 24px rgba(0, 0, 0, 0.55);
+  transform: translateZ(0);
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.38s ease,
+    background 0.35s ease;
+}
+
+/* Subtle mouse spotlight inside circle */
+.brand-card-logo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--brand-tint) 0%, transparent 68%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.brand-card:hover .brand-card-logo {
+  transform: translateY(-4px) scale(1.06);
+  border-color: var(--brand-color);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.24) inset,
+    0 14px 30px rgba(0, 0, 0, 0.65),
+    0 0 22px var(--brand-tint);
+}
+
+.brand-card:hover .brand-card-logo::before {
+  opacity: 1;
+}
+
+.brand-card-logo img,
+.brand-logo-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-card:hover .brand-card-logo img,
+.brand-card:hover .brand-logo-img {
+  transform: scale(1.06);
+}
+
+.brand-card-name {
+  font-family: 'Exo 2', var(--font-vazir), sans-serif;
+  font-size: clamp(0.86rem, 0.96vw, 0.96rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  direction: ltr;
+  color: #E4E4E7;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.brand-card:hover .brand-card-name {
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .brands-section {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+
+  .brand-card {
+    gap: 0.55rem;
+  }
+
+  .brand-card-logo {
+    width: 88px;
+    height: 88px;
+  }
+
+  .brand-card-name {
+    font-size: 0.82rem;
+  }
+
+  .brands-marquee-group {
+    gap: 1.2rem;
+    padding-right: 1.2rem;
+    animation-duration: 15s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands-marquee-group {
+    animation: none !important;
+  }
+
+  .brands-marquee-viewport {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

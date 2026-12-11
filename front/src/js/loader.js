@@ -30,19 +30,31 @@ function orchestrateHeroEntrance(onFinished) {
   // 3. Right CTA & theme buttons appear
   tl.fromTo('.nav-right-actions', { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.6 }, 0.2);
 
-  // 5. Hero heading line reveal
+  // 5. Hero editorial masthead, copy & portrait reveal
+  tl.fromTo('.hero-brand-masthead',
+    { y: 20, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' },
+    0.25
+  );
+
+  tl.fromTo('.hero-eyebrow-label',
+    { y: 12, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.6 },
+    0.35
+  );
+
   tl.fromTo('.hero-heading-inner',
     { y: '105%', opacity: 0 },
-    { y: '0%', opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power4.out' },
+    { y: '0%', opacity: 1, duration: 0.85, ease: 'power4.out' },
     0.45
   );
 
-  // 6. Description appears
-  tl.fromTo('.hero-description', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, 0.65);
+  tl.fromTo('.hero-brand-role, .hero-brand-bio, .hero-brand-footer',
+    { y: 14, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.65, stagger: 0.08 },
+    0.55
+  );
 
-  // 7. CTA Buttons appear
-  tl.fromTo('.hero-cta-group .btn-wrap', { opacity: 0, y: 25 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.7 }, 0.8);
-
-  // 8. Statistics appear
-  tl.fromTo('.hero-stat-item', { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.7 }, 0.95);
+  // 6. Portrait & gray circle appear
+  tl.fromTo('.hero-portrait-col', { opacity: 0, y: 24, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out' }, 0.45);
 }

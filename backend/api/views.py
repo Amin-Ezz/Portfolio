@@ -1,6 +1,7 @@
 from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle, ScopedRateThrottle
 from django.utils import timezone
 from .models import ContactMessage, Project, Skill, ProfileInfo
 from .serializers import (
@@ -18,13 +19,23 @@ class HealthCheckView(APIView):
             "status": "healthy",
             "message": "سیستم بک‌اند پورتفولیو فعال و پاسخگو است.",
             "server_time": timezone.now().isoformat(),
-            "framework": "Django 5.2 & Django REST Framework"
         })
 
 
 class ContactMessageCreateView(APIView):
-    """Receives contact form submissions from the website."""
+    """Receives contact form submissions from the website with rate limiting & honeypot protection."""
+    throttle_classes = [ScopedRateThrottle, AnonRateThrottle]
+    throttle_scope = 'contact'
+
     def post(self, request):
+        # Honeypot trap: bots fill hidden fields; return synthetic 201 without writing to DB
+        honeypot = str(request.data.get('website', '') or '').strip()
+        if honeypot:
+            return Response({
+                "success": True,
+                "message": "پیام شما با موفقیت دریافت و ثبت گردید. در اسرع وقت پاسخ خواهم داد.",
+            }, status=status.HTTP_201_CREATED)
+
         serializer = ContactMessageSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save()
@@ -70,10 +81,8 @@ class SkillListView(APIView):
 
 
 class ProfileInfoView(APIView):
-    """Returns personal and contact details."""
+    """Returns personal and contact details without mutating DB on GET."""
     def get(self, request):
-        profile = ProfileInfo.objects.first()
-        if not profile:
-            profile = ProfileInfo.objects.create()
+        profile = ProfileInfo.objects.first() or ProfileInfo()
         serializer = ProfileInfoSerializer(profile)
         return Response(serializer.data)

@@ -5,6 +5,8 @@ Full-stack Portfolio Architecture for AMIN.EZ (aminez.ir)
 
 from pathlib import Path
 import os
+from django.core.exceptions import ImproperlyConfigured
+from django.core.management.utils import get_random_secret_key
 try:
     from dotenv import load_dotenv
     # Load environment variables from .env file
@@ -16,12 +18,15 @@ except ImportError:
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security Settings
-SECRET_KEY = os.environ.get(
-    'DJANGO_SECRET_KEY',
-    'django-insecure-2$)br0v2n_ymgkhejd)g18!%fehq#4!%8x8iewt%sjx+w-=ihn'
-)
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in ('true', '1', 'yes')
 
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('true', '1', 'yes')
+_env_secret = os.environ.get('DJANGO_SECRET_KEY', '').strip()
+if not _env_secret or _env_secret.startswith('django-insecure-') or 'change-this' in _env_secret:
+    if not DEBUG:
+        raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set to a strong secret in production.")
+    SECRET_KEY = get_random_secret_key()
+else:
+    SECRET_KEY = _env_secret
 
 # Allowed Hosts
 hosts_env = os.environ.get(
@@ -151,7 +156,8 @@ cors_origins_env = os.environ.get(
     'https://aminez.ir,https://www.aminez.ir,http://127.0.0.1:8000,http://localhost:3000'
 )
 CORS_ALLOWED_ORIGINS = [c.strip() for c in cors_origins_env.split(',') if c.strip()]
-CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_CREDENTIALS = False
+CORS_ALLOW_METHODS = ['GET', 'POST', 'OPTIONS']
 
 # CSRF Trusted Origins (Mandatory for Django 4/5 over HTTPS)
 csrf_origins_env = os.environ.get(
@@ -160,6 +166,17 @@ csrf_origins_env = os.environ.get(
 )
 CSRF_TRUSTED_ORIGINS = [c.strip() for c in csrf_origins_env.split(',') if c.strip()]
 
+# Baseline Security Headers & Payload Limits (Active in all environments)
+X_FRAME_OPTIONS = 'DENY'
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin'
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax'
+DATA_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024  # 2 MB
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 100
+
 # SSL & Security Headers
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_SSL_REDIRECT = os.environ.get('SECURE_SSL_REDIRECT', 'False').lower() in ('true', '1', 'yes')
@@ -167,9 +184,6 @@ SECURE_SSL_REDIRECT = os.environ.get('SECURE_SSL_REDIRECT', 'False').lower() in 
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    X_FRAME_OPTIONS = 'DENY'
-    SECURE_BROWSER_XSS_FILTER = True
-    SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', 31536000))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
@@ -184,8 +198,18 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_PARSER_CLASSES': [
         'rest_framework.parsers.JSONParser',
-        'rest_framework.parsers.FormParser',
-        'rest_framework.parsers.MultiPartParser',
     ],
+    'DEFAULT_AUTHENTICATION_CLASSES': [],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',
+    ],
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.ScopedRateThrottle',
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '60/min',
+        'contact': '5/min',
+    },
 }
 

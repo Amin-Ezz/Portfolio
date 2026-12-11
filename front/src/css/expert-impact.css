@@ -7,8 +7,8 @@
 .expert-impact-section,
 .services-section {
   position: relative;
-  background-color: #FFFFFF;
-  color: #0A0A0A;
+  background-color: #191920;
+  color: #F4F4F5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,32 +17,32 @@
   overflow: hidden;
   direction: rtl;
   z-index: 3;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-  /* Delicate luxury grid and radial depth tailored for pure white canvas */
+  /* Dark-gray canvas with subtle black radial halos & white ambient highlight matching #experience */
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.035) 0%, transparent 70%);
-  background-size: 72px 72px, 72px 72px, 100% 100%;
+    radial-gradient(ellipse 48% 42% at 12% 28%, rgba(0, 0, 0, 0.72) 0%, rgba(5, 5, 8, 0.32) 48%, transparent 74%),
+    radial-gradient(ellipse 46% 46% at 88% 68%, rgba(0, 0, 0, 0.68) 0%, rgba(5, 5, 8, 0.28) 48%, transparent 74%),
+    radial-gradient(ellipse 52% 40% at 50% 94%, rgba(0, 0, 0, 0.56) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 38% at 82% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
 }
 
 @media (max-width: 860px) {
   .expert-impact-section,
   .services-section {
-    background-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.04) 0%, transparent 75%);
-    background-size: 100% 100%;
+    background-image:
+      radial-gradient(ellipse 65% 42% at 50% 20%, rgba(0, 0, 0, 0.62) 0%, transparent 75%),
+      radial-gradient(ellipse 60% 45% at 50% 85%, rgba(0, 0, 0, 0.55) 0%, transparent 75%);
   }
 }
 
-/* Subtle top hairline shadow transition */
+/* Subtle top black atmospheric transition */
 .expert-impact-section::before,
 .services-section::before {
   content: "";
   position: absolute;
   inset-inline: 0;
   top: 0;
-  height: 24px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.03) 0%, transparent 100%);
+  height: clamp(60px, 8vw, 110px);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -72,26 +72,26 @@
   gap: 0.55rem;
   padding: 0.4rem 1.05rem;
   border-radius: 9999px;
-  background: rgba(10, 10, 10, 0.04);
-  border: 1px solid rgba(10, 10, 10, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--font-vazir);
   font-size: 0.85rem;
   font-weight: 600;
-  color: #525252;
+  color: #D4D4D8;
   margin-bottom: 1rem;
   transition: all 0.3s ease;
 }
 
 .services-badge:hover {
-  background: rgba(10, 10, 10, 0.07);
-  color: #0A0A0A;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
 }
 
 .services-badge-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #0A0A0A;
+  background: #FFFFFF;
   animation: servicePulse 2s infinite ease-in-out;
 }
 
@@ -120,10 +120,10 @@
   font-size: clamp(2.2rem, 4.2vw, 3.3rem);
   font-weight: 900;
   line-height: 1.25;
-  color: #0A0A0A;
+  color: #FFFFFF;
   letter-spacing: -0.025em;
   margin: 0 0 1rem;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
 }
 
 /* Interactive Handshake Icon (کنار تیتر راه‌های همکاری با من) */
@@ -200,7 +200,7 @@
   font-size: clamp(0.98rem, 1.2vw, 1.12rem);
   font-weight: 400;
   line-height: 1.9;
-  color: #555555;
+  color: rgba(244, 244, 245, 0.74);
   max-width: 660px;
   margin: 0;
 }
@@ -217,8 +217,8 @@
   margin: 0 auto clamp(2rem, 3vw, 2.75rem);
   padding: 0.35rem;
   border-radius: 9999px;
-  background: rgba(10, 10, 10, 0.045);
-  border: 1px solid rgba(10, 10, 10, 0.09);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .services-tab {
@@ -231,7 +231,7 @@
   font-family: var(--font-vazir);
   font-size: clamp(0.9rem, 1.05vw, 1rem);
   font-weight: 700;
-  color: #6B7280;
+  color: #A1A1AA;
   padding: 0.6rem clamp(1.4rem, 2.4vw, 2.4rem);
   border-radius: 9999px;
   transition: color 0.35s ease;
@@ -240,15 +240,15 @@
 }
 
 .services-tab:hover {
-  color: #0A0A0A;
-}
-
-.services-tab.is-active {
   color: #FFFFFF;
 }
 
+.services-tab.is-active {
+  color: #0A0A0D;
+}
+
 .services-tab:focus-visible {
-  outline: 2px solid #0A0A0A;
+  outline: 2px solid #FFFFFF;
   outline-offset: 3px;
 }
 
@@ -259,8 +259,8 @@
   top: 0.35rem;
   bottom: 0.35rem;
   border-radius: 9999px;
-  background: #0A0A0A;
-  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.35);
+  background: #FFFFFF;
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
               width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, width;
@@ -292,9 +292,16 @@
 }
 
 .service-card {
+  --card-accent: #FFFFFF;
+  --card-tint: rgba(255, 255, 255, 0.08);
+  --card-ring: rgba(255, 255, 255, 0.16);
+
   position: relative;
-  background: rgba(255, 255, 255, 0.55);
-  border: 2px solid rgba(10, 10, 10, 0.55);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, var(--card-tint) 0%, transparent 68%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 34%, transparent 64%),
+    linear-gradient(165deg, rgba(34, 34, 42, 0.88) 0%, rgba(16, 16, 22, 0.94) 100%);
+  border: 1px solid var(--card-ring);
   border-radius: 22px;
   padding: clamp(1.4rem, 2vw, 1.85rem) clamp(1.4rem, 2vw, 1.95rem);
   display: flex;
@@ -304,21 +311,56 @@
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.45s ease,
               border-color 0.35s ease,
-              background-color 0.35s ease;
+              background 0.35s ease;
   box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.02),
-    0 10px 28px -8px rgba(0, 0, 0, 0.05),
-    0 1px 0 0 rgba(255, 255, 255, 0.7) inset;
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+/* Distinct Per-Card Color Themes (preserving card design) */
+.services-panel[data-panel="services"] .service-card:nth-child(1) {
+  --card-accent: #60A5FA;
+  --card-tint: rgba(59, 130, 246, 0.18);
+  --card-ring: rgba(96, 165, 250, 0.34);
+}
+
+.services-panel[data-panel="services"] .service-card:nth-child(2) {
+  --card-accent: #34D399;
+  --card-tint: rgba(16, 185, 129, 0.18);
+  --card-ring: rgba(52, 211, 153, 0.34);
+}
+
+.services-panel[data-panel="services"] .service-card:nth-child(3) {
+  --card-accent: #FBBF24;
+  --card-tint: rgba(245, 158, 11, 0.18);
+  --card-ring: rgba(251, 191, 36, 0.34);
+}
+
+.services-panel[data-panel="collab"] .service-card:nth-child(1) {
+  --card-accent: #38BDF8;
+  --card-tint: rgba(56, 189, 248, 0.18);
+  --card-ring: rgba(56, 189, 248, 0.34);
+}
+
+.services-panel[data-panel="collab"] .service-card:nth-child(2) {
+  --card-accent: #A78BFA;
+  --card-tint: rgba(139, 92, 246, 0.20);
+  --card-ring: rgba(167, 139, 250, 0.36);
+}
+
+.services-panel[data-panel="collab"] .service-card:nth-child(3) {
+  --card-accent: #FB7185;
+  --card-tint: rgba(244, 63, 94, 0.18);
+  --card-ring: rgba(251, 113, 133, 0.34);
 }
 
 .service-card:hover {
   transform: translateY(-6px);
-  background: rgba(255, 255, 255, 0.68);
-  border-color: rgba(0, 0, 0, 0.8);
+  border-color: var(--card-accent);
   box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.06),
-    0 20px 42px -10px rgba(0, 0, 0, 0.15),
-    0 1px 0 0 rgba(255, 255, 255, 0.8) inset;
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 24px 48px rgba(0, 0, 0, 0.58),
+    0 0 28px var(--card-tint);
 }
 
 /* Card Top: Icon & Big Number */
@@ -333,12 +375,12 @@
   width: 50px;
   height: 50px;
   border-radius: 14px;
-  background: #0A0A0A;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: #0A0A0D;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background 0.3s ease;
 }
 
@@ -351,20 +393,20 @@
   height: 23px;
 }
 
-/* Card Number — Enlarged and Prominent (بزرگ‌تر و برجسته) */
+/* Card Number — Enlarged and Prominent */
 .service-card-number {
   font-family: var(--font-vazir);
   font-size: clamp(2.4rem, 3.4vw, 3.25rem);
   font-weight: 950;
   line-height: 1;
-  color: rgba(10, 10, 10, 0.18);
+  color: rgba(255, 255, 255, 0.14);
   letter-spacing: -0.04em;
   user-select: none;
   transition: transform 0.35s ease, color 0.35s ease;
 }
 
 .service-card:hover .service-card-number {
-  color: rgba(10, 10, 10, 0.34);
+  color: #FFFFFF;
   transform: scale(1.06);
 }
 
@@ -378,7 +420,7 @@
   font-family: var(--font-vazir);
   font-size: 0.78rem;
   font-weight: 700;
-  color: #737373;
+  color: #A1A1AA;
   margin-bottom: 0.3rem;
   letter-spacing: 0.02em;
 }
@@ -387,7 +429,7 @@
   font-family: var(--font-vazir);
   font-size: clamp(1.15rem, 1.3vw, 1.3rem);
   font-weight: 800;
-  color: #0A0A0A;
+  color: #FFFFFF;
   line-height: 1.4;
   margin: 0;
   letter-spacing: -0.015em;
@@ -399,7 +441,7 @@
   font-size: 0.91rem;
   font-weight: 400;
   line-height: 1.8;
-  color: #525252;
+  color: rgba(244, 244, 245, 0.74);
   margin: 0 0 1.25rem;
 }
 
@@ -408,7 +450,7 @@
   list-style: none;
   padding: 1.1rem 0 0;
   margin: 0 0 1.5rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -421,7 +463,7 @@
   gap: 0.6rem;
   font-family: var(--font-vazir);
   font-size: 0.88rem;
-  color: #262626;
+  color: #E4E4E7;
   line-height: 1.45;
   font-weight: 500;
 }
@@ -431,8 +473,8 @@
   height: 18px;
   min-width: 18px;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.12);
-  color: #059669;
+  background: rgba(52, 211, 153, 0.16);
+  color: #34D399;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -456,11 +498,11 @@
   width: 100%;
   padding: 0.76rem 1.25rem;
   border-radius: 12px;
-  background: #0A0A0A;
-  color: #FFFFFF;
-  border: 1px solid #0A0A0A;
+  background: #FFFFFF;
+  color: #0A0A0D;
+  border: 1px solid #FFFFFF;
   font-family: var(--font-vazir);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.88rem;
   text-decoration: none;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -474,10 +516,10 @@
 }
 
 .service-card-cta:hover {
-  background: #262626;
-  color: #FFFFFF;
-  border-color: #262626;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  background: #E4E4E7;
+  color: #0A0A0D;
+  border-color: #E4E4E7;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .service-card-cta:hover .service-cta-arrow {
@@ -485,104 +527,104 @@
 }
 
 /* --------------------------------------------------------------------------
-   Collaboration Cards (نوع همکاری) — Light Gray & White Editorial Theme
-   (رنگ کارت‌های بخش نوع همکاری به رنگ طوسی روشن و سفید)
+   Collaboration Cards (نوع همکاری) — Smoked Dark-Gray & White Editorial Theme
    -------------------------------------------------------------------------- */
 .services-panel[data-panel="collab"] .service-card {
-  background: linear-gradient(165deg, #FFFFFF 0%, #F5F5F7 55%, #EAEAEF 100%);
-  border: 2px solid rgba(10, 10, 10, 0.55);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, var(--card-tint) 0%, transparent 68%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 64%),
+    linear-gradient(165deg, rgba(36, 36, 46, 0.9) 0%, rgba(18, 18, 24, 0.95) 100%);
+  border: 1px solid var(--card-ring);
   box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.03),
-    0 16px 36px -8px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 #FFFFFF;
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 .services-panel[data-panel="collab"] .service-card:hover {
   transform: translateY(-6px);
-  background: linear-gradient(165deg, #FFFFFF 0%, #F9F9FB 55%, #EEEEF4 100%);
-  border-color: rgba(0, 0, 0, 0.85);
+  border-color: var(--card-accent);
   box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.06),
-    0 24px 48px -10px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 #FFFFFF;
+    0 1px 0 rgba(255, 255, 255, 0.24) inset,
+    0 24px 48px rgba(0, 0, 0, 0.6),
+    0 0 28px var(--card-tint);
 }
 
 .services-panel[data-panel="collab"] .service-card-number {
-  color: rgba(10, 10, 10, 0.18);
+  color: rgba(255, 255, 255, 0.14);
 }
 
 .services-panel[data-panel="collab"] .service-card:hover .service-card-number {
-  color: rgba(10, 10, 10, 0.34);
+  color: #FFFFFF;
 }
 
 .services-panel[data-panel="collab"] .service-card-tag {
-  background: #FFFFFF;
-  color: #374151;
+  background: rgba(255, 255, 255, 0.08);
+  color: #E4E4E7;
   padding: 0.3rem 0.85rem;
   border-radius: 9999px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   display: inline-block;
   font-weight: 700;
   font-size: 0.76rem;
   letter-spacing: 0.02em;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .services-panel[data-panel="collab"] .service-card-title {
-  color: #0A0A0A;
+  color: #FFFFFF;
   text-shadow: none;
 }
 
 .services-panel[data-panel="collab"] .service-card-desc {
-  color: #4B5563;
+  color: rgba(244, 244, 245, 0.76);
 }
 
 .services-panel[data-panel="collab"] .service-card-features {
-  border-top-color: rgba(0, 0, 0, 0.08);
+  border-top-color: rgba(255, 255, 255, 0.1);
 }
 
 .services-panel[data-panel="collab"] .service-card-features li {
-  color: #1F2937;
+  color: #E4E4E7;
 }
 
 .services-panel[data-panel="collab"] .feature-check {
-  background: #FFFFFF;
-  color: #111827;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  background: rgba(52, 211, 153, 0.16);
+  color: #34D399;
+  border: none;
+  box-shadow: none;
 }
 
 .services-panel[data-panel="collab"] .service-card-cta {
-  background: #0A0A0A;
-  color: #FFFFFF;
-  border: 1.5px solid #0A0A0A;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  background: #FFFFFF;
+  color: #0A0A0D;
+  border: 1px solid #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 .services-panel[data-panel="collab"] .service-card-cta:hover {
-  background: #262626;
-  color: #FFFFFF;
-  border-color: #262626;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  background: #E4E4E7;
+  color: #0A0A0D;
+  border-color: #E4E4E7;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 /* --------------------------------------------------------------------------
-   Monochrome Black & White Icon Badges for All Cards Across Both Panels
-   (لوگوی مشکی و سفید برای تمام کارت‌های خدمات و نوع همکاری)
+   Monochrome White & Charcoal Icon Badges for All Cards Across Both Panels
    -------------------------------------------------------------------------- */
 .services-panel[data-panel="services"] .service-card .service-card-icon-wrap,
 .services-panel[data-panel="collab"] .service-card .service-card-icon-wrap {
-  background: #0A0A0A;
-  color: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  background: var(--card-tint);
+  color: var(--card-accent);
+  border: 1px solid var(--card-ring);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
 .services-panel[data-panel="services"] .service-card:hover .service-card-icon-wrap,
 .services-panel[data-panel="collab"] .service-card:hover .service-card-icon-wrap {
-  background: #1F1F1F;
-  color: #FFFFFF;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  background: var(--card-accent);
+  color: #0A0A0D;
+  border-color: var(--card-accent);
+  box-shadow: 0 8px 22px var(--card-tint);
   transform: scale(1.08) rotate(-3deg);
 }
 

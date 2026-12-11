@@ -47,7 +47,14 @@ export async function sendContactMessage(payload) {
     body: JSON.stringify(payload)
   });
 
-  const data = await res.json();
+  const rawText = await res.text();
+  let data = {};
+  try {
+    data = rawText ? JSON.parse(rawText) : {};
+  } catch {
+    data = {};
+  }
+
   if (!res.ok) {
     throw {
       status: res.status,
@@ -92,11 +99,13 @@ export function initContactForm() {
     const emailInput = form.querySelector('[name="email"]');
     const subjectInput = form.querySelector('[name="subject"]');
     const messageInput = form.querySelector('[name="message"]');
+    const websiteInput = form.querySelector('[name="website"]');
 
     const name = nameInput ? nameInput.value.trim() : '';
     const email = emailInput ? emailInput.value.trim() : '';
     const subject = subjectInput ? subjectInput.value.trim() : '';
     const message = messageInput ? messageInput.value.trim() : '';
+    const website = websiteInput ? websiteInput.value.trim() : '';
 
     // Frontend quick validation
     if (!name || name.length < 2) {
@@ -126,7 +135,8 @@ export function initContactForm() {
         name,
         email,
         subject,
-        message
+        message,
+        website
       });
 
       // Success
@@ -134,7 +144,9 @@ export function initContactForm() {
       form.reset();
     } catch (err) {
       let errMsg = 'متأسفانه در ارسال پیام خطایی رخ داد. لطفاً مجدداً تلاش فرمایید یا مستقیماً ایمیل بزنید.';
-      if (err.data && err.data.message) {
+      if (err.status === 429) {
+        errMsg = 'تعداد درخواست‌های شما در یک دقیقه بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.';
+      } else if (err.data && err.data.message) {
         errMsg = err.data.message;
       } else if (err.data && err.data.errors) {
         const firstKey = Object.keys(err.data.errors)[0];
@@ -172,12 +184,20 @@ export function initContactForm() {
     if (!statusBox) return;
     statusBox.style.display = 'block';
     statusBox.className = `contact-form-feedback feedback-${type}`;
-    statusBox.innerHTML = `
-      <div style="display: flex; align-items: center; gap: 0.6rem; justify-content: center;">
-        <span>${type === 'success' ? '✓' : '⚠'}</span>
-        <span>${msg}</span>
-      </div>
-    `;
+    statusBox.textContent = '';
+
+    const row = document.createElement('div');
+    row.style.cssText = 'display: flex; align-items: center; gap: 0.6rem; justify-content: center;';
+
+    const icon = document.createElement('span');
+    icon.textContent = type === 'success' ? '✓' : '⚠';
+
+    const text = document.createElement('span');
+    text.textContent = String(msg || '');
+
+    row.appendChild(icon);
+    row.appendChild(text);
+    statusBox.appendChild(row);
 
     if (type === 'success') {
       setTimeout(() => {
