@@ -749,32 +749,47 @@
     padding-bottom: 4.5rem;
   }
 
+  .experience-bg-title {
+    font-size: clamp(1.65rem, 9.4vw, 2.7rem);
+    letter-spacing: 0.07em;
+  }
+
   .experience-timeline {
-    gap: 2rem;
+    gap: 2.25rem;
+    padding-block: 0.75rem;
   }
 
   .experience-curve-svg {
-    display: none;
+    display: block;
+    left: auto;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    transform: none;
+    width: 44px;
+    height: 100%;
   }
 
   .experience-item,
   .experience-item.is-odd,
   .experience-item.is-even {
-    grid-template-columns: 44px 1fr;
+    grid-template-columns: 44px minmax(0, 1fr);
     gap: 1rem;
+    align-items: center;
   }
 
   .experience-item.is-odd .experience-node-col,
   .experience-item.is-even .experience-node-col {
     grid-column: 1;
     grid-row: 1;
-    align-self: start;
+    align-self: center;
   }
 
   .experience-item.is-odd .experience-content,
   .experience-item.is-even .experience-content {
     grid-column: 2;
     grid-row: 1;
+    min-width: 0;
   }
 
   .experience-icon-col {

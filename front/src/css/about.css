@@ -201,25 +201,65 @@
 }
 
 @media (max-width: 960px) {
+  .about-mockup-section {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 0;
+    padding-bottom: 4.5rem;
+    min-height: auto;
+  }
+
   .about-bg-portrait-wrap {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    right: auto;
     width: 100%;
-    opacity: 0.35;
+    height: clamp(320px, 92vw, 460px);
+    opacity: 1;
+    flex-shrink: 0;
+  }
+
+  .about-bg-portrait-img {
+    object-fit: cover;
+    object-position: center 15%;
+  }
+
+  .about-bg-portrait-shadow {
+    background:
+      linear-gradient(
+        180deg,
+        #060608 0%,
+        rgba(6, 6, 8, 0.25) 14%,
+        transparent 30%,
+        transparent 58%,
+        rgba(6, 6, 8, 0.78) 84%,
+        #060608 100%
+      );
+  }
+
+  .about-editorial-container {
+    margin-top: -1.75rem;
   }
 
   .about-editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     min-height: auto;
   }
 
   .about-editorial-visual {
-    order: 2;
-    padding-bottom: 0;
+    display: none;
   }
 
   .about-editorial-info {
     order: 1;
     max-width: 100%;
+    gap: 1.5rem;
+  }
+
+  .about-visual-cta {
+    align-self: flex-start;
   }
 }
 
@@ -1546,6 +1586,8 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
+  min-width: 0;
+  max-width: 100%;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(10, 10, 14, 0.54) 100%);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 26px;
@@ -1646,13 +1688,15 @@
 
 @media (max-width: 960px) {
   .contact-split-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /* Interactive Liquid Glass Contact Form */
 .contact-form-container {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(10, 10, 14, 0.54) 100%);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1722,9 +1766,8 @@
 .contact-input,
 .contact-textarea {
   width: 100%;
-  background: rgba(255, 255, 255, 0.055);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.065);
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   border-radius: 14px;
@@ -1736,7 +1779,6 @@
   direction: rtl;
   contain: layout paint;
   transform: translate3d(0, 0, 0);
-  will-change: transform;
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -2333,5 +2375,107 @@ a.pf-contact-val:hover {
   .contact-channel-card {
     backdrop-filter: blur(10px) saturate(135%);
     -webkit-backdrop-filter: blur(10px) saturate(135%);
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-section {
+    padding: 4.25rem 0 4.75rem;
+  }
+
+  .contact-header-wrap {
+    margin-bottom: 2rem;
+  }
+
+  .contact-bg-watermark {
+    font-size: clamp(2.1rem, 11.5vw, 3.2rem);
+    letter-spacing: 0.06em;
+  }
+
+  .contact-title {
+    font-size: clamp(1.55rem, 6.8vw, 2.1rem);
+    margin-bottom: 1rem;
+  }
+
+  .contact-lede {
+    font-size: 0.94rem;
+    line-height: 1.85;
+    margin-bottom: 0;
+  }
+
+  .contact-split-grid {
+    gap: 1.25rem;
+  }
+
+  .contact-form-container,
+  .contact-info-panel {
+    padding: 1.35rem 1.1rem;
+    border-radius: 20px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .contact-form-title {
+    font-size: 1.08rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .contact-field-group {
+    margin-bottom: 1rem;
+  }
+
+  .contact-input,
+  .contact-textarea {
+    padding: 0.8rem 0.95rem;
+    font-size: 0.9rem;
+  }
+
+  .contact-form-submit-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.96rem;
+  }
+
+  .contact-panel-heading h3 {
+    font-size: 1.12rem;
+  }
+
+  .contact-channel-card {
+    padding: 0.95rem 1rem;
+    gap: 0.85rem;
+    border-radius: 16px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .contact-channel-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .contact-channel-value {
+    font-size: clamp(0.76rem, 3.4vw, 0.88rem);
+  }
+
+  .contact-channel-value-rtl {
+    font-size: 0.86rem;
+  }
+
+  .contact-info-panel .contact-social-row {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .contact-info-panel .contact-social-pill {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
   }
 }

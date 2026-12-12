@@ -365,9 +365,13 @@ function setupScrollAnimations() {
     gsap.from(header.children, {
       y: 40,
       opacity: 0,
+      force3D: true,
       stagger: 0.12,
       duration: 0.9,
       ease: 'power3.out',
+      onComplete: () => {
+        gsap.set(header.children, { clearProps: 'transform,opacity' });
+      },
       scrollTrigger: {
         trigger: header,
         start: 'top 85%',
@@ -390,11 +394,15 @@ function setupScrollAnimations() {
       gsap.set(gridCards, { clearProps: 'all' });
       gsap.set(worksGrid.querySelectorAll('.work-card-line-inner'), { clearProps: 'all' });
     } else {
+      // Disable CSS transitions while GSAP drives the entrance on GPU
+      gridCards.forEach(card => card.classList.add('is-entering'));
+
       // Lightweight initial state — subtle vertical offset for a light entrance
       gsap.set(gridCards, {
         y: isMobile ? 22 : 30,
         opacity: 0,
-        scale: 0.985
+        scale: 0.985,
+        force3D: true
       });
 
       const workTl = gsap.timeline({
@@ -404,8 +412,9 @@ function setupScrollAnimations() {
           once: true
         },
         onComplete: () => {
+          gridCards.forEach(card => card.classList.remove('is-entering'));
           worksGrid.classList.add('is-animated');
-          gsap.set(gridCards, { clearProps: 'transform,scale' });
+          gsap.set(gridCards, { clearProps: 'transform,scale,willChange' });
           gsap.set(worksGrid.querySelectorAll('.work-card-line-inner'), { clearProps: 'all' });
         }
       });
@@ -416,10 +425,12 @@ function setupScrollAnimations() {
           y: 0,
           opacity: 1,
           scale: 1,
+          force3D: true,
           duration: 0.48,
           ease: 'power2.out',
           onComplete: () => {
-            gsap.set(card, { clearProps: 'transform,scale' });
+            card.classList.remove('is-entering');
+            gsap.set(card, { clearProps: 'transform,scale,willChange' });
           }
         }, idx * 0.18);
       });

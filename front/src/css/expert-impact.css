@@ -261,8 +261,6 @@
   border-radius: 9999px;
   background: #FFFFFF;
   box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, width;
 }
 
@@ -297,24 +295,30 @@
   --card-ring: rgba(255, 255, 255, 0.16);
 
   position: relative;
+  contain: layout style paint;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   background:
     radial-gradient(ellipse 80% 55% at 50% 0%, var(--card-tint) 0%, transparent 68%),
     linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 34%, transparent 64%),
-    linear-gradient(165deg, rgba(34, 34, 42, 0.88) 0%, rgba(16, 16, 22, 0.94) 100%);
+    linear-gradient(165deg, rgba(34, 34, 42, 0.92) 0%, rgba(16, 16, 22, 0.96) 100%);
   border: 1px solid var(--card-ring);
   border-radius: 22px;
   padding: clamp(1.4rem, 2vw, 1.85rem) clamp(1.4rem, 2vw, 1.95rem);
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(8px) saturate(130%);
-  -webkit-backdrop-filter: blur(8px) saturate(130%);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.45s ease,
-              border-color 0.35s ease,
-              background 0.35s ease;
+              border-color 0.35s ease;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.12) inset,
     0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+.service-card.is-entering {
+  transition: none !important;
+  will-change: transform, opacity;
 }
 
 /* Distinct Per-Card Color Themes (preserving card design) */

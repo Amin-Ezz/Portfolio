@@ -636,8 +636,11 @@ button {
 
 @media (max-width: 640px) {
   .projects-bg-watermark {
-    font-size: clamp(3rem, 13vw, 4.2rem);
-    right: -0.2rem;
+    font-size: clamp(2rem, 11.2vw, 3.2rem);
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -74%);
+    letter-spacing: 0.06em;
   }
   .projects-main-title {
     font-size: clamp(1.9rem, 7.8vw, 2.6rem) !important;
@@ -657,7 +660,7 @@ button {
    delicate specular rim highlights, and pristine typography.
    ========================================================================== */
 .works-grid-container .work-grid-card {
-  contain: paint;
+  contain: layout style paint;
   overflow: hidden;
   border-radius: 24px;
   background: rgba(18, 22, 32, 0.94) !important;
@@ -670,22 +673,22 @@ button {
   transform: translateZ(0);
   display: flex;
   flex-direction: column;
-  transition: transform 0.35s var(--ease-out-expo),
-              box-shadow 0.35s var(--ease-out-expo),
-              border-color 0.35s ease,
-              background 0.35s ease;
+  transition: none;
+}
+
+.works-grid-container .work-grid-card.is-entering {
+  transition: none !important;
+  will-change: transform, opacity;
 }
 
 .works-grid-container.is-animated .work-grid-card {
   transition: transform 0.35s var(--ease-out-expo),
               box-shadow 0.35s var(--ease-out-expo),
-              border-color 0.35s ease,
-              background 0.35s ease;
+              border-color 0.35s ease;
 }
 
 .works-grid-container .work-grid-card:hover,
 .works-grid-container.is-animated .work-grid-card:hover {
-  will-change: transform;
   transform: translateY(-8px) translateZ(0);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
   border-color: rgba(255, 255, 255, 0.42) !important;
@@ -749,8 +752,7 @@ button {
 }
 
 .works-grid-container .work-grid-card:hover .work-card-shot > img {
-  will-change: transform;
-  transform: scale(1.06);
+  transform: scale(1.06) translateZ(0);
 }
 
 /* Subtle glass seam connecting the shot down to the frosted card body */
@@ -959,13 +961,16 @@ button {
   }
 
   .work-card-title {
-    font-size: 1.18rem;
+    font-size: clamp(0.98rem, 4.4vw, 1.15rem);
+    white-space: normal;
   }
 
   .work-card-desc {
-    font-size: 0.8rem;
-    line-height: 1.55;
-    margin-bottom: 0.95rem;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    -webkit-line-clamp: 3;
+    min-height: auto;
   }
 
   .work-card-badges {
@@ -1015,7 +1020,7 @@ button {
 .expert-impact-section,
 .about-section,
 .about-mockup-section {
-  contain: paint;
+  contain: layout style paint;
 }
 
 .hero-wave-video,

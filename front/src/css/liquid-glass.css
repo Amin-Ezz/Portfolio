@@ -682,6 +682,18 @@
   }
   .hero-brand-footer {
     justify-content: center;
+    width: 100%;
+  }
+  .hero-brand-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 100%;
+  }
+  .hero-brand-pill,
+  .hero-brand-link {
+    padding: 0.78rem 1.45rem;
+    font-size: 0.94rem;
   }
   .hero-brand-circle {
     width: clamp(220px, 60vw, 300px);

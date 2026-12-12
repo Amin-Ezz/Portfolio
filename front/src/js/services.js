@@ -47,7 +47,7 @@ export function initServicesSection() {
     });
   }
 
-  // --- Card entrance: staggered fade + rise + micro-blur ----------------------
+  // --- Card entrance: GPU-composited staggered fade + rise --------------------
   function animateCards(panel, { immediate = false } = {}) {
     const cards = panel.querySelectorAll('.service-card');
     if (cards.length === 0) return;
@@ -58,29 +58,32 @@ export function initServicesSection() {
     }
 
     gsap.killTweensOf(cards);
-    const fromProps = {
-      y: isMobile ? 20 : 26,
-      opacity: 0,
-      scale: 0.985
-    };
-    const toProps = {
-      y: 0,
-      opacity: 1,
-      scale: 1,
-      duration: 0.6,
-      ease: 'power3.out',
-      stagger: immediate ? 0.09 : 0.1,
-      overwrite: true,
-      onComplete: () => {
-        // Drop inline styles so hover transforms keep working
-        gsap.set(cards, { clearProps: 'all' });
+    cards.forEach((card) => card.classList.add('is-entering'));
+
+    gsap.fromTo(
+      cards,
+      {
+        y: isMobile ? 20 : 26,
+        opacity: 0,
+        scale: 0.985,
+        force3D: true
+      },
+      {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        force3D: true,
+        duration: 0.6,
+        ease: 'power3.out',
+        stagger: immediate ? 0.09 : 0.1,
+        overwrite: true,
+        onComplete: () => {
+          // Drop inline styles & re-enable CSS hover transitions cleanly
+          cards.forEach((card) => card.classList.remove('is-entering'));
+          gsap.set(cards, { clearProps: 'all' });
+        }
       }
-    };
-    if (!isMobile) {
-      fromProps.filter = 'blur(6px)';
-      toProps.filter = 'blur(0px)';
-    }
-    gsap.fromTo(cards, fromProps, toProps);
+    );
   }
 
   // --- Panel switching --------------------------------------------------------
