@@ -201,11 +201,17 @@
   --brand-disc: linear-gradient(160deg, rgba(22, 21, 20, 0.95) 0%, rgba(8, 8, 9, 0.98) 100%);
 }
 
-.brand-card--lumora {
-  --brand-color: #E6D5B8;
-  --brand-tint: rgba(198, 156, 109, 0.22);
-  --brand-ring: rgba(214, 182, 140, 0.4);
-  --brand-disc: linear-gradient(160deg, rgba(46, 36, 28, 0.92) 0%, rgba(24, 18, 14, 0.96) 100%);
+.brand-card--valence {
+  --brand-color: #E2B8DC;
+  --brand-tint: rgba(168, 108, 174, 0.3);
+  --brand-ring: rgba(214, 162, 210, 0.44);
+  --brand-disc: linear-gradient(160deg, rgba(38, 22, 46, 0.94) 0%, rgba(16, 10, 22, 0.98) 100%);
+}
+
+.brand-card--valence .brand-logo-img {
+  object-fit: contain;
+  padding: 17%;
+  border-radius: 0;
 }
 
 .brand-card--roastory {

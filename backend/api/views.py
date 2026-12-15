@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle, ScopedRateThrottle
 from django.utils import timezone
 from .models import ContactMessage, Project, Skill, ProfileInfo
+from .telegram import send_contact_notification
 from .serializers import (
     ContactMessageSerializer,
     ProjectSerializer,
@@ -38,7 +39,8 @@ class ContactMessageCreateView(APIView):
 
         serializer = ContactMessageSerializer(data=request.data)
         if serializer.is_valid():
-            serializer.save()
+            contact_message = serializer.save()
+            send_contact_notification(contact_message)
             return Response({
                 "success": True,
                 "message": "پیام شما با موفقیت دریافت و ثبت گردید. در اسرع وقت پاسخ خواهم داد.",

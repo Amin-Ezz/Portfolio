@@ -110,9 +110,8 @@ function setupScrollAnimations() {
     }
   });
 
-  // Brands-to-Projects Editorial Bridge — lightweight GPU reveal for headline & copy
-  const brandsBridge = document.querySelector('.brands-projects-bridge');
-  if (brandsBridge) {
+  // Editorial Bridges (Brands → Projects & Experience → About) — lightweight GPU reveal for headline & copy
+  document.querySelectorAll('.brands-projects-bridge').forEach((brandsBridge) => {
     const bridgeHeadline = brandsBridge.querySelector('.bridge-headline');
     const bridgeCopy = brandsBridge.querySelector('.bridge-copy');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -146,7 +145,7 @@ function setupScrollAnimations() {
         );
       }
     }
-  }
+  });
 
   // Projects-to-Services Editorial Bridge — lightweight GPU reveal
   const psBridge = document.querySelector('.projects-services-bridge');

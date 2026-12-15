@@ -4,17 +4,19 @@ from .models import ContactMessage, Project, Skill, ProfileInfo
 
 
 _CONTROL_CHARS_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
+_PERSIAN_ARABIC_DIGITS = str.maketrans('۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', '01234567890123456789')
 
 
 class ContactMessageSerializer(serializers.ModelSerializer):
     # Hidden honeypot field (never persisted; catches automated spam bots)
     website = serializers.CharField(required=False, allow_blank=True, write_only=True, max_length=255)
-    email = serializers.EmailField(max_length=254)
+    phone = serializers.CharField(required=False, allow_blank=True, max_length=30)
+    email = serializers.EmailField(required=False, allow_blank=True, max_length=254)
     subject = serializers.CharField(required=False, allow_blank=True, max_length=200)
 
     class Meta:
         model = ContactMessage
-        fields = ['id', 'name', 'email', 'subject', 'message', 'website', 'created_at']
+        fields = ['id', 'name', 'phone', 'email', 'subject', 'message', 'website', 'created_at']
         read_only_fields = ['id', 'created_at']
 
     def validate_name(self, value):
@@ -23,6 +25,23 @@ class ContactMessageSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("لطفاً نام معتبری وارد کنید (حداقل ۲ نویسه).")
         if len(cleaned) > 120:
             raise serializers.ValidationError("نام و نام‌خانوادگی نمی‌تواند بیشتر از ۱۲۰ نویسه باشد.")
+        return cleaned
+
+    def validate_phone(self, value):
+        cleaned = _CONTROL_CHARS_RE.sub('', value or '').translate(_PERSIAN_ARABIC_DIGITS).strip()
+        if not cleaned:
+            return ""
+        if not re.fullmatch(r'[\d+\-\s()]{7,30}', cleaned):
+            raise serializers.ValidationError("لطفاً شماره تماس معتبری وارد کنید.")
+        digits_only = re.sub(r'\D', '', cleaned)
+        if not (7 <= len(digits_only) <= 15):
+            raise serializers.ValidationError("لطفاً شماره تماس معتبری وارد کنید.")
+        return cleaned
+
+    def validate_email(self, value):
+        cleaned = (value or '').strip()
+        if not cleaned:
+            return ""
         return cleaned
 
     def validate_subject(self, value):
@@ -38,6 +57,11 @@ class ContactMessageSerializer(serializers.ModelSerializer):
         if len(cleaned) > 4000:
             raise serializers.ValidationError("متن پیام نمی‌تواند بیشتر از ۴۰۰۰ نویسه باشد.")
         return cleaned
+
+    def validate(self, attrs):
+        if not attrs.get('phone') and not attrs.get('email'):
+            raise serializers.ValidationError({'phone': 'لطفاً شماره تماس یا ایمیل خود را وارد کنید.'})
+        return attrs
 
     def create(self, validated_data):
         validated_data.pop('website', None)

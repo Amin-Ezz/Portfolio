@@ -96,12 +96,22 @@ export function initContactForm() {
     e.preventDefault();
 
     const nameInput = form.querySelector('[name="name"]');
+    const phoneInput = form.querySelector('[name="phone"]');
     const emailInput = form.querySelector('[name="email"]');
     const subjectInput = form.querySelector('[name="subject"]');
     const messageInput = form.querySelector('[name="message"]');
     const websiteInput = form.querySelector('[name="website"]');
 
+    const persianArabicDigits = {
+      '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
+      '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
+      '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+      '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9'
+    };
+    const normalizeDigits = (val) => val.replace(/[۰-۹٠-٩]/g, (ch) => persianArabicDigits[ch] || ch);
+
     const name = nameInput ? nameInput.value.trim() : '';
+    const phone = phoneInput ? normalizeDigits(phoneInput.value).trim() : '';
     const email = emailInput ? emailInput.value.trim() : '';
     const subject = subjectInput ? subjectInput.value.trim() : '';
     const message = messageInput ? messageInput.value.trim() : '';
@@ -114,7 +124,14 @@ export function initContactForm() {
       return;
     }
 
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const compactPhone = phone.replace(/[\s\-()]/g, '');
+    if (!phone || !/^\+?\d{7,15}$/.test(compactPhone)) {
+      showStatus('لطفاً شماره تماس معتبری وارد کنید.', 'error');
+      if (phoneInput) phoneInput.focus();
+      return;
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       showStatus('لطفاً یک آدرس ایمیل معتبر وارد کنید.', 'error');
       if (emailInput) emailInput.focus();
       return;
@@ -133,6 +150,7 @@ export function initContactForm() {
     try {
       const response = await sendContactMessage({
         name,
+        phone,
         email,
         subject,
         message,

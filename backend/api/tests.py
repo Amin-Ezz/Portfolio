@@ -1,11 +1,15 @@
+import json
+import urllib.error
+from unittest.mock import MagicMock, patch
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 from api.models import ContactMessage, Project, Skill, ProfileInfo
 
 
+@override_settings(TELEGRAM_BOT_TOKEN='', TELEGRAM_CHAT_ID='')
 class PortfolioApiTests(TestCase):
     def setUp(self):
         cache.clear()
@@ -72,6 +76,52 @@ class PortfolioApiTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertFalse(response.data.get('success'))
         self.assertIn('errors', response.data)
+
+    def test_contact_submission_phone_without_email(self):
+        url = reverse('contact-create')
+        data = {
+            "name": "سارا کریمی",
+            "phone": "09123456789",
+            "message": "سلام، برای طراحی یک وب‌سایت شرکتی نیاز به مشاوره دارم."
+        }
+        response = self.client.post(url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        msg = ContactMessage.objects.get()
+        self.assertEqual(msg.phone, "09123456789")
+        self.assertEqual(msg.email, "")
+
+    def test_contact_submission_persian_phone_normalized(self):
+        url = reverse('contact-create')
+        data = {
+            "name": "رضا احمدی",
+            "phone": "۰۹۱۲۳۴۵۶۷۸۹",
+            "message": "لطفاً با من برای همکاری پروژه تماس بگیرید."
+        }
+        response = self.client.post(url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        msg = ContactMessage.objects.get()
+        self.assertEqual(msg.phone, "09123456789")
+
+    def test_contact_submission_invalid_phone_rejected(self):
+        url = reverse('contact-create')
+        data = {
+            "name": "رضا احمدی",
+            "phone": "123",
+            "message": "پیام تستی با شماره تماس نامعتبر است."
+        }
+        response = self.client.post(url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertFalse(response.data.get('success'))
+
+    def test_contact_submission_missing_phone_and_email_rejected(self):
+        url = reverse('contact-create')
+        data = {
+            "name": "رضا احمدی",
+            "message": "پیام تستی بدون شماره تماس و ایمیل است."
+        }
+        response = self.client.post(url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertFalse(response.data.get('success'))
 
     def test_project_list(self):
         url = reverse('project-list')
@@ -151,3 +201,73 @@ class PortfolioApiTests(TestCase):
         for bad_path in ['/images/../../backend/.env', '/images/.hidden', '/assets/../db.sqlite3']:
             res = self.client.get(bad_path)
             self.assertEqual(res.status_code, 404)
+
+    @override_settings(
+        TELEGRAM_BOT_TOKEN='123:ABC',
+        TELEGRAM_CHAT_ID='622578383',
+        TELEGRAM_API_BASE_URL='https://tg-proxy.example.workers.dev',
+        TELEGRAM_PROXY_SECRET='sec123',
+    )
+    @patch('api.telegram.urllib.request.urlopen')
+    def test_contact_submission_sends_telegram_notification(self, mock_urlopen):
+        mock_resp = MagicMock()
+        mock_resp.status = 200
+        mock_urlopen.return_value.__enter__.return_value = mock_resp
+
+        url = reverse('contact-create')
+        data = {
+            "name": "سارا <تست>",
+            "phone": "09123456789",
+            "subject": "طراحی سایت",
+            "message": "سلام، یک پروژه فروشگاهی دارم."
+        }
+        response = self.client.post(url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(mock_urlopen.call_count, 1)
+
+        req = mock_urlopen.call_args.args[0]
+        self.assertEqual(req.full_url, 'https://tg-proxy.example.workers.dev/bot123:ABC/sendMessage')
+        self.assertEqual(req.get_header('X-proxy-secret'), 'sec123')
+
+        payload = json.loads(req.data.decode('utf-8'))
+        self.assertEqual(payload['chat_id'], '622578383')
+        self.assertEqual(payload['parse_mode'], 'HTML')
+        self.assertIn('سارا &lt;تست&gt;', payload['text'])
+        self.assertIn('09123456789', payload['text'])
+        self.assertIn('طراحی سایت', payload['text'])
+
+    @override_settings(
+        TELEGRAM_BOT_TOKEN='123:ABC',
+        TELEGRAM_CHAT_ID='622578383',
+        TELEGRAM_API_BASE_URL='https://tg-proxy.example.workers.dev',
+    )
+    @patch('api.telegram.urllib.request.urlopen', side_effect=urllib.error.URLError('timeout'))
+    def test_contact_submission_succeeds_when_telegram_fails(self, mock_urlopen):
+        url = reverse('contact-create')
+        data = {
+            "name": "امیر حسینی",
+            "phone": "09123456789",
+            "message": "پیام آزمایشی هنگام قطعی موقت تلگرام."
+        }
+        response = self.client.post(url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(ContactMessage.objects.count(), 1)
+        self.assertEqual(mock_urlopen.call_count, 1)
+
+    @override_settings(
+        TELEGRAM_BOT_TOKEN='123:ABC',
+        TELEGRAM_CHAT_ID='622578383',
+    )
+    @patch('api.telegram.urllib.request.urlopen')
+    def test_contact_honeypot_skips_telegram_notification(self, mock_urlopen):
+        url = reverse('contact-create')
+        data = {
+            "name": "Spam Bot",
+            "phone": "09123456789",
+            "message": "Buy cheap links now!",
+            "website": "https://spam.example.com"
+        }
+        response = self.client.post(url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(ContactMessage.objects.count(), 0)
+        self.assertEqual(mock_urlopen.call_count, 0)

@@ -213,3 +213,10 @@ REST_FRAMEWORK = {
     },
 }
 
+# Telegram Contact Notifications (loaded from .env; never commit real secrets)
+TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
+TELEGRAM_API_BASE_URL = os.environ.get('TELEGRAM_API_BASE_URL', 'https://api.telegram.org').strip().rstrip('/')
+TELEGRAM_PROXY_SECRET = os.environ.get('TELEGRAM_PROXY_SECRET', '').strip()
+TELEGRAM_TIMEOUT_SECONDS = int(os.environ.get('TELEGRAM_TIMEOUT_SECONDS', 8))
+

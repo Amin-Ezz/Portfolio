@@ -1245,7 +1245,6 @@
   padding: clamp(5.5rem, 10vw, 8.75rem) 0;
   background-color: #08080B;
   color: #F5F5F5;
-  contain: paint;
 }
 
 /* Fluted ribbed backdrop matching Hero's bright fluted texture with top & bottom black halos */
@@ -1317,6 +1316,8 @@
 }
 
 .contact-title {
+  position: relative;
+  z-index: 2;
   font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 900;
   line-height: 1.25;
@@ -1540,7 +1541,17 @@
   position: relative;
   max-width: 780px;
   margin: 0 auto clamp(2.5rem, 4.5vw, 3.5rem);
+  padding-top: clamp(1.2rem, 2.4vw, 2rem);
   text-align: center;
+  isolation: isolate;
+}
+
+.contact-title-stack {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   isolation: isolate;
 }
 
@@ -1548,10 +1559,10 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -92%);
+  transform: translate(-50%, -82%);
   z-index: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif;
-  font-size: clamp(2.5rem, 6.2vw, 5rem);
+  font-family: 'Exo 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -1560,8 +1571,8 @@
   direction: ltr;
   background: linear-gradient(
     180deg,
-    rgba(228, 228, 231, 0.28) 0%,
-    rgba(161, 161, 170, 0.1) 60%,
+    rgba(228, 228, 231, 0.34) 0%,
+    rgba(161, 161, 170, 0.14) 58%,
     rgba(113, 113, 122, 0.02) 100%
   );
   -webkit-background-clip: text;
@@ -1582,23 +1593,24 @@
 }
 
 .contact-info-panel {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
   min-width: 0;
   max-width: 100%;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(10, 10, 14, 0.54) 100%);
+  background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 26px;
   padding: clamp(1.75rem, 3.5vw, 2.35rem);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 28px 64px rgba(0, 0, 0, 0.55);
+    0 18px 36px rgba(0, 0, 0, 0.48);
   text-align: right;
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
 }
 
 .contact-availability-pill {
@@ -1676,14 +1688,28 @@
   gap: 0.75rem;
 }
 
+.contact-info-panel .contact-channel-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 20px rgba(0, 0, 0, 0.24);
+}
+
+.contact-info-panel .contact-channel-card:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 12px 26px rgba(0, 0, 0, 0.34);
+}
+
 .contact-info-panel .contact-social-pill {
   padding: 0.65rem 1.15rem;
   font-size: 0.9rem;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 @media (max-width: 960px) {
@@ -1698,21 +1724,37 @@
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(10, 10, 14, 0.54) 100%);
+  background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 26px;
   padding: clamp(1.75rem, 3.5vw, 2.35rem);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 28px 64px rgba(0, 0, 0, 0.58);
+    0 18px 36px rgba(0, 0, 0, 0.48);
   text-align: right;
   position: relative;
-  z-index: 10;
-  isolation: isolate;
-  contain: layout style;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.contact-form-container::before,
+.contact-info-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(10, 10, 14, 0.54) 100%);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact-form-container > *,
+.contact-info-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-form-title {
@@ -1763,6 +1805,13 @@
   margin-right: 0.15rem;
 }
 
+.contact-optional {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.48);
+  margin-right: 0.25rem;
+}
+
 .contact-input,
 .contact-textarea {
   width: 100%;
@@ -1777,9 +1826,12 @@
   font-size: 0.95rem;
   outline: none;
   direction: rtl;
-  contain: layout paint;
-  transform: translate3d(0, 0, 0);
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-input[dir="ltr"] {
+  direction: ltr;
+  text-align: right;
 }
 
 .contact-input:focus,
@@ -2370,9 +2422,8 @@ a.pf-contact-val:hover {
 }
 
 @media (max-width: 860px) {
-  .contact-form-container,
-  .contact-info-panel,
-  .contact-channel-card {
+  .contact-form-container::before,
+  .contact-info-panel::before {
     backdrop-filter: blur(10px) saturate(135%);
     -webkit-backdrop-filter: blur(10px) saturate(135%);
   }

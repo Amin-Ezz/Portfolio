@@ -542,6 +542,20 @@
   line-height: 1.45;
 }
 
+.experience-meta {
+  font-family: var(--font-vazir);
+  font-size: clamp(0.78rem, 0.92vw, 0.85rem);
+  font-weight: 600;
+  color: rgba(244, 244, 245, 0.52);
+  line-height: 1.5;
+  margin: -0.25rem 0 0.1rem;
+  transition: color 0.35s ease;
+}
+
+.experience-item.is-active .experience-meta {
+  color: rgba(244, 244, 245, 0.78);
+}
+
 .experience-summary {
   font-family: var(--font-vazir);
   font-size: clamp(0.88rem, 1vw, 0.96rem);
