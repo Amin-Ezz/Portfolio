@@ -777,8 +777,12 @@
 /* Pre-animation state — GSAP ScrollTrigger fades header & footer up smoothly */
 .transition-reveal {
   opacity: 0;
-  transform: translateY(30px);
-  will-change: opacity, transform;
+  transform: translateY(20px);
+}
+
+.transition-reveal.is-revealed {
+  opacity: 1;
+  transform: none;
 }
 
 /* --------------------------------------------------------------------------

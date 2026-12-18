@@ -352,20 +352,22 @@ function setupScrollAnimations(): void {
   const transitionReveals = document.querySelectorAll<HTMLElement>('.transition-reveal');
   if (transitionReveals.length > 0) {
     if (reducedMotion) {
+      transitionReveals.forEach((el) => el.classList.add('is-revealed'));
       gsap.set(transitionReveals, { clearProps: 'all' });
     } else {
       gsap.to(transitionReveals, {
         opacity: 1,
         y: 0,
         ease: 'power2.out',
-        duration: 0.75,
-        stagger: 0.12,
+        duration: 0.65,
+        stagger: 0.1,
         onComplete: () => {
+          transitionReveals.forEach((el) => el.classList.add('is-revealed'));
           gsap.set(transitionReveals, { clearProps: 'transform,opacity,willChange' });
         },
         scrollTrigger: {
           trigger: '.transition-section',
-          start: 'top 75%',
+          start: 'top 85%',
           once: true,
           fastScrollEnd: true
         }

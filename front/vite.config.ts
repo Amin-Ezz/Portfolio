@@ -43,10 +43,32 @@ function enLocaleRewritePlugin(): Plugin {
   };
 }
 
+function preserveBackdropFilterPlugin(): Plugin {
+  return {
+    name: 'preserve-backdrop-filter',
+    generateBundle(_options, bundle) {
+      for (const file of Object.values(bundle)) {
+        if (file.type === 'asset' && file.fileName.endsWith('.css') && typeof file.source === 'string') {
+          file.source = file.source.replace(/\{([^}]*)\}/g, (block, body: string) => {
+            if (!body.includes('-webkit-backdrop-filter:') || /(?<!-webkit-)backdrop-filter:/.test(body)) {
+              return block;
+            }
+            const patched = body.replace(
+              /-webkit-backdrop-filter:([^;}]+)/g,
+              (_m, val: string) => `-webkit-backdrop-filter:${val};backdrop-filter:${val}`
+            );
+            return `{${patched}}`;
+          });
+        }
+      }
+    }
+  };
+}
+
 export default defineConfig({
   root: '.',
   publicDir: 'public',
-  plugins: [enLocaleRewritePlugin()],
+  plugins: [enLocaleRewritePlugin(), preserveBackdropFilterPlugin()],
   server: {
     host: '127.0.0.1',
     // PORT is injected by the preview harness (autoPort); 3000 stays the local default
