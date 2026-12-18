@@ -19,7 +19,6 @@
   display: block;
   transform: translateY(110%);
   opacity: 0;
-  will-change: transform, opacity;
 }
 
 /* Cinematic Fullscreen Page Transition Overlay */
@@ -29,8 +28,13 @@
   background-color: #FFFFFF;
   z-index: 99990;
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
   clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+
+.transition-overlay.is-active {
+  visibility: visible;
   will-change: clip-path, opacity;
 }
 

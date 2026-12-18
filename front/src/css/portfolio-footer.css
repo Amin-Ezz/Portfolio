@@ -178,7 +178,6 @@ a.pf-contact-val:hover {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  will-change: transform, opacity;
 }
 
 .pf-giant-wordmark-glow {

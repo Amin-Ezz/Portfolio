@@ -2,6 +2,7 @@ import html
 import json
 import logging
 import urllib.error
+import urllib.parse
 import urllib.request
 from django.conf import settings
 from django.utils import timezone
@@ -39,7 +40,12 @@ def send_contact_notification(contact_message):
     if not token or not chat_id:
         return False
 
-    base_url = getattr(settings, 'TELEGRAM_API_BASE_URL', 'https://api.telegram.org').rstrip('/')
+    base_url = getattr(settings, 'TELEGRAM_API_BASE_URL', 'https://api.telegram.org').strip().rstrip('/')
+    parsed = urllib.parse.urlparse(base_url)
+    if parsed.scheme != 'https' or not parsed.netloc:
+        logger.error("Refusing Telegram notification: TELEGRAM_API_BASE_URL must be a valid HTTPS URL.")
+        return False
+
     url = f"{base_url}/bot{token}/sendMessage"
     payload = {
         "chat_id": chat_id,

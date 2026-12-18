@@ -44,7 +44,6 @@ class ContactMessageCreateView(APIView):
             return Response({
                 "success": True,
                 "message": "پیام شما با موفقیت دریافت و ثبت گردید. در اسرع وقت پاسخ خواهم داد.",
-                "data": serializer.data
             }, status=status.HTTP_201_CREATED)
         return Response({
             "success": False,
@@ -70,7 +69,7 @@ class ProjectDetailView(APIView):
             return Response(serializer.data)
         except Project.DoesNotExist:
             return Response({
-                "detail": f"پروژه‌ای با شناسه '{slug}' یافت نشد."
+                "detail": "پروژه مورد نظر یافت نشد."
             }, status=status.HTTP_404_NOT_FOUND)
 
 

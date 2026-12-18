@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-page-id="all">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>همه پروژه‌ها — آرشیو جامع پروژه‌های منتخب | امین اسماعیل زاده</title>
@@ -15,52 +15,17 @@
   <!-- Google Fonts: Vazirmatn & English Script Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" data-deferred-style />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+  <script src="/assets/init-head.js"></script>
 
   <!-- Base & Dedicated Stylesheets -->
-  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/ts/main.ts"></script>
   <link rel="stylesheet" href="/src/css/lumina-redesign.css?v=6" />
   <link rel="stylesheet" href="/src/css/projects-archive.css?v=6" />
   <link rel="stylesheet" href="/src/css/portfolio-footer.css?v=6" />
   <link rel="stylesheet" href="/src/css/projects-dark.css?v=6" />
-
-  <!-- Anti-flicker return transition style & script -->
-  <script>
-    (function () {
-      try {
-        var isReturning = sessionStorage.getItem('amin_trigger_reverse_transition') === 'true';
-        var originStr = sessionStorage.getItem('amin_project_origin');
-        if (isReturning && originStr) {
-          document.documentElement.classList.add('is-returning-from-project');
-          if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-          }
-          var origin = JSON.parse(originStr);
-          if (typeof origin.scrollY === 'number' && origin.scrollY > 0) {
-            window.scrollTo(0, origin.scrollY);
-          }
-          setTimeout(function () {
-            document.documentElement.classList.remove('is-returning-from-project');
-          }, 1800);
-        }
-      } catch (e) { }
-
-      window.addEventListener('pageshow', function (e) {
-        if (e.persisted) {
-          var isRet = sessionStorage.getItem('amin_trigger_reverse_transition') === 'true';
-          if (!isRet) {
-            document.documentElement.classList.remove('is-returning-from-project');
-            var clones = document.querySelectorAll('.transition-clone-card');
-            for (var i = 0; i < clones.length; i++) {
-              clones[i].remove();
-            }
-          }
-        }
-      });
-    })();
-  </script>
   <style>
     html.is-returning-from-project body::before {
       content: "";
@@ -78,12 +43,12 @@
   <div class="transition-overlay"></div>
 
   <!-- Fixed Liquid Glass Return to Home Button (ثابت در بالای صفحه در حین اسکرول با حالت شیشه‌ای) -->
-  <a href="/#projects" class="nav-back-glass-btn" data-cursor="link" aria-label="بازگشت به پروژه‌های منتخب">
+  <a href="/#projects" class="nav-back-glass-btn" data-cursor="link" aria-label="بازگشت به پروژه‌های منتخب" data-i18n-attr="aria-label:project.backToSelectedAria">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <line x1="19" y1="12" x2="5" y2="12"></line>
       <polyline points="12 19 19 12 12 5"></polyline>
     </svg>
-    <span>بازگشت به صفحه اصلی</span>
+    <span data-i18n="project.backToHome">بازگشت به صفحه اصلی</span>
   </a>
 
   <!-- ========================================================================
@@ -99,27 +64,28 @@
         <span class="nav-slab-edge" aria-hidden="true"></span>
 
         <!-- Slab content: Name | Logo | Links | Actions -->
-        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN EZ">
+        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN EZ" data-i18n-attr="aria-label:nav.logoAria">
           <span class="nav-logo-name">
             <span class="logo-txt-main">MIN</span>
             <span class="logo-txt-sub">EZ</span>
           </span>
           <span class="nav-logo-emblem">
-            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" class="nav-logo-img" width="30" height="30" />
+            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" data-i18n-attr="alt:nav.logoAria" class="nav-logo-img" width="30" height="30" />
           </span>
         </a>
 
-        <nav class="nav-slab-links" aria-label="ناوبری اصلی">
-          <a href="/#hero" class="nav-link-item" data-cursor="link">خانه</a>
-          <a href="/#projects" class="nav-link-item" data-cursor="link">پروژه‌ها</a>
-          <a href="/#services" class="nav-link-item" data-cursor="link">خدمات</a>
-          <a href="/#about" class="nav-link-item" data-cursor="link">درباره من</a>
-          <a href="/#contact" class="nav-link-item" data-cursor="link">راه‌های ارتباطی</a>
+        <nav class="nav-slab-links" aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.mainAria">
+          <a href="/#hero" class="nav-link-item" data-cursor="link" data-i18n="nav.home">خانه</a>
+          <a href="/#projects" class="nav-link-item" data-cursor="link" data-i18n="nav.projects">پروژه‌ها</a>
+          <a href="/#services" class="nav-link-item" data-cursor="link" data-i18n="nav.services">خدمات</a>
+          <a href="/#about" class="nav-link-item" data-cursor="link" data-i18n="nav.about">درباره من</a>
+          <a href="/#contact" class="nav-link-item" data-cursor="link" data-i18n="nav.contact">راه‌های ارتباطی</a>
         </nav>
 
         <div class="nav-slab-actions">
+          <button type="button" class="nav-lang-toggle" data-lang-toggle aria-label="Switch to English" title="Switch to English" aria-pressed="false" data-cursor="link">EN</button>
           <a href="/#contact" class="nav-slab-cta" data-cursor="link">
-            <span>شروع همکاری</span>
+            <span data-i18n="nav.cta">شروع همکاری</span>
           </a>
           <button id="mobileNavToggle" class="mobile-nav-toggle" aria-label="منوی ناوبری سایت" aria-expanded="false">
             <span class="hamburger-bar bar-1"></span>
@@ -137,44 +103,44 @@
   <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
     <div class="mobile-nav-panel">
-      <nav class="mobile-nav-links" aria-label="منوی موبایل">
+      <nav class="mobile-nav-links" aria-label="منوی موبایل" data-i18n-attr="aria-label:nav.mobileAria">
         <a href="/#hero" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۱</span>
-          <span class="mobile-link-text">خانه</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num01">۰۱</span>
+          <span class="mobile-link-text" data-i18n="nav.home">خانه</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="/#projects" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۲</span>
-          <span class="mobile-link-text">پروژه‌ها</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num02">۰۲</span>
+          <span class="mobile-link-text" data-i18n="nav.projects">پروژه‌ها</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="/#services" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۳</span>
-          <span class="mobile-link-text">خدمات</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num03">۰۳</span>
+          <span class="mobile-link-text" data-i18n="nav.services">خدمات</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="/#about" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۴</span>
-          <span class="mobile-link-text">درباره من</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num04">۰۴</span>
+          <span class="mobile-link-text" data-i18n="nav.about">درباره من</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="/#contact" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۵</span>
-          <span class="mobile-link-text">تماس و ارتباط</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num05">۰۵</span>
+          <span class="mobile-link-text" data-i18n="nav.mobileContact">تماس و ارتباط</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
       </nav>
       <div class="mobile-nav-footer">
         <a href="/#contact" class="mobile-nav-cta">
           <span class="pulse-dot"></span>
-          <span>شروع همکاری و سفارش</span>
+          <span data-i18n="nav.mobileCta">شروع همکاری و سفارش</span>
         </a>
         <div class="mobile-nav-socials">
-          <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer">تلگرام</a>
+          <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer" data-i18n="social.telegram">تلگرام</a>
           <span>•</span>
-          <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer">گیت‌هاب</a>
+          <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer" data-i18n="social.github">گیت‌هاب</a>
           <span>•</span>
-          <a href="https://www.linkedin.com/in/amin-esmaeil-zadeh-a99503431" target="_blank" rel="noopener noreferrer">لینکدین</a>
+          <a href="https://www.linkedin.com/in/amin-esmaeil-zadeh-a99503431" target="_blank" rel="noopener noreferrer" data-i18n="social.linkedin">لینکدین</a>
         </div>
       </div>
     </div>
@@ -186,11 +152,11 @@
       <!-- Top Subnav: Breadcrumbs (دقیقا مثل صفحات پروژه) -->
       <div class="lumina-top-subnav">
         <div class="lumina-breadcrumbs">
-          <a href="/">صفحه اصلی</a>
+          <a href="/" data-i18n="project.breadcrumbsHome">صفحه اصلی</a>
           <span>/</span>
-          <a href="/#projects">پروژه‌ها</a>
+          <a href="/#projects" data-i18n="project.breadcrumbsProjects">پروژه‌ها</a>
           <span>/</span>
-          <span class="active">همه پروژه‌ها</span>
+          <span class="active" data-i18n="project.breadcrumbsAll">همه پروژه‌ها</span>
         </div>
       </div>
 
@@ -199,7 +165,7 @@
            ======================================================================== -->
       <section class="archive-hero">
         <div class="archive-hero-header">
-          <h1 class="archive-hero-title">همه پروژه‌ها</h1>
+          <h1 class="archive-hero-title" data-i18n="project.archiveHeroTitle">همه پروژه‌ها</h1>
           <span class="projects-script-subtitle" aria-hidden="true">All projects</span>
         </div>
       </section>
@@ -211,7 +177,7 @@
 
         <!-- PROJECT 01: LUMINA -->
         <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="lumina" data-cursor="project"
-          data-cursor-label="مشاهده لومینا" data-transition-target data-href="/projects/lumina.html?v=5"
+          data-cursor-label="مشاهده لومینا" data-i18n-attr="data-cursor-label:card.lumina.cursor" data-transition-target data-href="/projects/lumina.html?v=5"
           data-project-title="LUMINA" data-project-image="/images/lumina-hero.webp"
           style="overflow: hidden; cursor: pointer;">
           <div class="work-card-media">
@@ -219,10 +185,10 @@
               <img src="/images/lumina-hero-fill.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="work-card-shot">
-              <img src="/images/lumina-hero.webp" alt="LUMINA کتابخانه آنلاین" loading="lazy" decoding="async"
+              <img src="/images/lumina-hero.webp" alt="LUMINA کتابخانه آنلاین" data-i18n-attr="alt:card.lumina.alt" loading="lazy" decoding="async"
                 width="1888" height="917" />
               <div class="card-sheen"></div>
-              <span class="liquid-glass-pill work-card-index">پروژه ۰۱</span>
+              <span class="liquid-glass-pill work-card-index" data-i18n="card.lumina.badge">پروژه ۰۱</span>
             </div>
             <div class="work-card-body">
               <div class="work-card-badges">
@@ -233,10 +199,10 @@
                 <span class="liquid-glass-pill">DRF</span>
               </div>
               <h3 class="work-card-line work-card-title"><span
-                  class="work-card-line-inner">LUMINA — کتابخانه آنلاین</span></h3>
-              <p class="work-card-desc">پروژه کتابخانه آنلاین دارای داشبورد شخصی، صفحه نویسندگان و دسته‌بندی موضوعی عناوین همراه با حالت مطالعه.</p>
+                  class="work-card-line-inner" data-i18n="card.lumina.title">LUMINA — کتابخانه آنلاین</span></h3>
+              <p class="work-card-desc" data-i18n="card.lumina.desc">پروژه کتابخانه آنلاین دارای داشبورد شخصی، صفحه نویسندگان و دسته‌بندی موضوعی عناوین همراه با حالت مطالعه.</p>
               <div class="work-card-cta">
-                <span>مشاهده پروژه</span>
+                <span data-i18n="projects.viewProject">مشاهده پروژه</span>
               </div>
             </div>
           </div>
@@ -244,7 +210,7 @@
 
         <!-- PROJECT 02: MODSTYLE -->
         <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="mod-style"
-          data-cursor="project" data-cursor-label="مشاهده مد استایل" data-transition-target
+          data-cursor="project" data-cursor-label="مشاهده مد استایل" data-i18n-attr="data-cursor-label:card.modstyle.cursor" data-transition-target
           data-href="/projects/mod-style.html?v=5" data-project-title="MODSTYLE"
           data-project-image="/images/modstyle-hero.webp?v=3" style="overflow: hidden; cursor: pointer;">
           <div class="work-card-media">
@@ -252,10 +218,10 @@
               <img src="/images/modstyle-hero-fill.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="work-card-shot">
-              <img src="/images/modstyle-hero.webp?v=3" alt="MODSTYLE فروشگاه آنلاین لباس" loading="lazy"
+              <img src="/images/modstyle-hero.webp?v=3" alt="MODSTYLE فروشگاه آنلاین لباس" data-i18n-attr="alt:card.modstyle.alt" loading="lazy"
                 decoding="async" width="1024" height="445" />
               <div class="card-sheen"></div>
-              <span class="liquid-glass-pill work-card-index">پروژه ۰۲</span>
+              <span class="liquid-glass-pill work-card-index" data-i18n="card.modstyle.badge">پروژه ۰۲</span>
             </div>
             <div class="work-card-body">
               <div class="work-card-badges">
@@ -266,10 +232,10 @@
                 <span class="liquid-glass-pill">DRF</span>
               </div>
               <h3 class="work-card-line work-card-title"><span
-                  class="work-card-line-inner">MODSTYLE — فروشگاه آنلاین لباس</span></h3>
-              <p class="work-card-desc">پروژه فروشگاه آنلاین لباس با پنل کاربری، سبد خرید، صفحه اختصاصی مشخصات محصول و فیلترهای دقیق پوشاک.</p>
+                  class="work-card-line-inner" data-i18n="card.modstyle.title">MODSTYLE — فروشگاه آنلاین لباس</span></h3>
+              <p class="work-card-desc" data-i18n="card.modstyle.desc">پروژه فروشگاه آنلاین لباس با پنل کاربری، سبد خرید، صفحه اختصاصی مشخصات محصول و فیلترهای دقیق پوشاک.</p>
               <div class="work-card-cta">
-                <span>مشاهده پروژه</span>
+                <span data-i18n="projects.viewProject">مشاهده پروژه</span>
               </div>
             </div>
           </div>
@@ -277,7 +243,7 @@
 
         <!-- PROJECT 03: FITPREDICT -->
         <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="fit-predict"
-          data-cursor="project" data-cursor-label="مشاهده فیت‌پردیکت" data-transition-target
+          data-cursor="project" data-cursor-label="مشاهده فیت‌پردیکت" data-i18n-attr="data-cursor-label:card.fitpredict.cursor" data-transition-target
           data-href="/projects/fit-predict.html?v=5" data-project-title="FITPREDICT"
           data-project-image="/images/fitpredict-hero.webp" style="overflow: hidden; cursor: pointer;">
           <div class="work-card-media">
@@ -285,10 +251,10 @@
               <img src="/images/fitpredict-hero-fill.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="work-card-shot">
-              <img src="/images/fitpredict-hero.webp" alt="FITPREDICT سیستم هوشمند تناسب اندام" loading="lazy"
+              <img src="/images/fitpredict-hero.webp" alt="FITPREDICT سیستم هوشمند تناسب اندام" data-i18n-attr="alt:card.fitpredict.alt" loading="lazy"
                 decoding="async" width="1024" height="496" />
               <div class="card-sheen"></div>
-              <span class="liquid-glass-pill work-card-index">پروژه ۰۳</span>
+              <span class="liquid-glass-pill work-card-index" data-i18n="card.fitpredict.badge">پروژه ۰۳</span>
             </div>
             <div class="work-card-body">
               <div class="work-card-badges">
@@ -298,10 +264,10 @@
                 <span class="liquid-glass-pill">Machine Learning</span>
               </div>
               <h3 class="work-card-line work-card-title"><span
-                  class="work-card-line-inner">FITPREDICT — سیستم هوشمند تناسب اندام</span></h3>
-              <p class="work-card-desc">پروژه ورزش و سلامت با هوش مصنوعی، شامل ارزیابی وضعیت بدن، برنامه تمرینی اختصاصی و رژیم غذایی دقیق.</p>
+                  class="work-card-line-inner" data-i18n="card.fitpredict.title">FITPREDICT — سیستم هوشمند تناسب اندام</span></h3>
+              <p class="work-card-desc" data-i18n="card.fitpredict.desc">پروژه ورزش و سلامت با هوش مصنوعی، شامل ارزیابی وضعیت بدن، برنامه تمرینی اختصاصی و رژیم غذایی دقیق.</p>
               <div class="work-card-cta">
-                <span>مشاهده پروژه</span>
+                <span data-i18n="projects.viewProject">مشاهده پروژه</span>
               </div>
             </div>
           </div>
@@ -309,7 +275,7 @@
 
         <!-- PROJECT 04: NORTHWIND -->
         <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="project-management"
-          data-cursor="project" data-cursor-label="مشاهده نورث‌ویند" data-transition-target
+          data-cursor="project" data-cursor-label="مشاهده نورث‌ویند" data-i18n-attr="data-cursor-label:card.northwind.cursor" data-transition-target
           data-href="/projects/project-management.html?v=5" data-project-title="NORTHWIND"
           data-project-image="/images/northwind-hero.webp" style="overflow: hidden; cursor: pointer;">
           <div class="work-card-media">
@@ -317,10 +283,10 @@
               <img src="/images/northwind-hero-fill.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="work-card-shot">
-              <img src="/images/northwind-hero.webp" alt="NORTHWIND پلتفرم مدیریت پروژه" loading="lazy"
+              <img src="/images/northwind-hero.webp" alt="NORTHWIND پلتفرم مدیریت پروژه" data-i18n-attr="alt:card.northwind.alt" loading="lazy"
                 decoding="async" width="1910" height="925" />
               <div class="card-sheen"></div>
-              <span class="liquid-glass-pill work-card-index">پروژه ۰۴</span>
+              <span class="liquid-glass-pill work-card-index" data-i18n="card.northwind.badge">پروژه ۰۴</span>
             </div>
             <div class="work-card-body">
               <div class="work-card-badges">
@@ -331,10 +297,10 @@
                 <span class="liquid-glass-pill">DRF</span>
               </div>
               <h3 class="work-card-line work-card-title"><span
-                  class="work-card-line-inner">NORTHWIND — مدیریت پروژه</span></h3>
-              <p class="work-card-desc">سیستم مدیریت پروژه و تیم دارای نمای کلی تسک‌ها، اولویت‌بندی کارها، تعیین مسئول و رصد وضعیت پیشرفت.</p>
+                  class="work-card-line-inner" data-i18n="card.northwind.title">NORTHWIND — مدیریت پروژه</span></h3>
+              <p class="work-card-desc" data-i18n="card.northwind.desc">سیستم مدیریت پروژه و تیم دارای نمای کلی تسک‌ها، اولویت‌بندی کارها، تعیین مسئول و رصد وضعیت پیشرفت.</p>
               <div class="work-card-cta">
-                <span>مشاهده پروژه</span>
+                <span data-i18n="projects.viewProject">مشاهده پروژه</span>
               </div>
             </div>
           </div>
@@ -342,7 +308,7 @@
 
         <!-- PROJECT 05: TRIP OS -->
         <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="trip-os"
-          data-cursor="project" data-cursor-label="مشاهده تریپ او اس" data-transition-target
+          data-cursor="project" data-cursor-label="مشاهده تریپ او اس" data-i18n-attr="data-cursor-label:card.tripos.cursor" data-transition-target
           data-href="/projects/trip-os.html?v=5" data-project-title="TRIP OS"
           data-project-image="/images/tripos-hero.webp" style="overflow: hidden; cursor: pointer;">
           <div class="work-card-media">
@@ -350,10 +316,10 @@
               <img src="/images/tripos-hero-fill.webp" alt="" loading="lazy" decoding="async" />
             </div>
             <div class="work-card-shot">
-              <img src="/images/tripos-hero.webp" alt="TRIP OS سیستم مدیریت و برنامه‌ریزی سفر" loading="lazy"
+              <img src="/images/tripos-hero.webp" alt="TRIP OS سیستم مدیریت و برنامه‌ریزی سفر" data-i18n-attr="alt:card.tripos.alt" loading="lazy"
                 decoding="async" width="1888" height="917" />
               <div class="card-sheen"></div>
-              <span class="liquid-glass-pill work-card-index">پروژه ۰۵</span>
+              <span class="liquid-glass-pill work-card-index" data-i18n="card.tripos.badge">پروژه ۰۵</span>
             </div>
             <div class="work-card-body">
               <div class="work-card-badges">
@@ -364,10 +330,10 @@
                 <span class="liquid-glass-pill">DRF</span>
               </div>
               <h3 class="work-card-line work-card-title"><span
-                  class="work-card-line-inner">TRIP OS — سیستم مدیریت و برنامه‌ریزی سفر</span></h3>
-              <p class="work-card-desc">سامانه برنامه‌ریزی و مدیریت سفر دارای داشبورد اختصاصی، تفکیک مقاصد، جدول زمان‌بندی و پیگیری هزینه‌ها.</p>
+                  class="work-card-line-inner" data-i18n="card.tripos.title">TRIP OS — سیستم مدیریت و برنامه‌ریزی سفر</span></h3>
+              <p class="work-card-desc" data-i18n="card.tripos.desc">سامانه برنامه‌ریزی و مدیریت سفر دارای داشبورد اختصاصی، تفکیک مقاصد، جدول زمان‌بندی و پیگیری هزینه‌ها.</p>
               <div class="work-card-cta">
-                <span>مشاهده پروژه</span>
+                <span data-i18n="projects.viewProject">مشاهده پروژه</span>
               </div>
             </div>
           </div>
@@ -383,48 +349,48 @@
   <!-- ========================================================================
        PORTFOLIO FOOTER (همان پاورقی صفحه اصلی بعد از بخش تماس)
        ======================================================================== -->
-  <footer class="portfolio-footer" data-theme="dark" aria-label="پاورقی سایت">
+  <footer class="portfolio-footer" data-theme="dark" aria-label="پاورقی سایت" data-i18n-attr="aria-label:footer.aria">
     <div class="pf-container">
       <div class="pf-grid">
         <!-- Brand & Logo Column -->
         <div class="pf-brand-col">
           <a href="/" class="pf-logo-link" data-cursor="link">
-            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" class="pf-logo-img" width="32" height="32" loading="lazy" decoding="async" />
+            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" data-i18n-attr="alt:nav.logoAria" class="pf-logo-img" width="32" height="32" loading="lazy" decoding="async" />
             <span class="pf-brand-name">AMIN <span class="pf-brand-sub">EZ</span></span>
           </a>
-          <p class="pf-brand-bio">
+          <p class="pf-brand-bio" data-i18n="footer.bio">
             امین اسماعیل زاده توسعه دهنده وب و هوش مصنوعی
           </p>
         </div>
 
         <!-- Quick Navigation Links -->
-        <nav class="pf-nav-col" aria-label="دسترسی سریع">
-          <h3 class="pf-col-title">دسترسی سریع</h3>
+        <nav class="pf-nav-col" aria-label="دسترسی سریع" data-i18n-attr="aria-label:footer.quickLinksAria">
+          <h3 class="pf-col-title" data-i18n="footer.quickLinksTitle">دسترسی سریع</h3>
           <ul class="pf-links-list">
-            <li><a href="/#projects" class="pf-link" data-cursor="link">پروژه‌های منتخب</a></li>
-            <li><a href="/#services" class="pf-link" data-cursor="link">راه‌های همکاری و خدمات</a></li>
-            <li><a href="/#skills" class="pf-link" data-cursor="link">مهارت‌های فنی</a></li>
-            <li><a href="/#experience" class="pf-link" data-cursor="link">تجربیات حرفه‌ای</a></li>
-            <li><a href="/#about" class="pf-link" data-cursor="link">درباره من</a></li>
-            <li><a href="/#contact" class="pf-link" data-cursor="link">تماس با من</a></li>
+            <li><a href="/#projects" class="pf-link" data-cursor="link" data-i18n="footer.linkProjects">پروژه‌های منتخب</a></li>
+            <li><a href="/#services" class="pf-link" data-cursor="link" data-i18n="footer.linkServices">راه‌های همکاری و خدمات</a></li>
+            <li><a href="/#skills" class="pf-link" data-cursor="link" data-i18n="footer.linkSkills">مهارت‌های فنی</a></li>
+            <li><a href="/#experience" class="pf-link" data-cursor="link" data-i18n="footer.linkExperience">تجربیات حرفه‌ای</a></li>
+            <li><a href="/#about" class="pf-link" data-cursor="link" data-i18n="footer.linkAbout">درباره من</a></li>
+            <li><a href="/#contact" class="pf-link" data-cursor="link" data-i18n="footer.linkContact">تماس با من</a></li>
           </ul>
         </nav>
 
         <!-- Contact Info Column -->
         <div class="pf-contact-col">
-          <h3 class="pf-col-title">اطلاعات تماس</h3>
+          <h3 class="pf-col-title" data-i18n="footer.contactTitle">اطلاعات تماس</h3>
           <ul class="pf-contact-list">
             <li>
-              <span class="pf-contact-label">ایمیل:</span>
+              <span class="pf-contact-label" data-i18n="footer.emailLabel">ایمیل:</span>
               <a href="mailto:amin.esmaeilzadehh@gmail.com" class="pf-contact-val" dir="ltr" data-cursor="link">amin.esmaeilzadehh@gmail.com</a>
             </li>
             <li>
-              <span class="pf-contact-label">تلفن:</span>
+              <span class="pf-contact-label" data-i18n="footer.phoneLabel">تلفن:</span>
               <a href="tel:09011312210" class="pf-contact-val" dir="ltr" data-cursor="link">09011312210</a>
             </li>
             <li>
-              <span class="pf-contact-label">موقعیت:</span>
-              <span class="pf-contact-val">گرگان، ایران (ریموت و حضوری)</span>
+              <span class="pf-contact-label" data-i18n="footer.locationLabel">موقعیت:</span>
+              <span class="pf-contact-val" data-i18n="footer.locationVal">گرگان، ایران (ریموت و حضوری)</span>
             </li>
           </ul>
         </div>
@@ -455,29 +421,5 @@
   </footer>
 
 
-  <!-- Explicit Hash Navigation Handler for Cross-Page Anchors -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('a[href="/"], a[href*="/#"], a[href^="/index.html"]').forEach(link => {
-        link.addEventListener('click', () => {
-          const href = link.getAttribute('href');
-          if (href && href.includes('#')) {
-            const hash = href.split('#')[1];
-            if (hash && hash !== 'projects') {
-              sessionStorage.setItem('amin_return_hash', hash);
-              sessionStorage.removeItem('amin_project_origin');
-              sessionStorage.removeItem('amin_trigger_reverse_transition');
-            } else {
-              sessionStorage.setItem('amin_return_hash', 'projects');
-            }
-          } else if (href === '/' || href === '/index.html') {
-            sessionStorage.removeItem('amin_return_hash');
-            sessionStorage.removeItem('amin_project_origin');
-            sessionStorage.removeItem('amin_trigger_reverse_transition');
-          }
-        });
-      });
-    });
-  </script>
 </body>
 </html>

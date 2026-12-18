@@ -271,3 +271,65 @@ class PortfolioApiTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(ContactMessage.objects.count(), 0)
         self.assertEqual(mock_urlopen.call_count, 0)
+
+    def test_security_headers_present_on_home_and_health(self):
+        for endpoint in ['/', reverse('health-check')]:
+            res = self.client.get(endpoint)
+            self.assertEqual(res.status_code, status.HTTP_200_OK)
+            self.assertIn("script-src 'self'", res.headers.get('Content-Security-Policy', ''))
+            self.assertIn('camera=()', res.headers.get('Permissions-Policy', ''))
+            self.assertEqual(res.headers.get('X-Content-Type-Options'), 'nosniff')
+            self.assertEqual(res.headers.get('X-Frame-Options'), 'DENY')
+
+    def test_contact_rate_limit_cannot_be_bypassed_with_spoofed_xff(self):
+        url = reverse('contact-create')
+        payload = {
+            "name": "کاربر تست",
+            "email": "user@example.com",
+            "message": "پیام آزمایشی برای بررسی محدودیت نرخ درخواست."
+        }
+        for idx in range(5):
+            res = self.client.post(
+                url,
+                payload,
+                format='json',
+                HTTP_X_FORWARDED_FOR=f"10.0.0.{idx + 1}, 127.0.0.1"
+            )
+            self.assertEqual(res.status_code, status.HTTP_201_CREATED)
+
+        throttled = self.client.post(
+            url,
+            payload,
+            format='json',
+            HTTP_X_FORWARDED_FOR="198.51.100.99, 127.0.0.1"
+        )
+        self.assertEqual(throttled.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+
+    def test_contact_response_does_not_leak_internal_id(self):
+        url = reverse('contact-create')
+        payload = {
+            "name": "مریم حسینی",
+            "phone": "09123456789",
+            "message": "سلام، مایل به همکاری در یک پروژه وب هستم."
+        }
+        res = self.client.post(url, payload, format='json')
+        self.assertEqual(res.status_code, status.HTTP_201_CREATED)
+        self.assertTrue(res.data.get('success'))
+        self.assertNotIn('data', res.data)
+
+    @override_settings(
+        TELEGRAM_BOT_TOKEN='123:ABC',
+        TELEGRAM_CHAT_ID='622578383',
+        TELEGRAM_API_BASE_URL='http://insecure.example.com',
+    )
+    @patch('api.telegram.urllib.request.urlopen')
+    def test_telegram_notification_refuses_non_https_url(self, mock_urlopen):
+        url = reverse('contact-create')
+        payload = {
+            "name": "علی رضایی",
+            "phone": "09123456789",
+            "message": "تست عدم ارسال توکن روی پروتکل ناامن HTTP."
+        }
+        res = self.client.post(url, payload, format='json')
+        self.assertEqual(res.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(mock_urlopen.call_count, 0)

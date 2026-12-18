@@ -61,7 +61,7 @@ def frontend_view(request, filename='index.html'):
     if target_file.exists() and target_file.is_file():
         content_type = 'text/html' if filename.endswith('.html') else 'text/plain; charset=utf-8'
         response = HttpResponse(target_file.read_bytes(), content_type=content_type)
-        response['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0'
+        response['Cache-Control'] = 'no-cache, must-revalidate, max-age=0'
         response['Pragma'] = 'no-cache'
         response['Expires'] = '0'
         return response
@@ -70,7 +70,7 @@ def frontend_view(request, filename='index.html'):
     staticfiles_index = Path(settings.STATIC_ROOT) / 'index.html'
     if staticfiles_index.exists() and staticfiles_index.is_file():
         response = HttpResponse(staticfiles_index.read_bytes(), content_type='text/html; charset=utf-8')
-        response['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0'
+        response['Cache-Control'] = 'no-cache, must-revalidate, max-age=0'
         response['Pragma'] = 'no-cache'
         response['Expires'] = '0'
         return response
@@ -79,7 +79,7 @@ def frontend_view(request, filename='index.html'):
     index_file = dist_dir / 'index.html'
     if index_file.exists():
         response = HttpResponse(index_file.read_bytes(), content_type='text/html; charset=utf-8')
-        response['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0'
+        response['Cache-Control'] = 'no-cache, must-revalidate, max-age=0'
         response['Pragma'] = 'no-cache'
         response['Expires'] = '0'
         return response
@@ -98,7 +98,7 @@ def project_page_view(request, project_slug):
     project_html = (dist_dir / f"{clean_slug}.html").resolve()
     if project_html.is_relative_to(dist_dir) and project_html.exists() and project_html.is_file():
         response = HttpResponse(project_html.read_bytes(), content_type='text/html; charset=utf-8')
-        response['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0'
+        response['Cache-Control'] = 'no-cache, must-revalidate, max-age=0'
         response['Pragma'] = 'no-cache'
         response['Expires'] = '0'
         return response
@@ -108,7 +108,7 @@ def project_page_view(request, project_slug):
     static_project = (static_dir / f"{clean_slug}.html").resolve()
     if static_project.is_relative_to(static_dir) and static_project.exists() and static_project.is_file():
         response = HttpResponse(static_project.read_bytes(), content_type='text/html; charset=utf-8')
-        response['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0'
+        response['Cache-Control'] = 'no-cache, must-revalidate, max-age=0'
         response['Pragma'] = 'no-cache'
         response['Expires'] = '0'
         return response
@@ -116,9 +116,7 @@ def project_page_view(request, project_slug):
     return frontend_view(request, 'index.html')
 
 
-ADMIN_URL = os.environ.get('DJANGO_ADMIN_URL', 'admin/').lstrip('/')
-if not ADMIN_URL.endswith('/'):
-    ADMIN_URL += '/'
+ADMIN_URL = f"{settings.ADMIN_URL_PREFIX}/"
 
 urlpatterns = [
     path(ADMIN_URL, admin.site.urls),
@@ -126,6 +124,13 @@ urlpatterns = [
     path('projects/', lambda request: project_page_view(request, 'all'), name='projects-archive-root'),
     path('projects/<slug:project_slug>/', project_page_view, name='project-detail-page'),
     path('projects/<slug:project_slug>.html', project_page_view, name='project-detail-html'),
+
+    # English (/en) Routes
+    path('en', frontend_view, name='frontend-home-en-no-slash'),
+    path('en/', frontend_view, name='frontend-home-en'),
+    path('en/projects/', lambda request: project_page_view(request, 'all'), name='projects-archive-root-en'),
+    path('en/projects/<slug:project_slug>/', project_page_view, name='project-detail-page-en'),
+    path('en/projects/<slug:project_slug>.html', project_page_view, name='project-detail-html-en'),
 
     # Frontend Assets, CSS, JS, Images, Videos, Fonts, Media, Static
     re_path(r'^(?P<path>(assets|images|media|videos|fonts)/.*)$', serve_frontend_asset, name='frontend-assets'),

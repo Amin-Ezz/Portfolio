@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-page-id="project-management">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>NORTHWIND | پلتفرم مدیریت پروژه — امین اسماعیل زاده</title>
@@ -15,12 +15,13 @@
   <!-- Google Fonts: Vazirmatn & English Script Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" data-deferred-style />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+  <script src="/assets/init-head.js"></script>
 
   <!-- Stylesheets -->
-  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/ts/main.ts"></script>
   <link rel="stylesheet" href="/src/css/lumina-redesign.css?v=6" />
   <link rel="stylesheet" href="/src/css/projects-dark.css?v=6" />
 </head>
@@ -30,12 +31,12 @@
   <div class="transition-overlay"></div>
 
   <!-- Fixed Liquid Glass Return to Home Button (ثابت در بالای صفحه در حین اسکرول با حالت شیشه‌ای) -->
-  <a href="/#projects" class="nav-back-glass-btn" data-cursor="link" aria-label="بازگشت به پروژه‌های منتخب">
+  <a href="/#projects" class="nav-back-glass-btn" data-cursor="link" aria-label="بازگشت به پروژه‌های منتخب" data-i18n-attr="aria-label:project.backToSelectedAria">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <line x1="19" y1="12" x2="5" y2="12"></line>
       <polyline points="12 19 19 12 12 5"></polyline>
     </svg>
-    <span>بازگشت به صفحه اصلی</span>
+    <span data-i18n="project.backToHome">بازگشت به صفحه اصلی</span>
   </a>
 
   <!-- ========================================================================
@@ -51,27 +52,28 @@
         <span class="nav-slab-edge" aria-hidden="true"></span>
 
         <!-- Slab content: Name | Logo | Links | Actions -->
-        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN EZ">
+        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN EZ" data-i18n-attr="aria-label:nav.logoAria">
           <span class="nav-logo-name">
             <span class="logo-txt-main">MIN</span>
             <span class="logo-txt-sub">EZ</span>
           </span>
           <span class="nav-logo-emblem">
-            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" class="nav-logo-img" width="30" height="30" />
+            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" data-i18n-attr="alt:nav.logoAria" class="nav-logo-img" width="30" height="30" />
           </span>
         </a>
 
-        <nav class="nav-slab-links" aria-label="ناوبری اصلی">
-          <a href="/#hero" class="nav-link-item" data-cursor="link">خانه</a>
-          <a href="/#projects" class="nav-link-item" data-cursor="link">پروژه‌ها</a>
-          <a href="/#services" class="nav-link-item" data-cursor="link">خدمات</a>
-          <a href="/#about" class="nav-link-item" data-cursor="link">درباره من</a>
-          <a href="/#contact" class="nav-link-item" data-cursor="link">راه‌های ارتباطی</a>
+        <nav class="nav-slab-links" aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.mainAria">
+          <a href="/#hero" class="nav-link-item" data-cursor="link" data-i18n="nav.home">خانه</a>
+          <a href="/#projects" class="nav-link-item" data-cursor="link" data-i18n="nav.projects">پروژه‌ها</a>
+          <a href="/#services" class="nav-link-item" data-cursor="link" data-i18n="nav.services">خدمات</a>
+          <a href="/#about" class="nav-link-item" data-cursor="link" data-i18n="nav.about">درباره من</a>
+          <a href="/#contact" class="nav-link-item" data-cursor="link" data-i18n="nav.contact">راه‌های ارتباطی</a>
         </nav>
 
         <div class="nav-slab-actions">
+          <button type="button" class="nav-lang-toggle" data-lang-toggle aria-label="Switch to English" title="Switch to English" aria-pressed="false" data-cursor="link">EN</button>
           <a href="/#contact" class="nav-slab-cta" data-cursor="link">
-            <span>شروع همکاری</span>
+            <span data-i18n="nav.cta">شروع همکاری</span>
           </a>
           <button id="mobileNavToggle" class="mobile-nav-toggle" aria-label="منوی ناوبری سایت" aria-expanded="false">
             <span class="hamburger-bar bar-1"></span>
@@ -89,44 +91,44 @@
   <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
     <div class="mobile-nav-panel">
-      <nav class="mobile-nav-links" aria-label="منوی موبایل">
+      <nav class="mobile-nav-links" aria-label="منوی موبایل" data-i18n-attr="aria-label:nav.mobileAria">
         <a href="/#hero" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۱</span>
-          <span class="mobile-link-text">خانه</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num01">۰۱</span>
+          <span class="mobile-link-text" data-i18n="nav.home">خانه</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="/#projects" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۲</span>
-          <span class="mobile-link-text">پروژه‌ها</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num02">۰۲</span>
+          <span class="mobile-link-text" data-i18n="nav.projects">پروژه‌ها</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="/#services" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۳</span>
-          <span class="mobile-link-text">خدمات</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num03">۰۳</span>
+          <span class="mobile-link-text" data-i18n="nav.services">خدمات</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="/#about" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۴</span>
-          <span class="mobile-link-text">درباره من</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num04">۰۴</span>
+          <span class="mobile-link-text" data-i18n="nav.about">درباره من</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="/#contact" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۵</span>
-          <span class="mobile-link-text">تماس و ارتباط</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num05">۰۵</span>
+          <span class="mobile-link-text" data-i18n="nav.mobileContact">تماس و ارتباط</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
       </nav>
       <div class="mobile-nav-footer">
         <a href="/#contact" class="mobile-nav-cta">
           <span class="pulse-dot"></span>
-          <span>شروع همکاری و سفارش</span>
+          <span data-i18n="nav.mobileCta">شروع همکاری و سفارش</span>
         </a>
         <div class="mobile-nav-socials">
-          <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer">تلگرام</a>
+          <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer" data-i18n="social.telegram">تلگرام</a>
           <span>•</span>
-          <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer">گیت‌هاب</a>
+          <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer" data-i18n="social.github">گیت‌هاب</a>
           <span>•</span>
-          <a href="https://www.linkedin.com/in/amin-esmaeil-zadeh-a99503431" target="_blank" rel="noopener noreferrer">لینکدین</a>
+          <a href="https://www.linkedin.com/in/amin-esmaeil-zadeh-a99503431" target="_blank" rel="noopener noreferrer" data-i18n="social.linkedin">لینکدین</a>
         </div>
       </div>
     </div>
@@ -141,9 +143,9 @@
       <!-- Top Subnav: Breadcrumbs -->
       <div class="lumina-top-subnav">
         <div class="lumina-breadcrumbs">
-          <a href="/">صفحه اصلی</a>
+          <a href="/" data-i18n="project.breadcrumbsHome">صفحه اصلی</a>
           <span>/</span>
-          <a href="/#projects">پروژه‌ها</a>
+          <a href="/#projects" data-i18n="project.breadcrumbsProjects">پروژه‌ها</a>
           <span>/</span>
           <span class="active">NORTHWIND</span>
         </div>
@@ -176,28 +178,29 @@
                 class="lumina-stage-img"
                 data-zoom-src="/images/northwind-hero.webp"
                 data-zoom-alt="نمای اصلی پلتفرم NORTHWIND"
+                data-i18n-attr="alt:northwind.stageAlt,data-zoom-alt:northwind.stageZoomAlt"
               width="1910" height="925" decoding="async" fetchpriority="high" />
             </div>
           </section>
 
           <!-- 02. "درباره پروژه" (ABOUT PROJECT SECTION) -->
           <section class="lumina-about-section">
-            <h2 class="lumina-section-title">درباره پروژه</h2>
+            <h2 class="lumina-section-title" data-i18n="project.aboutHeading">درباره پروژه</h2>
 
             <div class="lumina-about-content">
-              <p>
+              <p data-i18n="northwind.about1">
                 پروژه NORTHWIND یک ورک‌اسپیس جامع و مشارکتی برای مدیریت پروژه‌ها و تسک‌ها است که با هدف ساده‌سازی برنامه‌ریزی تیمی و ارتقای شفافیت در فرآیند اجرای کارها پیاده‌سازی شده است. تمرکز طراحی بر ارائه یک تجربه کاربری بدون حواس‌پرتی و کاملاً متمرکز بر اولویت‌ها است.
               </p>
-              <p>
+              <p data-i18n="northwind.about2">
                 از نظر مهندسی نرم‌افزار، پروژه با ساختار لایه‌بندی‌شده و پایدار توسعه یافته و ارتباط فرانت‌اند سریع با وب‌سرویس RESTful را تضمین می‌کند تا به‌روزرسانی وضعیت تسک‌ها، شاخص‌های سلامت و تغییرات اعضا به شکل بلادرنگ انجام پذیرد.
               </p>
-              <p>
+              <p data-i18n="northwind.about3">
                 این پلتفرم پراکندگی اطلاعات میان ابزارهای گوناگون را با گردهم‌آوردن پروژه‌ها، تسک‌ها، زمان‌بندی‌ها و پیشرفت در یک صفحه رفع می‌کند؛ ویژگی‌هایی نظیر داشبورد آماری، نوار پیشرفت بصری و تقسیم‌بندی شفاف وظایف در قلب این سامانه قرار دارند.
               </p>
 
               <!-- Dark Accent Tech Summary Box -->
               <div class="lumina-tech-summary-box">
-                <span>تکنولوژی‌ها:</span>
+                <span data-i18n="project.techLabel">تکنولوژی‌ها:</span>
                 <strong>HTML, CSS, JavaScript, Tailwind CSS, Vite, Python, Django, DRF, PostgreSQL</strong>
               </div>
             </div>
@@ -208,12 +211,12 @@
             <div class="lumina-carousel-header">
               <div class="lumina-carousel-heading-wrap">
                 <span class="lumina-carousel-tag">VISUAL ARCHIVE // GALLERY</span>
-                <h2 class="lumina-carousel-title">اسکرین‌شات‌ها و نماهای پلتفرم</h2>
+                <h2 class="lumina-carousel-title" data-i18n="project.galleryHeading">اسکرین‌شات‌ها و نماهای پلتفرم</h2>
               </div>
             </div>
 
             <!-- Carousel Viewport -->
-            <div class="lumina-carousel-viewport" id="luminaCarouselViewport" tabindex="0" aria-label="اسلایدر اسکرین‌شات‌های NORTHWIND">
+            <div class="lumina-carousel-viewport" id="luminaCarouselViewport" tabindex="0" aria-label="اسلایدر اسکرین‌شات‌های NORTHWIND" data-i18n-attr="aria-label:northwind.carouselAria">
               <div class="lumina-carousel-track">
 
                 <!-- Slide 01: Project Dashboard -->
@@ -225,15 +228,16 @@
                       class="lumina-slide-img"
                       data-zoom-src="/images/northwind-app-dashboard.webp"
                       data-zoom-alt="داشبورد جامع و وضعیت ورک‌اسپیس در NORTHWIND"
+                      data-i18n-attr="alt:northwind.s1.alt,data-zoom-alt:northwind.s1.alt"
                     width="1910" height="925" loading="lazy" decoding="async" />
-                    <button class="lumina-slide-zoom-btn" data-zoom-src="/images/northwind-app-dashboard.webp" data-zoom-alt="داشبورد جامع و وضعیت ورک‌اسپیس در NORTHWIND" aria-label="بزرگ‌نمایی تصویر">
+                    <button class="lumina-slide-zoom-btn" data-zoom-src="/images/northwind-app-dashboard.webp" data-zoom-alt="داشبورد جامع و وضعیت ورک‌اسپیس در NORTHWIND" aria-label="بزرگ‌نمایی تصویر" data-i18n-attr="data-zoom-alt:northwind.s1.alt,aria-label:project.zoomAria">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                     </button>
                   </div>
                   <div class="lumina-slide-body">
                     <span class="lumina-slide-badge">SCREEN 01 // DASHBOARD</span>
-                    <h3 class="lumina-slide-title">داشبورد جامع و وضعیت ورک‌اسپیس</h3>
-                    <p class="lumina-slide-desc">
+                    <h3 class="lumina-slide-title" data-i18n="northwind.s1.title">داشبورد جامع و وضعیت ورک‌اسپیس</h3>
+                    <p class="lumina-slide-desc" data-i18n="northwind.s1.desc">
                       نمای متمرکز پروژه‌های فعال، تسک‌های باز و ددلاین‌های نزدیک برای تصمیم‌گیری و اولویت‌بندی سریع.
                     </p>
                   </div>
@@ -248,15 +252,16 @@
                       class="lumina-slide-img"
                       data-zoom-src="/images/northwind-app-tasks.webp"
                       data-zoom-alt="مدیریت تسک‌ها و تخصیص مسئولیت در NORTHWIND"
+                      data-i18n-attr="alt:northwind.s2.alt,data-zoom-alt:northwind.s2.alt"
                     width="1910" height="925" loading="lazy" decoding="async" />
-                    <button class="lumina-slide-zoom-btn" data-zoom-src="/images/northwind-app-tasks.webp" data-zoom-alt="مدیریت تسک‌ها و تخصیص مسئولیت در NORTHWIND" aria-label="بزرگ‌نمایی تصویر">
+                    <button class="lumina-slide-zoom-btn" data-zoom-src="/images/northwind-app-tasks.webp" data-zoom-alt="مدیریت تسک‌ها و تخصیص مسئولیت در NORTHWIND" aria-label="بزرگ‌نمایی تصویر" data-i18n-attr="data-zoom-alt:northwind.s2.alt,aria-label:project.zoomAria">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                     </button>
                   </div>
                   <div class="lumina-slide-body">
                     <span class="lumina-slide-badge">SCREEN 02 // TASKS</span>
-                    <h3 class="lumina-slide-title">مدیریت تسک‌ها و تخصیص مسئولیت</h3>
-                    <p class="lumina-slide-desc">
+                    <h3 class="lumina-slide-title" data-i18n="northwind.s2.title">مدیریت تسک‌ها و تخصیص مسئولیت</h3>
+                    <p class="lumina-slide-desc" data-i18n="northwind.s2.desc">
                       ایجاد و دسته‌بندی تسک‌ها با تعیین اولویت، ددلاین و وضعیت مرحله‌ای از برنامه‌ریزی تا تکمیل.
                     </p>
                   </div>
@@ -271,15 +276,16 @@
                       class="lumina-slide-img"
                       data-zoom-src="/images/northwind-app-workspace.webp"
                       data-zoom-alt="ورک‌اسپیس اختصاصی هر پروژه در NORTHWIND"
+                      data-i18n-attr="alt:northwind.s3.alt,data-zoom-alt:northwind.s3.alt"
                     width="1910" height="925" loading="lazy" decoding="async" />
-                    <button class="lumina-slide-zoom-btn" data-zoom-src="/images/northwind-app-workspace.webp" data-zoom-alt="ورک‌اسپیس اختصاصی هر پروژه در NORTHWIND" aria-label="بزرگ‌نمایی تصویر">
+                    <button class="lumina-slide-zoom-btn" data-zoom-src="/images/northwind-app-workspace.webp" data-zoom-alt="ورک‌اسپیس اختصاصی هر پروژه در NORTHWIND" aria-label="بزرگ‌نمایی تصویر" data-i18n-attr="data-zoom-alt:northwind.s3.alt,aria-label:project.zoomAria">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                     </button>
                   </div>
                   <div class="lumina-slide-body">
                     <span class="lumina-slide-badge">SCREEN 03 // WORKSPACE</span>
-                    <h3 class="lumina-slide-title">ورک‌اسپیس اختصاصی هر پروژه</h3>
-                    <p class="lumina-slide-desc">
+                    <h3 class="lumina-slide-title" data-i18n="northwind.s3.title">ورک‌اسپیس اختصاصی هر پروژه</h3>
+                    <p class="lumina-slide-desc" data-i18n="northwind.s3.desc">
                       صفحه متمرکز جزئیات، نوار سلامت بصری، مایلستون‌ها و گروه‌بندی ساختاریافته وظایف پروژه.
                     </p>
                   </div>
@@ -294,15 +300,16 @@
                       class="lumina-slide-img"
                       data-zoom-src="/images/northwind-app-team.webp"
                       data-zoom-alt="همکاری تیمی و رصد پیشرفت در NORTHWIND"
+                      data-i18n-attr="alt:northwind.s4.alt,data-zoom-alt:northwind.s4.alt"
                     width="1910" height="925" loading="lazy" decoding="async" />
-                    <button class="lumina-slide-zoom-btn" data-zoom-src="/images/northwind-app-team.webp" data-zoom-alt="همکاری تیمی و رصد پیشرفت در NORTHWIND" aria-label="بزرگ‌نمایی تصویر">
+                    <button class="lumina-slide-zoom-btn" data-zoom-src="/images/northwind-app-team.webp" data-zoom-alt="همکاری تیمی و رصد پیشرفت در NORTHWIND" aria-label="بزرگ‌نمایی تصویر" data-i18n-attr="data-zoom-alt:northwind.s4.alt,aria-label:project.zoomAria">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                     </button>
                   </div>
                   <div class="lumina-slide-body">
                     <span class="lumina-slide-badge">SCREEN 04 // TEAM</span>
-                    <h3 class="lumina-slide-title">همکاری تیمی و رصد پیشرفت</h3>
-                    <p class="lumina-slide-desc">
+                    <h3 class="lumina-slide-title" data-i18n="northwind.s4.title">همکاری تیمی و رصد پیشرفت</h3>
+                    <p class="lumina-slide-desc" data-i18n="northwind.s4.desc">
                       مدیریت اعضای تیم، هم‌راستایی روی مسئولیت‌های مشترک و گزارش لحظه‌ای از پیشرفت کاری هفتگی.
                     </p>
                   </div>
@@ -313,7 +320,7 @@
 
             <!-- Carousel Navigation Controls (Arrows & Pagination Dots) -->
             <div class="lumina-carousel-nav">
-              <button class="lumina-carousel-arrow prev" id="carouselPrev" aria-label="اسلاید قبلی">
+              <button class="lumina-carousel-arrow prev" id="carouselPrev" aria-label="اسلاید قبلی" data-i18n-attr="aria-label:project.prevSlideAria">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
@@ -323,7 +330,7 @@
                 <!-- Dynamic Dots -->
               </div>
 
-              <button class="lumina-carousel-arrow next" id="carouselNext" aria-label="اسلاید بعدی">
+              <button class="lumina-carousel-arrow next" id="carouselNext" aria-label="اسلاید بعدی" data-i18n-attr="aria-label:project.nextSlideAria">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
@@ -340,8 +347,8 @@
 
 
             <div class="lumina-info-header">
-              <h1 class="lumina-info-title">NORTHWIND | مدیریت پروژه</h1>
-              <p class="lumina-info-desc">
+              <h1 class="lumina-info-title" data-i18n="northwind.infoTitle">NORTHWIND | مدیریت پروژه</h1>
+              <p class="lumina-info-desc" data-i18n="northwind.infoDesc">
                 ورک‌اسپیس متمرکز مدیریت پروژه و هماهنگی تیمی برای تبدیل پروژه‌های پیچیده به پیشرفت‌های روشن و قابل سنجش.
               </p>
             </div>
@@ -349,19 +356,19 @@
             <!-- 2x2 Meta Grid (کارفرما: پروژه شخصی) -->
             <div class="lumina-meta-grid">
               <div class="lumina-meta-item">
-                <span class="lumina-meta-label">کارفرما</span>
-                <span class="lumina-meta-value">پروژه شخصی</span>
+                <span class="lumina-meta-label" data-i18n="project.metaClientLabel">کارفرما</span>
+                <span class="lumina-meta-value" data-i18n="project.metaClientPersonal">پروژه شخصی</span>
               </div>
               <div class="lumina-meta-item">
-                <span class="lumina-meta-label">سال</span>
-                <span class="lumina-meta-value">۲۰۲۶</span>
+                <span class="lumina-meta-label" data-i18n="project.metaYearLabel">سال</span>
+                <span class="lumina-meta-value" data-i18n="project.metaYear2026">۲۰۲۶</span>
               </div>
               <div class="lumina-meta-item">
-                <span class="lumina-meta-label">دسته‌بندی</span>
-                <span class="lumina-meta-value">وب‌اپلیکیشن مدیریت پروژه</span>
+                <span class="lumina-meta-label" data-i18n="project.metaCategoryLabel">دسته‌بندی</span>
+                <span class="lumina-meta-value" data-i18n="northwind.infoCategory">وب‌اپلیکیشن مدیریت پروژه</span>
               </div>
               <div class="lumina-meta-item">
-                <span class="lumina-meta-label">نقش</span>
+                <span class="lumina-meta-label" data-i18n="project.metaRoleLabel">نقش</span>
                 <span class="lumina-meta-value">Full-Stack Dev</span>
               </div>
             </div>
@@ -379,7 +386,7 @@
             <!-- Action Buttons Stack (Live Preview: «مشاهده نسخه آنلاین» & GitHub) -->
             <div class="lumina-cta-stack">
               <a href="https://north-windd.vercel.app/" target="_blank" rel="noopener noreferrer" class="lumina-btn-primary">
-                <span>مشاهده نسخه آنلاین</span>
+                <span data-i18n="project.btnLive">مشاهده نسخه آنلاین</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"></circle>
                   <line x1="2" y1="12" x2="22" y2="12"></line>
@@ -388,7 +395,7 @@
               </a>
 
               <a href="https://github.com/Amin-Ezz/Project-management" target="_blank" rel="noopener noreferrer" class="lumina-btn-secondary">
-                <span>مشاهده گیت هاب</span>
+                <span data-i18n="project.btnGithub">مشاهده گیت هاب</span>
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
                 </svg>
@@ -405,7 +412,7 @@
            ==================================================================== -->
       <section class="project-other-works-section">
         <div class="project-other-header">
-          <h2 class="project-other-title">بقیه پروژه‌ها</h2>
+          <h2 class="project-other-title" data-i18n="project.otherHeading">بقیه پروژه‌ها</h2>
           <span class="project-other-subtitle" aria-hidden="true">Other projects</span>
         </div>
 
@@ -413,7 +420,7 @@
 
           <!-- PROJECT: LUMINA -->
           <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="lumina"
-            data-cursor="project" data-cursor-label="مشاهده لومینا" data-transition-target
+            data-cursor="project" data-cursor-label="مشاهده لومینا" data-i18n-attr="data-cursor-label:card.lumina.cursor" data-transition-target
             data-href="/projects/lumina.html?v=5" data-project-title="LUMINA"
             data-project-image="/images/lumina-hero.webp" style="overflow: hidden; cursor: pointer;">
             <div class="work-card-media">
@@ -421,10 +428,10 @@
                 <img src="/images/lumina-hero-fill.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="work-card-shot">
-                <img src="/images/lumina-hero.webp" alt="Lumina پلتفرم کتابخانه آنلاین" loading="lazy"
+                <img src="/images/lumina-hero.webp" alt="Lumina پلتفرم کتابخانه آنلاین" data-i18n-attr="alt:card.lumina.alt" loading="lazy"
                   decoding="async" width="1920" height="920" />
                 <div class="card-sheen"></div>
-                <span class="liquid-glass-pill work-card-index">پروژه ۰۱</span>
+                <span class="liquid-glass-pill work-card-index" data-i18n="card.lumina.badge">پروژه ۰۱</span>
               </div>
               <div class="work-card-body">
                 <div class="work-card-badges">
@@ -435,10 +442,10 @@
                   <span class="liquid-glass-pill">DRF</span>
                 </div>
                 <h3 class="work-card-line work-card-title"><span
-                    class="work-card-line-inner">LUMINA — کتابخانه آنلاین</span></h3>
-                <p class="work-card-desc">پروژه کتابخانه آنلاین دارای داشبورد شخصی، صفحه نویسندگان و دسته‌بندی موضوعی عناوین همراه با حالت مطالعه.</p>
+                    class="work-card-line-inner" data-i18n="card.lumina.title">LUMINA — کتابخانه آنلاین</span></h3>
+                <p class="work-card-desc" data-i18n="card.lumina.desc">پروژه کتابخانه آنلاین دارای داشبورد شخصی، صفحه نویسندگان و دسته‌بندی موضوعی عناوین همراه با حالت مطالعه.</p>
                 <div class="work-card-cta">
-                  <span>مشاهده پروژه</span>
+                  <span data-i18n="projects.viewProject">مشاهده پروژه</span>
                 </div>
               </div>
             </div>
@@ -446,7 +453,7 @@
 
           <!-- PROJECT: MODSTYLE -->
           <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="mod-style"
-            data-cursor="project" data-cursor-label="مشاهده مد استایل" data-transition-target
+            data-cursor="project" data-cursor-label="مشاهده مد استایل" data-i18n-attr="data-cursor-label:card.modstyle.cursor" data-transition-target
             data-href="/projects/mod-style.html?v=5" data-project-title="MODSTYLE"
             data-project-image="/images/modstyle-hero.webp?v=3" style="overflow: hidden; cursor: pointer;">
             <div class="work-card-media">
@@ -454,10 +461,10 @@
                 <img src="/images/modstyle-hero-fill.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="work-card-shot">
-                <img src="/images/modstyle-hero.webp?v=3" alt="MODSTYLE فروشگاه آنلاین لباس" loading="lazy"
+                <img src="/images/modstyle-hero.webp?v=3" alt="MODSTYLE فروشگاه آنلاین لباس" data-i18n-attr="alt:card.modstyle.alt" loading="lazy"
                   decoding="async" width="1024" height="445" />
                 <div class="card-sheen"></div>
-                <span class="liquid-glass-pill work-card-index">پروژه ۰۲</span>
+                <span class="liquid-glass-pill work-card-index" data-i18n="card.modstyle.badge">پروژه ۰۲</span>
               </div>
               <div class="work-card-body">
                 <div class="work-card-badges">
@@ -468,10 +475,10 @@
                   <span class="liquid-glass-pill">DRF</span>
                 </div>
                 <h3 class="work-card-line work-card-title"><span
-                    class="work-card-line-inner">MODSTYLE — فروشگاه آنلاین لباس</span></h3>
-                <p class="work-card-desc">پروژه فروشگاه آنلاین لباس با پنل کاربری، سبد خرید، صفحه اختصاصی مشخصات محصول و فیلترهای دقیق پوشاک.</p>
+                    class="work-card-line-inner" data-i18n="card.modstyle.title">MODSTYLE — فروشگاه آنلاین لباس</span></h3>
+                <p class="work-card-desc" data-i18n="card.modstyle.desc">پروژه فروشگاه آنلاین لباس با پنل کاربری، سبد خرید، صفحه اختصاصی مشخصات محصول و فیلترهای دقیق پوشاک.</p>
                 <div class="work-card-cta">
-                  <span>مشاهده پروژه</span>
+                  <span data-i18n="projects.viewProject">مشاهده پروژه</span>
                 </div>
               </div>
             </div>
@@ -479,7 +486,7 @@
 
           <!-- PROJECT: FITPREDICT -->
           <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="fit-predict"
-            data-cursor="project" data-cursor-label="مشاهده فیت‌پردیکت" data-transition-target
+            data-cursor="project" data-cursor-label="مشاهده فیت‌پردیکت" data-i18n-attr="data-cursor-label:card.fitpredict.cursor" data-transition-target
             data-href="/projects/fit-predict.html?v=5" data-project-title="FITPREDICT"
             data-project-image="/images/fitpredict-hero.webp" style="overflow: hidden; cursor: pointer;">
             <div class="work-card-media">
@@ -487,10 +494,10 @@
                 <img src="/images/fitpredict-hero-fill.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="work-card-shot">
-                <img src="/images/fitpredict-hero.webp" alt="FITPREDICT سیستم هوشمند تناسب اندام" loading="lazy"
+                <img src="/images/fitpredict-hero.webp" alt="FITPREDICT سیستم هوشمند تناسب اندام" data-i18n-attr="alt:card.fitpredict.alt" loading="lazy"
                   decoding="async" width="1024" height="496" />
                 <div class="card-sheen"></div>
-                <span class="liquid-glass-pill work-card-index">پروژه ۰۳</span>
+                <span class="liquid-glass-pill work-card-index" data-i18n="card.fitpredict.badge">پروژه ۰۳</span>
               </div>
               <div class="work-card-body">
                 <div class="work-card-badges">
@@ -500,10 +507,10 @@
                   <span class="liquid-glass-pill">Machine Learning</span>
                 </div>
                 <h3 class="work-card-line work-card-title"><span
-                    class="work-card-line-inner">FITPREDICT — سیستم هوشمند تناسب اندام</span></h3>
-                <p class="work-card-desc">پروژه ورزش و سلامت با هوش مصنوعی، شامل ارزیابی وضعیت بدن، برنامه تمرینی اختصاصی و رژیم غذایی دقیق.</p>
+                    class="work-card-line-inner" data-i18n="card.fitpredict.title">FITPREDICT — سیستم هوشمند تناسب اندام</span></h3>
+                <p class="work-card-desc" data-i18n="card.fitpredict.desc">پروژه ورزش و سلامت با هوش مصنوعی، شامل ارزیابی وضعیت بدن، برنامه تمرینی اختصاصی و رژیم غذایی دقیق.</p>
                 <div class="work-card-cta">
-                  <span>مشاهده پروژه</span>
+                  <span data-i18n="projects.viewProject">مشاهده پروژه</span>
                 </div>
               </div>
             </div>
@@ -525,30 +532,30 @@
         
         <!-- Column 1: Brand, Bio & Socials -->
         <div class="site-footer-brand-wrap">
-          <a href="/" class="site-footer-logo-row" aria-label="صفحه اصلی امین اسماعیل زاده">
+          <a href="/" class="site-footer-logo-row" aria-label="صفحه اصلی امین اسماعیل زاده" data-i18n-attr="aria-label:mfooter.homeAria">
             <img src="/images/logo-transparent.png" alt="AMIN.EZ" class="site-footer-logo-img" width="44" height="44" loading="lazy" decoding="async" />
-            <span class="site-footer-brand-name">امین اسماعیل زاده</span>
+            <span class="site-footer-brand-name" data-i18n="mfooter.brandName">امین اسماعیل زاده</span>
           </a>
-          <p class="site-footer-bio" style="color: #ffffff;">
+          <p class="site-footer-bio" style="color: #ffffff;" data-i18n="mfooter.bio">
             برنامه نویس و توسعه دهنده وب که با طراحی و توسعه وب سایت به کسب و کارها و برندها کمک میکنم تا بهتر دیده بشن
           </p>
           <div class="site-footer-socials">
-            <a href="https://www.linkedin.com/in/amin-esmaeil-zadeh-a99503431" target="_blank" rel="noopener noreferrer" class="site-footer-social-btn" aria-label="لینکدین">
+            <a href="https://www.linkedin.com/in/amin-esmaeil-zadeh-a99503431" target="_blank" rel="noopener noreferrer" class="site-footer-social-btn" aria-label="لینکدین" data-i18n-attr="aria-label:social.linkedin">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
               </svg>
             </a>
-            <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer" class="site-footer-social-btn" aria-label="تلگرام">
+            <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer" class="site-footer-social-btn" aria-label="تلگرام" data-i18n-attr="aria-label:social.telegram">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
               </svg>
             </a>
-            <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer" class="site-footer-social-btn" aria-label="گیت‌هاب">
+            <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer" class="site-footer-social-btn" aria-label="گیت‌هاب" data-i18n-attr="aria-label:social.github">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
               </svg>
             </a>
-            <a href="mailto:amin.esmaeilzadehh@gmail.com" class="site-footer-social-btn" aria-label="ایمیل مستقیم">
+            <a href="mailto:amin.esmaeilzadehh@gmail.com" class="site-footer-social-btn" aria-label="ایمیل مستقیم" data-i18n-attr="aria-label:social.email">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
@@ -559,26 +566,26 @@
 
         <!-- Column 2: Quick Links (دسترسی سریع) -->
         <div class="site-footer-links-wrap">
-          <h3 class="site-footer-col-title">دسترسی سریع</h3>
+          <h3 class="site-footer-col-title" data-i18n="mfooter.quickLinksTitle">دسترسی سریع</h3>
           <ul class="site-footer-links-list">
-            <li><a href="/" class="site-footer-link">صفحه اصلی</a></li>
-            <li><a href="/projects/all.html" class="site-footer-link">همه پروژه‌ها</a></li>
-            <li><a href="/#services" class="site-footer-link">خدمات و همکاری</a></li>
-            <li><a href="/#skills" class="site-footer-link">مهارت‌های فنی</a></li>
-            <li><a href="/#about" class="site-footer-link">درباره من</a></li>
-            <li><a href="/#contact" class="site-footer-link">ارتباط با من</a></li>
+            <li><a href="/" class="site-footer-link" data-i18n="mfooter.home">صفحه اصلی</a></li>
+            <li><a href="/projects/all.html" class="site-footer-link" data-i18n="mfooter.allProjects">همه پروژه‌ها</a></li>
+            <li><a href="/#services" class="site-footer-link" data-i18n="mfooter.services">خدمات و همکاری</a></li>
+            <li><a href="/#skills" class="site-footer-link" data-i18n="mfooter.skills">مهارت‌های فنی</a></li>
+            <li><a href="/#about" class="site-footer-link" data-i18n="mfooter.about">درباره من</a></li>
+            <li><a href="/#contact" class="site-footer-link" data-i18n="mfooter.contact">ارتباط با من</a></li>
           </ul>
         </div>
 
         <!-- Column 3: Contact Ways (راه‌های ارتباطی) -->
         <div class="site-footer-contact-wrap">
-          <h3 class="site-footer-col-title">راه‌های ارتباطی</h3>
+          <h3 class="site-footer-col-title" data-i18n="mfooter.contactTitle">راه‌های ارتباطی</h3>
           <div class="site-footer-contact-list">
             <a href="tel:09011312210" class="site-footer-contact-item" dir="ltr">+98 901 131 2210</a>
             <a href="mailto:amin.esmaeilzadehh@gmail.com" class="site-footer-contact-item" dir="ltr">amin.esmaeilzadehh@gmail.com</a>
           </div>
           <a href="/#contact" class="site-footer-send-btn">
-            <span>ارسال پیام</span>
+            <span data-i18n="mfooter.sendBtn">ارسال پیام</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="22" y1="2" x2="11" y2="13"></line>
               <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -590,8 +597,8 @@
 
       <!-- Bottom Bar -->
       <div class="site-footer-bottom-row">
-        <span>© ۲۰۲۶ امین اسماعیل زاده — تمامی حقوق محفوظ است.</span>
-        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="site-footer-top-btn" aria-label="بازگشت به بالای صفحه">
+        <span data-i18n="mfooter.copyright">© ۲۰۲۶ امین اسماعیل زاده — تمامی حقوق محفوظ است.</span>
+        <a href="#hero" class="site-footer-top-btn" aria-label="بازگشت به بالای صفحه" data-i18n-attr="aria-label:backToTop.aria">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="18 15 12 9 6 15"></polyline>
           </svg>
@@ -605,7 +612,7 @@
        LIGHTBOX MODAL FOR SCREENSHOTS
        ======================================================================== -->
   <div class="lumina-lightbox-modal" id="luminaLightboxModal" aria-hidden="true" role="dialog">
-    <button class="lumina-lightbox-close" id="luminaLightboxClose" aria-label="بستن تصویر">
+    <button class="lumina-lightbox-close" id="luminaLightboxClose" aria-label="بستن تصویر" data-i18n-attr="aria-label:project.closeLightboxAria">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <line x1="18" y1="6" x2="6" y2="18"></line>
         <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -617,32 +624,7 @@
 
 
   <!-- Dedicated Lumina Carousel & Animations Engine -->
-  <script type="module" src="/src/js/lumina-animations.js"></script>
-
-  <!-- Explicit Hash Navigation Handler for Cross-Page Anchors -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('a[href="/"], a[href*="/#"], a[href^="/index.html"]').forEach(link => {
-        link.addEventListener('click', () => {
-          const href = link.getAttribute('href');
-          if (href && href.includes('#')) {
-            const hash = href.split('#')[1];
-            if (hash && hash !== 'projects') {
-              sessionStorage.setItem('amin_return_hash', hash);
-              sessionStorage.removeItem('amin_project_origin');
-              sessionStorage.removeItem('amin_trigger_reverse_transition');
-            } else {
-              sessionStorage.setItem('amin_return_hash', 'projects');
-            }
-          } else if (href === '/' || href === '/index.html') {
-            sessionStorage.removeItem('amin_return_hash');
-            sessionStorage.removeItem('amin_project_origin');
-            sessionStorage.removeItem('amin_trigger_reverse_transition');
-          }
-        });
-      });
-    });
-  </script>
+  <script type="module" src="/src/ts/lumina-animations.ts"></script>
 
 </body>
 </html>

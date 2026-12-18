@@ -57,6 +57,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'portfolio_backend.middleware.SecurityHeadersMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -166,6 +167,8 @@ csrf_origins_env = os.environ.get(
 )
 CSRF_TRUSTED_ORIGINS = [c.strip() for c in csrf_origins_env.split(',') if c.strip()]
 
+ADMIN_URL_PREFIX = os.environ.get('DJANGO_ADMIN_URL', 'admin/').strip('/') or 'admin'
+
 # Baseline Security Headers & Payload Limits (Active in all environments)
 X_FRAME_OPTIONS = 'DENY'
 SECURE_CONTENT_TYPE_NOSNIFF = True
@@ -173,6 +176,8 @@ SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin'
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
+SESSION_COOKIE_AGE = 28800
+CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = 'Lax'
 DATA_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024  # 2 MB
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 100
@@ -211,6 +216,7 @@ REST_FRAMEWORK = {
         'anon': '60/min',
         'contact': '5/min',
     },
+    'NUM_PROXIES': int(os.environ.get('DJANGO_NUM_PROXIES', '1')),
 }
 
 # Telegram Contact Notifications (loaded from .env; never commit real secrets)

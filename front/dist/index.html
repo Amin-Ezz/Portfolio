@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-page-id="home">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>امین اسماعیل زاده | توسعه دهنده وب و هوش مصنوعی</title>
@@ -36,66 +36,14 @@
   <!-- High-Performance Font Preconnect & Non-Blocking Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Dancing+Script:wght@500;700&family=Exo+2:ital,wght@0,700;0,800;1,700;1,800&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@400..900&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Dancing+Script:wght@500;700&family=Exo+2:ital,wght@0,700;0,800;1,700;1,800&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@400..900&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Dancing+Script:wght@500;700&family=Exo+2:ital,wght@0,700;0,800;1,700;1,800&family=Playfair+Display:ital,wght@1,500&family=Vazirmatn:wght@400..900&display=swap" rel="stylesheet" /></noscript>
-  <script>
-    (function () {
-      try {
-        var isReturning = sessionStorage.getItem('amin_trigger_reverse_transition') === 'true';
-        var originStr = sessionStorage.getItem('amin_project_origin');
-        var navEntry = (typeof performance !== 'undefined' && performance.getEntriesByType)
-          ? performance.getEntriesByType('navigation')[0]
-          : null;
-        var isBackForward = navEntry ? navEntry.type === 'back_forward' : false;
-        var hasReturnHash = sessionStorage.getItem('amin_return_hash') === 'projects';
-        if (isReturning && originStr && (isBackForward || hasReturnHash)) {
-          document.documentElement.classList.add('is-returning-from-project');
-          if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-          }
-          var origin = JSON.parse(originStr);
-          if (typeof origin.scrollY === 'number' && origin.scrollY > 0) {
-            window.scrollTo(0, origin.scrollY);
-          }
-          setTimeout(function () {
-            document.documentElement.classList.remove('is-returning-from-project');
-          }, 1800);
-        }
-      } catch (e) { }
-
-      window.addEventListener('pageshow', function (e) {
-        if (e.persisted) {
-          var isRet = sessionStorage.getItem('amin_trigger_reverse_transition') === 'true';
-          if (!isRet) {
-            document.documentElement.classList.remove('is-returning-from-project');
-            var clones = document.querySelectorAll('.transition-clone-card');
-            for (var i = 0; i < clones.length; i++) {
-              clones[i].remove();
-            }
-          }
-        }
-      });
-    })();
-  </script>
-  <style>
-    html.is-returning-from-project #hero {
-      opacity: 0 !important;
-      visibility: hidden !important;
-    }
-
-    html.is-returning-from-project body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: #FFFFFF;
-      z-index: 99998;
-      pointer-events: none;
-    }
-  </style>
-  <script type="module" crossorigin src="/assets/main-BRWUwNCO.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-BFmC4Rwf.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Dancing+Script:wght@500;700&family=Exo+2:ital,wght@0,700;0,800;1,700;1,800&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400..900&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Dancing+Script:wght@500;700&family=Exo+2:ital,wght@0,700;0,800;1,700;1,800&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400..900&display=swap"
+    rel="stylesheet" media="print" data-deferred-style />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Dancing+Script:wght@500;700&family=Exo+2:ital,wght@0,700;0,800;1,700;1,800&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400..900&display=swap" rel="stylesheet" /></noscript>
+  <script src="/assets/init-head.js"></script>
+  <style>html.is-returning-from-project #hero{opacity:0!important;visibility:hidden!important}html.is-returning-from-project body:before{content:"";z-index:99998;pointer-events:none;background:#fff;position:fixed;top:0;bottom:0;left:0;right:0}</style>
+  <script type="module" crossorigin src="/assets/main-1hbcyhwK.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-Bv1OrJ28.css">
 </head>
 
 <body>
@@ -112,27 +60,28 @@
         <span class="nav-slab-edge" aria-hidden="true"></span>
 
         <!-- Slab content: Name | Logo | Links | Actions -->
-        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN EZ">
+        <a href="/" class="nav-logo" data-cursor="link" aria-label="لوگوی AMIN EZ" data-i18n-attr="aria-label:nav.logoAria">
           <span class="nav-logo-name">
             <span class="logo-txt-main">MIN</span>
             <span class="logo-txt-sub">EZ</span>
           </span>
           <span class="nav-logo-emblem">
-            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" class="nav-logo-img" width="30" height="30" />
+            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" data-i18n-attr="alt:nav.logoAria" class="nav-logo-img" width="30" height="30" />
           </span>
         </a>
 
-        <nav class="nav-slab-links" aria-label="ناوبری اصلی">
-          <a href="#hero" class="nav-link-item" data-cursor="link">خانه</a>
-          <a href="#projects" class="nav-link-item" data-cursor="link">پروژه‌ها</a>
-          <a href="#services" class="nav-link-item" data-cursor="link">خدمات</a>
-          <a href="#about" class="nav-link-item" data-cursor="link">درباره من</a>
-          <a href="#contact" class="nav-link-item" data-cursor="link">راه‌های ارتباطی</a>
+        <nav class="nav-slab-links" aria-label="ناوبری اصلی" data-i18n-attr="aria-label:nav.mainAria">
+          <a href="#hero" class="nav-link-item" data-cursor="link" data-i18n="nav.home">خانه</a>
+          <a href="#projects" class="nav-link-item" data-cursor="link" data-i18n="nav.projects">پروژه‌ها</a>
+          <a href="#services" class="nav-link-item" data-cursor="link" data-i18n="nav.services">خدمات</a>
+          <a href="#about" class="nav-link-item" data-cursor="link" data-i18n="nav.about">درباره من</a>
+          <a href="#contact" class="nav-link-item" data-cursor="link" data-i18n="nav.contact">راه‌های ارتباطی</a>
         </nav>
 
         <div class="nav-slab-actions">
+          <button type="button" class="nav-lang-toggle" data-lang-toggle aria-label="Switch to English" title="Switch to English" aria-pressed="false" data-cursor="link">EN</button>
           <a href="#contact" class="nav-slab-cta" data-cursor="link">
-            <span>شروع همکاری</span>
+            <span data-i18n="nav.cta">شروع همکاری</span>
           </a>
           <button id="mobileNavToggle" class="mobile-nav-toggle" aria-label="منوی ناوبری سایت" aria-expanded="false">
             <span class="hamburger-bar bar-1"></span>
@@ -150,45 +99,45 @@
   <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
     <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
     <div class="mobile-nav-panel">
-      <nav class="mobile-nav-links" aria-label="منوی موبایل">
+      <nav class="mobile-nav-links" aria-label="منوی موبایل" data-i18n-attr="aria-label:nav.mobileAria">
         <a href="#hero" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۱</span>
-          <span class="mobile-link-text">خانه</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num01">۰۱</span>
+          <span class="mobile-link-text" data-i18n="nav.home">خانه</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="#projects" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۲</span>
-          <span class="mobile-link-text">پروژه‌ها</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num02">۰۲</span>
+          <span class="mobile-link-text" data-i18n="nav.projects">پروژه‌ها</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="#services" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۳</span>
-          <span class="mobile-link-text">خدمات</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num03">۰۳</span>
+          <span class="mobile-link-text" data-i18n="nav.services">خدمات</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="#about" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۴</span>
-          <span class="mobile-link-text">درباره من</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num04">۰۴</span>
+          <span class="mobile-link-text" data-i18n="nav.about">درباره من</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
         <a href="#contact" class="mobile-nav-link">
-          <span class="mobile-link-num">۰۵</span>
-          <span class="mobile-link-text">تماس و ارتباط</span>
-          <span class="mobile-link-arrow" aria-hidden="true">←</span>
+          <span class="mobile-link-num" data-i18n="nav.num05">۰۵</span>
+          <span class="mobile-link-text" data-i18n="nav.mobileContact">تماس و ارتباط</span>
+          <span class="mobile-link-arrow" aria-hidden="true" data-i18n="nav.arrow">←</span>
         </a>
       </nav>
       <div class="mobile-nav-footer">
         <a href="#contact" class="mobile-nav-cta">
           <span class="pulse-dot"></span>
-          <span>شروع همکاری و سفارش</span>
+          <span data-i18n="nav.mobileCta">شروع همکاری و سفارش</span>
         </a>
         <div class="mobile-nav-socials">
-          <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer">تلگرام</a>
+          <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer" data-i18n="social.telegram">تلگرام</a>
           <span>•</span>
-          <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer">گیت‌هاب</a>
+          <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer" data-i18n="social.github">گیت‌هاب</a>
           <span>•</span>
           <a href="https://www.linkedin.com/in/amin-esmaeil-zadeh-a99503431" target="_blank"
-            rel="noopener noreferrer">لینکدین</a>
+            rel="noopener noreferrer" data-i18n="social.linkedin">لینکدین</a>
         </div>
       </div>
     </div>
@@ -220,20 +169,20 @@
 
           <!-- Right (RTL col 1): Identity, Role & Signature -->
           <div class="hero-brand-copy">
-            <span class="hero-eyebrow-label">سلام، من</span>
+            <span class="hero-eyebrow-label" data-i18n="hero.eyebrow">سلام، من</span>
 
             <h1 class="hero-brand-name">
               <span class="reveal-wrapper">
                 <span class="hero-heading-inner" style="display: inline-block;">
-                  <span class="hero-name-line">امین</span>
-                  <span class="hero-name-line">اسماعیل‌زاده</span>
+                  <span class="hero-name-line" data-i18n="hero.firstName">امین</span>
+                  <span class="hero-name-line" data-i18n="hero.lastName">اسماعیل‌زاده</span>
                 </span>
               </span>
             </h1>
 
-            <p class="hero-brand-role">توسعه‌دهنده وب و هوش مصنوعی</p>
+            <p class="hero-brand-role" data-i18n="hero.role">توسعه‌دهنده وب و هوش مصنوعی</p>
 
-            <p class="hero-brand-bio">
+            <p class="hero-brand-bio" data-i18n="hero.bio">
               کمکت می‌کنم تا با طراحی و توسعه یک وب‌سایت منحصربه‌فرد،
               برندت رو از بین بقیه متمایز کنی و بهتر دیده بشی.
             </p>
@@ -241,8 +190,14 @@
             <div class="hero-brand-footer">
               <span class="hero-brand-signature" aria-hidden="true">Amin Esmaeilzadeh</span>
               <div class="hero-brand-actions">
-                <a href="#contact" class="hero-brand-pill" data-cursor="link">شروع همکاری</a>
-                <a href="#projects" class="hero-brand-link" data-cursor="link">مشاهده پروژه‌ها</a>
+                <a href="#contact" class="hero-brand-pill" data-cursor="link" data-i18n="hero.ctaStart">شروع همکاری</a>
+                <a href="#projects" class="hero-brand-link" data-cursor="link">
+                  <span data-i18n="hero.ctaProjects">مشاهده پروژه‌ها</span>
+                  <svg class="hero-brand-link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
@@ -252,7 +207,7 @@
             <div class="hero-brand-circle" aria-hidden="true"></div>
             <picture style="display: contents;">
               <source srcset="/images/hero-portrait.webp" type="image/webp" />
-              <img src="/images/hero-portrait.png" alt="امین اسماعیل زاده" class="hero-portrait-img" width="998" height="940" decoding="async" fetchpriority="high" />
+              <img src="/images/hero-portrait.png" alt="امین اسماعیل زاده" data-i18n-attr="alt:hero.portraitAlt" class="hero-portrait-img" width="998" height="940" decoding="async" fetchpriority="high" />
             </picture>
           </div>
 
@@ -263,59 +218,59 @@
     </section>
 
     <!-- 01.25: BRANDS & COLLABORATIONS SECTION (Black canvas with soft gray halos & top fade) -->
-    <section class="brands-section" data-theme="dark" aria-label="برندهایی که با آن‌ها همکاری داشته‌ام">
+    <section class="brands-section" data-theme="dark" aria-label="برندهایی که با آن‌ها همکاری داشته‌ام" data-i18n-attr="aria-label:brands.aria">
       <div class="container-custom">
         <div class="brands-header">
           <div class="brands-title-stack">
             <span class="brands-bg-title" aria-hidden="true">COLLABORATIONS</span>
-            <h2 class="brands-title">افتخار همکاری با <span class="brands-title-muted">برندهای مختلف</span></h2>
+            <h2 class="brands-title" data-i18n-html="brands.titleHtml">افتخار همکاری با <span class="brands-title-muted">برندهای مختلف</span></h2>
           </div>
         </div>
       </div>
 
       <!-- Full-Bleed Infinite Loop Marquee (Left to Right) -->
-      <div class="brands-marquee-viewport" aria-label="نمایش پیوسته برندها و مشتریان">
+      <div class="brands-marquee-viewport" aria-label="نمایش پیوسته برندها و مشتریان" data-i18n-attr="aria-label:brands.marqueeAria">
         <div class="brands-marquee-track">
           <!-- Group 1 (Primary Set — 6 Selected Brands with Full-Bleed Logo Artwork) -->
           <div class="brands-marquee-group">
             <div class="brand-card brand-card--modstyle">
               <span class="brand-card-logo">
-                <img src="/images/brands/modstyle.jpg" alt="لوگوی برند ModStyle" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
+                <img src="/images/brands/modstyle.jpg" alt="لوگوی برند ModStyle" data-i18n-attr="alt:brands.modstyleAlt" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
               </span>
               <span class="brand-card-name">ModStyle</span>
             </div>
 
             <div class="brand-card brand-card--arman">
               <span class="brand-card-logo">
-                <img src="/images/brands/arman-group.svg" alt="لوگوی برند Arman Group" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
+                <img src="/images/brands/arman-group.svg" alt="لوگوی برند Arman Group" data-i18n-attr="alt:brands.armanAlt" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
               </span>
               <span class="brand-card-name">Arman Group</span>
             </div>
 
             <div class="brand-card brand-card--parsian">
               <span class="brand-card-logo">
-                <img src="/images/brands/parsian-tech.svg?v=2" alt="لوگوی برند Parsian Tech" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
+                <img src="/images/brands/parsian-tech.svg?v=2" alt="لوگوی برند Parsian Tech" data-i18n-attr="alt:brands.parsianAlt" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
               </span>
               <span class="brand-card-name">Parsian Tech</span>
             </div>
 
             <div class="brand-card brand-card--mehr">
               <span class="brand-card-logo">
-                <img src="/images/brands/mehr-studio.jpg" alt="لوگوی برند Mehr Studio" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
+                <img src="/images/brands/mehr-studio.jpg" alt="لوگوی برند Mehr Studio" data-i18n-attr="alt:brands.mehrAlt" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
               </span>
               <span class="brand-card-name">Mehr Studio</span>
             </div>
 
             <div class="brand-card brand-card--valence">
               <span class="brand-card-logo">
-                <img src="/images/brands/valence-academy.png" alt="لوگوی برند Valence Academy" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
+                <img src="/images/brands/valence-academy.png" alt="لوگوی برند Valence Academy" data-i18n-attr="alt:brands.valenceAlt" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
               </span>
               <span class="brand-card-name">Valence Academy</span>
             </div>
 
             <div class="brand-card brand-card--roastory">
               <span class="brand-card-logo">
-                <img src="/images/brands/roastory.svg" alt="لوگوی برند Roastory" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
+                <img src="/images/brands/roastory.svg" alt="لوگوی برند Roastory" data-i18n-attr="alt:brands.roastoryAlt" class="brand-logo-img" width="112" height="112" loading="lazy" decoding="async" />
               </span>
               <span class="brand-card-name">Roastory</span>
             </div>
@@ -381,10 +336,10 @@
     </section>
 
     <!-- 01.5: EDITORIAL BRIDGE SECTION (Between Brands and Projects — Dark Gray + Top/Bottom Black Halos) -->
-    <section class="brands-projects-bridge" data-theme="dark" aria-label="گذر به پروژه‌ها">
+    <section class="brands-projects-bridge" data-theme="dark" aria-label="گذر به پروژه‌ها" data-i18n-attr="aria-label:bridge1.aria">
       <div class="bridge-container">
-        <h2 class="bridge-headline">چطور <span class="bridge-headline-muted" dir="ltr">AMIN</span> به رشد تو کمک میکنه؟</h2>
-        <p class="bridge-copy">
+        <h2 class="bridge-headline" data-i18n-html="bridge1.headlineHtml">چطور <span class="bridge-headline-muted" dir="ltr">AMIN</span> به رشد تو کمک میکنه؟</h2>
+        <p class="bridge-copy" data-i18n-html="bridge1.copyHtml">
           من طیِ پروژه‌های اخیرم، کامل‌ترین راهکارهای وب، بک‌اند و هوش مصنوعی رو برای <span class="bridge-copy-highlight">رشدِ برندها</span> ساختم.
           <span class="bridge-copy-hook">حالا بذار بهت بگم چرا همچین ادعایی می‌کنم.</span>
         </p>
@@ -400,7 +355,7 @@
           <div class="projects-title-cluster">
             <span class="projects-bg-watermark" aria-hidden="true">PROJECTS</span>
             <!-- Interactive Folder Icon on the RIGHT of the title (بزرگ‌تر و سمت راست تیتر در RTL) -->
-            <div class="projects-folder-icon" title="پوشه پروژه‌ها" aria-label="پوشه پروژه‌های منتخب" data-cursor="hover">
+            <div class="projects-folder-icon" title="پوشه پروژه‌ها" aria-label="پوشه پروژه‌های منتخب" data-i18n-attr="title:projects.folderTitle,aria-label:projects.folderAria" data-cursor="hover">
               <div class="folder-wrap">
                 <!-- Back Folder Shell -->
                 <div class="folder-back">
@@ -431,7 +386,7 @@
               </div>
             </div>
 
-            <h2 class="section-title projects-main-title">پروژه‌های منتخب</h2>
+            <h2 class="section-title projects-main-title" data-i18n="projects.title">پروژه‌های منتخب</h2>
           </div>
         </div>
 
@@ -440,7 +395,7 @@
 
           <!-- Project 1 Card -->
           <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="lumina" data-cursor="project"
-            data-cursor-label="مشاهده لومینا" data-transition-target data-href="/projects/lumina.html?v=5"
+            data-cursor-label="مشاهده لومینا" data-i18n-attr="data-cursor-label:card.lumina.cursor" data-transition-target data-href="/projects/lumina.html?v=5"
             data-project-title="LUMINA" data-project-image="/images/lumina-hero.webp"
             style="overflow: hidden; cursor: pointer;">
             <div class="work-card-media">
@@ -448,10 +403,10 @@
                 <img src="/images/lumina-hero-fill.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="work-card-shot">
-                <img src="/images/lumina-hero.webp" alt="LUMINA کتابخانه آنلاین" loading="lazy" decoding="async"
+                <img src="/images/lumina-hero.webp" alt="LUMINA کتابخانه آنلاین" data-i18n-attr="alt:card.lumina.alt" loading="lazy" decoding="async"
                   width="1888" height="917" />
                 <div class="card-sheen"></div>
-                <span class="liquid-glass-pill work-card-index">پروژه ۰۱</span>
+                <span class="liquid-glass-pill work-card-index" data-i18n="card.lumina.badge">پروژه ۰۱</span>
               </div>
               <div class="work-card-body">
                 <div class="work-card-badges">
@@ -462,10 +417,10 @@
                   <span class="liquid-glass-pill">DRF</span>
                 </div>
                 <h3 class="work-card-line work-card-title"><span
-                    class="work-card-line-inner">LUMINA — کتابخانه آنلاین</span></h3>
-                <p class="work-card-desc">پروژه کتابخانه آنلاین دارای داشبورد شخصی، صفحه نویسندگان و دسته‌بندی موضوعی عناوین همراه با حالت مطالعه.</p>
+                    class="work-card-line-inner" data-i18n="card.lumina.title">LUMINA — کتابخانه آنلاین</span></h3>
+                <p class="work-card-desc" data-i18n="card.lumina.desc">پروژه کتابخانه آنلاین دارای داشبورد شخصی، صفحه نویسندگان و دسته‌بندی موضوعی عناوین همراه با حالت مطالعه.</p>
                 <div class="work-card-cta">
-                  <span>مشاهده پروژه</span>
+                  <span data-i18n="projects.viewProject">مشاهده پروژه</span>
                 </div>
               </div>
             </div>
@@ -473,7 +428,7 @@
 
           <!-- Project 2 Card -->
           <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="mod-style"
-            data-cursor="project" data-cursor-label="مشاهده مد استایل" data-transition-target
+            data-cursor="project" data-cursor-label="مشاهده مد استایل" data-i18n-attr="data-cursor-label:card.modstyle.cursor" data-transition-target
             data-href="/projects/mod-style.html?v=5" data-project-title="MODSTYLE"
             data-project-image="/images/modstyle-hero.webp?v=3" style="overflow: hidden; cursor: pointer;">
             <div class="work-card-media">
@@ -481,10 +436,10 @@
                 <img src="/images/modstyle-hero-fill.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="work-card-shot">
-                <img src="/images/modstyle-hero.webp?v=3" alt="MODSTYLE فروشگاه آنلاین لباس" loading="lazy"
+                <img src="/images/modstyle-hero.webp?v=3" alt="MODSTYLE فروشگاه آنلاین لباس" data-i18n-attr="alt:card.modstyle.alt" loading="lazy"
                   decoding="async" width="1024" height="445" />
                 <div class="card-sheen"></div>
-                <span class="liquid-glass-pill work-card-index">پروژه ۰۲</span>
+                <span class="liquid-glass-pill work-card-index" data-i18n="card.modstyle.badge">پروژه ۰۲</span>
               </div>
               <div class="work-card-body">
                 <div class="work-card-badges">
@@ -495,10 +450,10 @@
                   <span class="liquid-glass-pill">DRF</span>
                 </div>
                 <h3 class="work-card-line work-card-title"><span
-                    class="work-card-line-inner">MODSTYLE — فروشگاه آنلاین لباس</span></h3>
-                <p class="work-card-desc">پروژه فروشگاه آنلاین لباس با پنل کاربری، سبد خرید، صفحه اختصاصی مشخصات محصول و فیلترهای دقیق پوشاک.</p>
+                    class="work-card-line-inner" data-i18n="card.modstyle.title">MODSTYLE — فروشگاه آنلاین لباس</span></h3>
+                <p class="work-card-desc" data-i18n="card.modstyle.desc">پروژه فروشگاه آنلاین لباس با پنل کاربری، سبد خرید، صفحه اختصاصی مشخصات محصول و فیلترهای دقیق پوشاک.</p>
                 <div class="work-card-cta">
-                  <span>مشاهده پروژه</span>
+                  <span data-i18n="projects.viewProject">مشاهده پروژه</span>
                 </div>
               </div>
             </div>
@@ -506,7 +461,7 @@
 
           <!-- Project 3 Card -->
           <article class="work-grid-card liquid-glass liquid-glass-interactive" data-slug="fit-predict"
-            data-cursor="project" data-cursor-label="مشاهده فیت‌پردیکت" data-transition-target
+            data-cursor="project" data-cursor-label="مشاهده فیت‌پردیکت" data-i18n-attr="data-cursor-label:card.fitpredict.cursor" data-transition-target
             data-href="/projects/fit-predict.html?v=5" data-project-title="FITPREDICT"
             data-project-image="/images/fitpredict-hero.webp" style="overflow: hidden; cursor: pointer;">
             <div class="work-card-media">
@@ -514,10 +469,10 @@
                 <img src="/images/fitpredict-hero-fill.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="work-card-shot">
-                <img src="/images/fitpredict-hero.webp" alt="FITPREDICT سیستم هوشمند تناسب اندام" loading="lazy"
+                <img src="/images/fitpredict-hero.webp" alt="FITPREDICT سیستم هوشمند تناسب اندام" data-i18n-attr="alt:card.fitpredict.alt" loading="lazy"
                   decoding="async" width="1024" height="496" />
                 <div class="card-sheen"></div>
-                <span class="liquid-glass-pill work-card-index">پروژه ۰۳</span>
+                <span class="liquid-glass-pill work-card-index" data-i18n="card.fitpredict.badge">پروژه ۰۳</span>
               </div>
               <div class="work-card-body">
                 <div class="work-card-badges">
@@ -527,10 +482,10 @@
                   <span class="liquid-glass-pill">Machine Learning</span>
                 </div>
                 <h3 class="work-card-line work-card-title"><span
-                    class="work-card-line-inner">FITPREDICT — سیستم هوشمند تناسب اندام</span></h3>
-                <p class="work-card-desc">پروژه ورزش و سلامت با هوش مصنوعی، شامل ارزیابی وضعیت بدن، برنامه تمرینی اختصاصی و رژیم غذایی دقیق.</p>
+                    class="work-card-line-inner" data-i18n="card.fitpredict.title">FITPREDICT — سیستم هوشمند تناسب اندام</span></h3>
+                <p class="work-card-desc" data-i18n="card.fitpredict.desc">پروژه ورزش و سلامت با هوش مصنوعی، شامل ارزیابی وضعیت بدن، برنامه تمرینی اختصاصی و رژیم غذایی دقیق.</p>
                 <div class="work-card-cta">
-                  <span>مشاهده پروژه</span>
+                  <span data-i18n="projects.viewProject">مشاهده پروژه</span>
                 </div>
               </div>
             </div>
@@ -541,7 +496,7 @@
         <!-- View All Projects CTA -->
         <div class="projects-archive-cta-wrap">
           <a href="/projects/all.html" class="projects-archive-btn" data-cursor="link">
-            <span>مشاهده بیشتر</span>
+            <span data-i18n="projects.viewMore">مشاهده بیشتر</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
@@ -553,14 +508,14 @@
     </section>
 
     <!-- 02.25: EDITORIAL BRIDGE SECTION (Between Projects and Services — Studio Card + Copy) -->
-    <section class="projects-services-bridge" data-theme="dark" aria-label="شروع مسیر همکاری">
+    <section class="projects-services-bridge" data-theme="dark" aria-label="شروع مسیر همکاری" data-i18n-attr="aria-label:bridge2.aria">
       <div class="ps-bridge-container">
         <div class="ps-bridge-text">
-          <h2 class="ps-bridge-headline">
+          <h2 class="ps-bridge-headline" data-i18n-html="bridge2.headlineHtml">
             هیچکس <span class="ps-bridge-headline-accent">تنهایی</span> تو مسیرش<br />
             موفق و بزرگ نشده...
           </h2>
-          <p class="ps-bridge-copy">
+          <p class="ps-bridge-copy" data-i18n="bridge2.copy">
             وقتی تجربه‌ی کسی که این راه رو رفته کنارِ ایده‌ی تو قرار بگیره، هم مسیرِ ساختن راحت‌تر می‌شه هم نتیجه‌ی کار چند پله بالاتر می‌ره!
           </p>
         </div>
@@ -570,6 +525,7 @@
             <img
               src="/images/collab-studio-card.webp"
               alt="امین اسماعیل‌زاده — همکاری و ساخت محصول دیجیتال"
+              data-i18n-attr="alt:bridge2.photoAlt"
               class="ps-studio-photo"
               loading="lazy"
               decoding="async"
@@ -577,7 +533,7 @@
             <div class="ps-studio-brand-patch" aria-hidden="true"></div>
             <!-- User's Real Logo in bottom-left corner -->
             <div class="ps-studio-brand">
-              <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" class="ps-studio-brand-logo" width="512" height="512" loading="lazy" decoding="async" />
+              <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" data-i18n-attr="alt:nav.logoAria" class="ps-studio-brand-logo" width="512" height="512" loading="lazy" decoding="async" />
               <div class="ps-studio-brand-text">
                 <span class="ps-studio-brand-main">AMIN EZ</span>
               </div>
@@ -588,31 +544,31 @@
     </section>
 
     <!-- 02.5: SERVICES & COLLABORATION SECTION (راه‌های همکاری با من) -->
-    <section id="services" class="services-section expert-impact-section" data-theme="dark" aria-label="راه‌های همکاری با من و خدمات">
+    <section id="services" class="services-section expert-impact-section" data-theme="dark" aria-label="راه‌های همکاری با من و خدمات" data-i18n-attr="aria-label:services.aria">
       <div class="container-custom">
         <div class="services-container-wrap">
 
           <!-- Centered Header at the top of the section -->
           <div class="services-header-centered">
             <div class="services-title-cluster">
-              <div class="services-collab-icon" title="راه‌های همکاری" aria-label="آیکون راه‌های همکاری" data-cursor="hover">
-                <img src="/images/handshake-collab.jpg" alt="آیکون راه‌های همکاری" class="collab-icon-img" width="560" height="560" loading="lazy" decoding="async" />
+              <div class="services-collab-icon" title="راه‌های همکاری" aria-label="آیکون راه‌های همکاری" data-i18n-attr="title:services.iconTitle,aria-label:services.iconAria" data-cursor="hover">
+                <img src="/images/handshake-collab.jpg" alt="آیکون راه‌های همکاری" data-i18n-attr="alt:services.iconAlt" class="collab-icon-img" width="560" height="560" loading="lazy" decoding="async" />
               </div>
-              <h2 class="services-main-title">راه‌های همکاری</h2>
+              <h2 class="services-main-title" data-i18n="services.title">راه‌های همکاری</h2>
             </div>
-            <p class="services-subtitle">
+            <p class="services-subtitle" data-i18n="services.subtitle">
               هر کدوم که برای پروژه‌ت مناسب‌تره رو انتخاب کن، بقیه‌ش رو با هم پیش می‌بریم
             </p>
           </div>
 
           <!-- Tab Switcher:خدمات من / نوع همکاری -->
-          <div class="services-tabs" role="tablist" aria-label="دسته‌بندی راه‌های همکاری">
+          <div class="services-tabs" role="tablist" aria-label="دسته‌بندی راه‌های همکاری" data-i18n-attr="aria-label:services.tablistAria">
             <span class="services-tabs-thumb" aria-hidden="true"></span>
             <button type="button" class="services-tab is-active" id="services-tab-services" role="tab" aria-selected="true" aria-controls="services-panel-services" data-tab="services">
-              <span>خدمات من</span>
+              <span data-i18n="services.tabServices">خدمات من</span>
             </button>
             <button type="button" class="services-tab" id="services-tab-collab" role="tab" aria-selected="false" aria-controls="services-panel-collab" data-tab="collab" tabindex="-1">
-              <span>نوع همکاری</span>
+              <span data-i18n="services.tabCollab">نوع همکاری</span>
             </button>
           </div>
 
@@ -622,7 +578,57 @@
             <div class="services-panel is-active" id="services-panel-services" role="tabpanel" aria-labelledby="services-tab-services" data-panel="services">
               <div class="services-cards-grid">
             
-            <!-- Card 01: Backend Development -->
+            <!-- Card 01: Complete Website Design & Development -->
+            <article class="service-card" data-cursor="hover">
+              <div class="service-card-top">
+                <div class="service-card-icon-wrap">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                </div>
+                <span class="service-card-number">01</span>
+              </div>
+
+              <div class="service-card-header">
+                <span class="service-card-tag" data-i18n="services.s2.tag">از ایده تا تحویل کامل</span>
+                <h3 class="service-card-title" data-i18n="services.s2.title">طراحی و توسعه وب‌سایت</h3>
+              </div>
+
+              <p class="service-card-desc" data-i18n="services.s2.desc">
+                پیاده‌سازی صفر تا صد وب‌سایت‌های شرکتی، شخصی و فروشگاهی مدرن با طراحی اختصاصی، انیمیشن‌های نرم و بالاترین سرعت بارگذاری.
+              </p>
+
+              <ul class="service-card-features">
+                <li>
+                  <span class="feature-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <span data-i18n="services.s2.f1">طراحی اختصاصی رابط کاربری (UI/UX)</span>
+                </li>
+                <li>
+                  <span class="feature-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <span data-i18n="services.s2.f2">بهینه‌سازی سئو ساختار و سرعت لود فوق‌العاده</span>
+                </li>
+                <li>
+                  <span class="feature-check" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <span data-i18n="services.s2.f3">پنل مدیریت ساده، استقرار و پشتیبانی فنی</span>
+                </li>
+              </ul>
+
+              <div class="service-card-footer">
+                <a href="#contact" class="service-card-cta" data-magnetic data-cursor="link">
+                  <span data-i18n="services.s2.cta">شروع پروژه وب‌سایت</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 02: Backend Development -->
             <article class="service-card" data-cursor="hover">
               <div class="service-card-top">
                 <div class="service-card-icon-wrap">
@@ -633,15 +639,15 @@
                     <line x1="6" y1="18" x2="6.01" y2="18"></line>
                   </svg>
                 </div>
-                <span class="service-card-number">01</span>
+                <span class="service-card-number">02</span>
               </div>
 
               <div class="service-card-header">
-                <span class="service-card-tag">معماری سرور و دیتابیس</span>
-                <h3 class="service-card-title">توسعه بک‌اند</h3>
+                <span class="service-card-tag" data-i18n="services.s1.tag">معماری سرور و دیتابیس</span>
+                <h3 class="service-card-title" data-i18n="services.s1.title">توسعه بک‌اند</h3>
               </div>
 
-              <p class="service-card-desc">
+              <p class="service-card-desc" data-i18n="services.s1.desc">
                 طراحی و پیاده‌سازی منطق سمت سرور، APIهای امن و پایگاه‌داده برای وب‌اپلیکیشن‌ها و سرویس‌های مقیاس‌پذیر.
               </p>
 
@@ -650,75 +656,25 @@
                   <span class="feature-check" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   </span>
-                  <span>طراحی و توسعه REST API با پایتون و جنگو</span>
+                  <span data-i18n="services.s1.f1">طراحی و توسعه REST API با پایتون و جنگو</span>
                 </li>
                 <li>
                   <span class="feature-check" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   </span>
-                  <span>طراحی پایگاه‌داده و مدل‌سازی داده‌های پروژه</span>
+                  <span data-i18n="services.s1.f2">طراحی پایگاه‌داده و مدل‌سازی داده‌های پروژه</span>
                 </li>
                 <li>
                   <span class="feature-check" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   </span>
-                  <span>احراز هویت امن، بهینه‌سازی کوئری و کارایی سرور</span>
+                  <span data-i18n="services.s1.f3">احراز هویت امن، بهینه‌سازی کوئری و کارایی سرور</span>
                 </li>
               </ul>
 
               <div class="service-card-footer">
                 <a href="#contact" class="service-card-cta" data-magnetic data-cursor="link">
-                  <span>همکاری روی پروژه بک‌اند</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Card 02: Complete Website Design & Development (center) -->
-            <article class="service-card" data-cursor="hover">
-              <div class="service-card-top">
-                <div class="service-card-icon-wrap">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                  </svg>
-                </div>
-                <span class="service-card-number">02</span>
-              </div>
-
-              <div class="service-card-header">
-                <span class="service-card-tag">از ایده تا تحویل کامل</span>
-                <h3 class="service-card-title">طراحی و توسعه وب‌سایت</h3>
-              </div>
-
-              <p class="service-card-desc">
-                پیاده‌سازی صفر تا صد وب‌سایت‌های شرکتی، شخصی و فروشگاهی مدرن با طراحی اختصاصی، انیمیشن‌های نرم و بالاترین سرعت بارگذاری.
-              </p>
-
-              <ul class="service-card-features">
-                <li>
-                  <span class="feature-check" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </span>
-                  <span>طراحی اختصاصی رابط کاربری (UI/UX)</span>
-                </li>
-                <li>
-                  <span class="feature-check" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </span>
-                  <span>بهینه‌سازی سئو ساختار و سرعت لود فوق‌العاده</span>
-                </li>
-                <li>
-                  <span class="feature-check" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </span>
-                  <span>پنل مدیریت ساده، استقرار و پشتیبانی فنی</span>
-                </li>
-              </ul>
-
-              <div class="service-card-footer">
-                <a href="#contact" class="service-card-cta" data-magnetic data-cursor="link">
-                  <span>شروع پروژه وب‌سایت</span>
+                  <span data-i18n="services.s1.cta">همکاری روی پروژه بک‌اند</span>
                 </a>
               </div>
             </article>
@@ -736,11 +692,11 @@
               </div>
 
               <div class="service-card-header">
-                <span class="service-card-tag">هوش مصنوعی و یادگیری ماشین</span>
-                <h3 class="service-card-title">طراحی و پیاده‌سازی سیستم‌های AI</h3>
+                <span class="service-card-tag" data-i18n="services.s3.tag">هوش مصنوعی و یادگیری ماشین</span>
+                <h3 class="service-card-title" data-i18n="services.s3.title">طراحی و پیاده‌سازی سیستم‌های AI</h3>
               </div>
 
-              <p class="service-card-desc">
+              <p class="service-card-desc" data-i18n="services.s3.desc">
                 پیاده‌سازی مدل‌های هوشمند یادگیری ماشین، یادگیری عمیق و پردازش زبان طبیعی (NLP) برای تحلیل داده، پیش‌بینی دقیق و خودکارسازی فرآیندهای کسب‌وکار.
               </p>
 
@@ -749,25 +705,25 @@
                   <span class="feature-check" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   </span>
-                  <span>آموزش و استقرار مدل‌های Machine Learning و Deep Learning</span>
+                  <span data-i18n="services.s3.f1">آموزش و استقرار مدل‌های Machine Learning و Deep Learning</span>
                 </li>
                 <li>
                   <span class="feature-check" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   </span>
-                  <span>تحلیل متن، دستیارهای هوشمند و پردازش زبان طبیعی (NLP)</span>
+                  <span data-i18n="services.s3.f2">تحلیل متن، دستیارهای هوشمند و پردازش زبان طبیعی (NLP)</span>
                 </li>
                 <li>
                   <span class="feature-check" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   </span>
-                  <span>اتصال مدل‌های هوشمند به وب‌اپلیکیشن‌ها با API سریع و مقیاس‌پذیر</span>
+                  <span data-i18n="services.s3.f3">اتصال مدل‌های هوشمند به وب‌اپلیکیشن‌ها با API سریع و مقیاس‌پذیر</span>
                 </li>
               </ul>
 
               <div class="service-card-footer">
                 <a href="#contact" class="service-card-cta" data-magnetic data-cursor="link">
-                  <span>درخواست مشاوره و پروژه AI</span>
+                  <span data-i18n="services.s3.cta">درخواست مشاوره و پروژه AI</span>
                 </a>
               </div>
             </article>
@@ -793,11 +749,11 @@
                   </div>
 
                   <div class="service-card-header">
-                    <span class="service-card-tag">تمام‌وقت / پاره‌وقت</span>
-                    <h3 class="service-card-title">کار شرکتی</h3>
+                    <span class="service-card-tag" data-i18n="services.c1.tag">تمام‌وقت / پاره‌وقت</span>
+                    <h3 class="service-card-title" data-i18n="services.c1.title">کار شرکتی</h3>
                   </div>
 
-                  <p class="service-card-desc">
+                  <p class="service-card-desc" data-i18n="services.c1.desc">
                     اگه به یه نفر توی تیمت نیاز داری که هم حضوری، هم ریموت و پاره‌وقت بتونه کار کنه، بسته به شرایطت، می‌تونیم همکاری درست و حسابی بچینیم.
                   </p>
 
@@ -806,25 +762,25 @@
                       <span class="feature-check" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </span>
-                      <span>همکاری حضوری، دورکاری یا ترکیبی</span>
+                      <span data-i18n="services.c1.f1">همکاری حضوری، دورکاری یا ترکیبی</span>
                     </li>
                     <li>
                       <span class="feature-check" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </span>
-                      <span>تمام‌وقت یا پاره‌وقت، بسته به نیاز تیم</span>
+                      <span data-i18n="services.c1.f2">تمام‌وقت یا پاره‌وقت، بسته به نیاز تیم</span>
                     </li>
                     <li>
                       <span class="feature-check" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </span>
-                      <span>ادغام سریع در فرایندها و ابزارهای تیم شما</span>
+                      <span data-i18n="services.c1.f3">ادغام سریع در فرایندها و ابزارهای تیم شما</span>
                     </li>
                   </ul>
 
                   <div class="service-card-footer">
                     <a href="#contact" class="service-card-cta" data-magnetic data-cursor="link">
-                      <span>ارتباط با من</span>
+                      <span data-i18n="services.c1.cta">ارتباط با من</span>
                     </a>
                   </div>
                 </article>
@@ -842,11 +798,11 @@
                   </div>
 
                   <div class="service-card-header">
-                    <span class="service-card-tag">پروژه‌محور</span>
-                    <h3 class="service-card-title">کار پروژه‌ای</h3>
+                    <span class="service-card-tag" data-i18n="services.c2.tag">پروژه‌محور</span>
+                    <h3 class="service-card-title" data-i18n="services.c2.title">کار پروژه‌ای</h3>
                   </div>
 
-                  <p class="service-card-desc">
+                  <p class="service-card-desc" data-i18n="services.c2.desc">
                     نیازی به همکاری بلندمدت نداری؟ مشکلی نیست. پروژه‌ات رو برام توضیح بده و از نقطه صفر تا تحویل نهایی همراهت می‌ام؛ اپ، داشبورد یا هر چیز دیگه‌ای.
                   </p>
 
@@ -855,25 +811,25 @@
                       <span class="feature-check" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </span>
-                      <span>تعریف دقیق دامنه، زمان‌بندی و تحویل نهایی</span>
+                      <span data-i18n="services.c2.f1">تعریف دقیق دامنه، زمان‌بندی و تحویل نهایی</span>
                     </li>
                     <li>
                       <span class="feature-check" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </span>
-                      <span>تحویل صفر تا صد اپ، داشبورد یا وب‌سایت</span>
+                      <span data-i18n="services.c2.f2">تحویل صفر تا صد اپ، داشبورد یا وب‌سایت</span>
                     </li>
                     <li>
                       <span class="feature-check" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </span>
-                      <span>ارتباط مستمر و شفاف تا پایان پروژه</span>
+                      <span data-i18n="services.c2.f3">ارتباط مستمر و شفاف تا پایان پروژه</span>
                     </li>
                   </ul>
 
                   <div class="service-card-footer">
                     <a href="#contact" class="service-card-cta" data-magnetic data-cursor="link">
-                      <span>ارتباط با من</span>
+                      <span data-i18n="services.c2.cta">ارتباط با من</span>
                     </a>
                   </div>
                 </article>
@@ -893,11 +849,11 @@
                   </div>
 
                   <div class="service-card-header">
-                    <span class="service-card-tag">تیم خلاق</span>
-                    <h3 class="service-card-title">پیوستن به تیم</h3>
+                    <span class="service-card-tag" data-i18n="services.c3.tag">تیم خلاق</span>
+                    <h3 class="service-card-title" data-i18n="services.c3.title">پیوستن به تیم</h3>
                   </div>
 
-                  <p class="service-card-desc">
+                  <p class="service-card-desc" data-i18n="services.c3.desc">
                     ایده یه تیم خلاق و پر از چالش‌های جذاب رو داری؟ رزومه‌ات رو بفرست، شاید جای درستی برای تو باز باشه و کنار هم چیزهای خوب بسازیم.
                   </p>
 
@@ -906,25 +862,25 @@
                       <span class="feature-check" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </span>
-                      <span>فرصت همکاری در رول‌های فرانت‌اند و بک‌اند</span>
+                      <span data-i18n="services.c3.f1">فرصت همکاری در رول‌های فرانت‌اند و بک‌اند</span>
                     </li>
                     <li>
                       <span class="feature-check" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </span>
-                      <span>پروژه‌های واقعی و پر از چالش‌های جذاب</span>
+                      <span data-i18n="services.c3.f2">پروژه‌های واقعی و پر از چالش‌های جذاب</span>
                     </li>
                     <li>
                       <span class="feature-check" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                       </span>
-                      <span>رشد و یادگیری در کنار یک تیم حرفه‌ای</span>
+                      <span data-i18n="services.c3.f3">رشد و یادگیری در کنار یک تیم حرفه‌ای</span>
                     </li>
                   </ul>
 
                   <div class="service-card-footer">
                     <a href="#contact" class="service-card-cta" data-magnetic data-cursor="link">
-                      <span>ارسال رزومه</span>
+                      <span data-i18n="services.c3.cta">ارسال رزومه</span>
                     </a>
                   </div>
                 </article>
@@ -940,21 +896,21 @@
     </section>
 
     <!-- 03: SKILLS SECTION (Frameless Left-to-Right Marquee of Authentic Tech Logos) -->
-    <section id="skills" class="skills-section" data-theme="dark" aria-label="مهارت‌های فنی">
+    <section id="skills" class="skills-section" data-theme="dark" aria-label="مهارت‌های فنی" data-i18n-attr="aria-label:skills.aria">
       <div class="skills-container">
         <header class="skills-header">
           <div class="skills-title-stack">
             <span class="skills-bg-title" aria-hidden="true">SKILLS</span>
-            <h2 class="skills-title">مهارت‌های <span class="skills-title-muted">فنی</span></h2>
+            <h2 class="skills-title" data-i18n-html="skills.titleHtml">مهارت‌های <span class="skills-title-muted">فنی</span></h2>
           </div>
-          <p class="skills-subtitle">
+          <p class="skills-subtitle" data-i18n="skills.subtitle">
             ابزارها و فناوری‌هایی که برای طراحی رابط کاربری، توسعه بک‌اند و پیاده‌سازی مدل‌های هوشمند به‌کار می‌برم.
           </p>
         </header>
       </div>
 
       <!-- Full-Bleed Left-to-Right Marquee (No Cards) -->
-      <div class="skills-marquee-viewport" aria-label="گردش پیوسته لوگوهای مهارت‌های فنی">
+      <div class="skills-marquee-viewport" aria-label="گردش پیوسته لوگوهای مهارت‌های فنی" data-i18n-attr="aria-label:skills.marqueeAria">
         <div class="skills-marquee-track">
 
           <!-- Group 1 (Primary Set — 17 Distinct Authentic Logos) -->
@@ -1210,15 +1166,15 @@
     </section>
 
     <!-- 03.5: PROFESSIONAL EXPERIENCE SECTION (Placed between Skills and About Me) -->
-    <section id="experience" class="transition-section" data-theme="dark" aria-label="تجربیات حرفه‌ای">
+    <section id="experience" class="transition-section" data-theme="dark" aria-label="تجربیات حرفه‌ای" data-i18n-attr="aria-label:exp.aria">
       <div class="experience-container">
 
         <header class="experience-header transition-reveal">
           <div class="experience-title-stack">
             <span class="experience-bg-title" aria-hidden="true">EXPERIENCE</span>
-            <h2 class="experience-headline">تجربیات <span class="experience-headline-muted">حرفه‌ای</span></h2>
+            <h2 class="experience-headline" data-i18n-html="exp.titleHtml">تجربیات <span class="experience-headline-muted">حرفه‌ای</span></h2>
           </div>
-          <p class="experience-lede">
+          <p class="experience-lede" data-i18n="exp.lede">
             اینجا می‌تونی سوابق کاری من رو توی پروژه‌های وب و هوش مصنوعی ببینی.
           </p>
         </header>
@@ -1247,11 +1203,11 @@
           <article class="experience-item is-odd is-active">
             <div class="experience-content">
               <div class="experience-step-head">
-                <span class="experience-index">۰۱</span>
-                <h3 class="experience-role">طراح و توسعه‌دهنده وب‌سایت — Mehr Studio</h3>
+                <span class="experience-index" data-i18n="exp.e1.idx">۰۱</span>
+                <h3 class="experience-role" data-i18n="exp.e1.role">طراح و توسعه‌دهنده وب‌سایت — Mehr Studio</h3>
               </div>
-              <p class="experience-meta">همکاری پروژه‌ای | تیر ۱۴۰۵ - مرداد ۱۴۰۵</p>
-              <p class="experience-summary">
+              <p class="experience-meta" data-i18n="exp.e1.meta">همکاری پروژه‌ای | تیر ۱۴۰۵ - مرداد ۱۴۰۵</p>
+              <p class="experience-summary" data-i18n="exp.e1.summary">
                 طراحی وب‌سایت‌های معرفی برند و پورتفولیوهای تعاملی و پیاده‌سازی رابط کاربری مینیمال و واکنش‌گرا با GSAP در ۳ پروژه که به بهبود ۷۰٪ نرخ کلیک دکمه‌های تماس (CTA) منجر شد.
               </p>
               <div class="experience-tags">
@@ -1272,11 +1228,7 @@
 
             <div class="experience-icon-col" aria-hidden="true">
               <div class="experience-icon-box">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                  <polyline points="2 17 12 22 22 17"></polyline>
-                  <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
+                <img src="/images/brands/mehr-studio.jpg" alt="" class="experience-brand-logo" width="72" height="72" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
@@ -1285,11 +1237,11 @@
           <article class="experience-item is-even">
             <div class="experience-content">
               <div class="experience-step-head">
-                <span class="experience-index">۰۲</span>
-                <h3 class="experience-role">توسعه‌دهنده ماشین لرنینگ — Valence Academy</h3>
+                <span class="experience-index" data-i18n="exp.e2.idx">۰۲</span>
+                <h3 class="experience-role" data-i18n="exp.e2.role">توسعه‌دهنده ماشین لرنینگ — Valence Academy</h3>
               </div>
-              <p class="experience-meta">همکاری شرکتی | خرداد ۱۴۰۵ - مهر ۱۴۰۵</p>
-              <p class="experience-summary">
+              <p class="experience-meta" data-i18n="exp.e2.meta">همکاری شرکتی | خرداد ۱۴۰۵ - مهر ۱۴۰۵</p>
+              <p class="experience-summary" data-i18n="exp.e2.summary">
                 پیش‌پردازش داده و مهندسی ویژگی با Python، NumPy و Pandas، آموزش مدل‌های Scikit-learn و توسعه شبکه‌های عصبی چندخروجی متصل به API با پردازش بیش از ۵٬۰۰۰ پیش‌بینی در روز.
               </p>
               <div class="experience-tags">
@@ -1308,11 +1260,8 @@
             </div>
 
             <div class="experience-icon-col" aria-hidden="true">
-              <div class="experience-icon-box">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="7" y="7" width="10" height="10" rx="2"></rect>
-                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path>
-                </svg>
+              <div class="experience-icon-box experience-icon-box--valence">
+                <img src="/images/brands/valence-academy.png" alt="" class="experience-brand-logo experience-brand-logo--contain" width="72" height="72" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
@@ -1321,11 +1270,11 @@
           <article class="experience-item is-odd">
             <div class="experience-content">
               <div class="experience-step-head">
-                <span class="experience-index">۰۳</span>
-                <h3 class="experience-role">طراح و توسعه‌دهنده فروشگاه اینترنتی — ModStyle</h3>
+                <span class="experience-index" data-i18n="exp.e3.idx">۰۳</span>
+                <h3 class="experience-role" data-i18n="exp.e3.role">طراح و توسعه‌دهنده فروشگاه اینترنتی — ModStyle</h3>
               </div>
-              <p class="experience-meta">همکاری فریلنس | اردیبهشت ۱۴۰۴ - خرداد ۱۴۰۴</p>
-              <p class="experience-summary">
+              <p class="experience-meta" data-i18n="exp.e3.meta">همکاری فریلنس | اردیبهشت ۱۴۰۴ - خرداد ۱۴۰۴</p>
+              <p class="experience-summary" data-i18n="exp.e3.summary">
                 طراحی معماری فروشگاه آنلاین پوشاک و صفحات پویای کاتالوگ، طراحی مسیر مشتریان (User Journey) و تجربه خرید سریع و واکنش‌گرا همراه با بهینه‌سازی ساختار سئو.
               </p>
               <div class="experience-tags">
@@ -1346,11 +1295,7 @@
 
             <div class="experience-icon-col" aria-hidden="true">
               <div class="experience-icon-box">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                  <line x1="3" y1="6" x2="21" y2="6"></line>
-                  <path d="M16 10a4 4 0 0 1-8 0"></path>
-                </svg>
+                <img src="/images/brands/modstyle.jpg" alt="" class="experience-brand-logo" width="72" height="72" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
@@ -1359,11 +1304,11 @@
           <article class="experience-item is-even">
             <div class="experience-content">
               <div class="experience-step-head">
-                <span class="experience-index">۰۴</span>
-                <h3 class="experience-role">توسعه‌دهنده بک‌اند — Parsian Tech</h3>
+                <span class="experience-index" data-i18n="exp.e4.idx">۰۴</span>
+                <h3 class="experience-role" data-i18n="exp.e4.role">توسعه‌دهنده بک‌اند — Parsian Tech</h3>
               </div>
-              <p class="experience-meta">همکاری شرکتی | شهریور ۱۴۰۳ - بهمن ۱۴۰۳</p>
-              <p class="experience-summary">
+              <p class="experience-meta" data-i18n="exp.e4.meta">همکاری شرکتی | شهریور ۱۴۰۳ - بهمن ۱۴۰۳</p>
+              <p class="experience-summary" data-i18n="exp.e4.summary">
                 طراحی سرویس‌های بک‌اند و RESTful API با Python، Django و DRF، بهینه‌سازی معماری برای بیش از ۱٬۵۰۰ کاربر همزمان و پیاده‌سازی احراز هویت امن و مدیریت سطح دسترسی.
               </p>
               <div class="experience-tags">
@@ -1383,12 +1328,7 @@
 
             <div class="experience-icon-col" aria-hidden="true">
               <div class="experience-icon-box">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="7" rx="2"></rect>
-                  <rect x="2" y="14" width="20" height="7" rx="2"></rect>
-                  <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
-                  <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
-                </svg>
+                <img src="/images/brands/parsian-tech.svg?v=2" alt="" class="experience-brand-logo" width="72" height="72" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
@@ -1397,11 +1337,11 @@
           <article class="experience-item is-odd">
             <div class="experience-content">
               <div class="experience-step-head">
-                <span class="experience-index">۰۵</span>
-                <h3 class="experience-role">توسعه‌دهنده وردپرس و المنتور — Roastory</h3>
+                <span class="experience-index" data-i18n="exp.e5.idx">۰۵</span>
+                <h3 class="experience-role" data-i18n="exp.e5.role">توسعه‌دهنده وردپرس و المنتور — Roastory</h3>
               </div>
-              <p class="experience-meta">همکاری فریلنس | اردیبهشت ۱۴۰۳ - تیر ۱۴۰۳</p>
-              <p class="experience-summary">
+              <p class="experience-meta" data-i18n="exp.e5.meta">همکاری فریلنس | اردیبهشت ۱۴۰۳ - تیر ۱۴۰۳</p>
+              <p class="experience-summary" data-i18n="exp.e5.summary">
                 راه‌اندازی و سفارشی‌سازی وب‌سایت فروشگاهی و معرفی برند با WordPress و Elementor، بهینه‌سازی سرعت و سئو فنی (Technical SEO) همراه با پشتیبانی فنی مستمر پس از تحویل.
               </p>
               <div class="experience-tags">
@@ -1422,10 +1362,7 @@
 
             <div class="experience-icon-col" aria-hidden="true">
               <div class="experience-icon-box">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
+                <img src="/images/brands/roastory.svg" alt="" class="experience-brand-logo" width="72" height="72" loading="lazy" decoding="async" />
               </div>
             </div>
           </article>
@@ -1436,10 +1373,10 @@
     </section>
 
     <!-- 03.5: EDITORIAL BRIDGE SECTION (Between Experience and About Me — Matching .brands-projects-bridge) -->
-    <section class="brands-projects-bridge experience-about-bridge" data-theme="dark" aria-label="گذر به درباره من">
+    <section class="brands-projects-bridge experience-about-bridge" data-theme="dark" aria-label="گذر به درباره من" data-i18n-attr="aria-label:bridge3.aria">
       <div class="bridge-container">
-        <h2 class="bridge-headline">اما پشتِ همه‌ی این پروژه‌ها، <span class="bridge-headline-muted" dir="ltr">AMIN</span> واقعاً کیه؟</h2>
-        <p class="bridge-copy">
+        <h2 class="bridge-headline" data-i18n-html="bridge3.headlineHtml">اما پشتِ همه‌ی این پروژه‌ها، <span class="bridge-headline-muted" dir="ltr">AMIN</span> واقعاً کیه؟</h2>
+        <p class="bridge-copy" data-i18n-html="bridge3.copyHtml">
           هر کدوم از این تجربه‌ها نتیجه‌ی کنجکاوی، نظم و وسواسِ من برای ساختن <span class="bridge-copy-highlight">محصولاتِ ماندگار</span> بوده.
           <span class="bridge-copy-hook">حالا بذار کمی نزدیک‌تر با مسیر و نگاه من آشنا بشی.</span>
         </p>
@@ -1447,14 +1384,15 @@
     </section>
 
     <!-- 04: ABOUT ME SECTION — Dark Editorial Layout with Background Portrait & Left-Side Shadow -->
-    <section id="about" class="about-mockup-section" data-theme="dark" aria-label="درباره من">
+    <section id="about" class="about-mockup-section" data-theme="dark" aria-label="درباره من" data-i18n-attr="aria-label:about.aria">
       <!-- Background Portrait integrated into the right half of #about -->
       <div class="about-bg-portrait-wrap" aria-hidden="true">
         <picture style="display: contents;">
-          <source srcset="/images/about-dark-editorial-portrait.webp?v=3" type="image/webp" />
+          <source srcset="/images/about-dark-editorial-portrait.webp?v=11" type="image/webp" />
           <img
-            src="/images/about-dark-editorial-portrait.jpg?v=3"
+            src="/images/about-dark-editorial-portrait.jpg?v=11"
             alt="امین اسماعیل‌زاده — مهندس نرم‌افزار و طراح تجربه کاربری"
+            data-i18n-attr="alt:about.portraitAlt"
             class="about-bg-portrait-img"
             width="864"
             height="1152"
@@ -1463,6 +1401,17 @@
           />
         </picture>
         <div class="about-bg-portrait-shadow"></div>
+        <!-- Fine-pen calligraphic handwritten Amin EZ signature beside the portrait -->
+        <div class="about-portrait-signature" aria-hidden="true">
+          <span class="about-portrait-signature-row">
+            <span class="about-portrait-signature-text">Amin</span>
+            <span class="about-portrait-signature-ez">EZ</span>
+          </span>
+          <svg class="about-portrait-signature-flourish" viewBox="0 0 260 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 22 C74 11, 168 9, 238 6" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.82" />
+            <circle cx="249" cy="5.5" r="2.3" stroke="currentColor" stroke-width="1.15" opacity="0.86" />
+          </svg>
+        </div>
       </div>
 
       <div class="about-editorial-container">
@@ -1474,37 +1423,19 @@
           <!-- Left Column (RTL Col 2): Minimalist Editorial Bio + CV Download -->
           <div class="about-editorial-info">
             <header class="about-editorial-header">
-              <h2 class="about-editorial-title">درباره <span class="about-editorial-title-muted">من</span></h2>
+              <h2 class="about-editorial-title" data-i18n-html="about.titleHtml">درباره <span class="about-editorial-title-muted">من</span></h2>
+              <span class="about-editorial-sublabel" dir="ltr">About Amin</span>
               <span class="about-editorial-rule" aria-hidden="true"></span>
             </header>
 
             <div class="about-hero-bio">
               <div class="about-bio-text-wrap" id="aboutBioTextWrap">
-                <p style="margin: 0; line-height: 1.95;">
-                  من امین اسماعیل‌زاده‌ام، متولد سال ۱۳۸۵ شمسی، و به تکنولوژی‌های روز، برنامه‌نویسی و ساخت محصولات دیجیتال علاقه دارم. توسعه وب برای من چیزی فراتر از نوشتن کد و ساختن صفحات اینترنتیه؛ برام مهمه هر پروژه هدف مشخصی داشته باشه و بتونه نیاز واقعی کاربران یا کسب‌وکارها رو برطرف کنه.
+                <p style="margin: 0; line-height: 1.95;" data-i18n="about.p1">
+                  من محمدامین اسماعیل‌زاده‌ام و از سال ۱۴۰۳ به صورت حرفه ای فعالیت خودم رو در زمینه طراحی سایت ، برنامه نویسی و هوش مصنوعی شروع کردم. برام مهمه هر پروژه هدف مشخصی داشته باشه و بتونه نیاز واقعی کاربران یا کسب‌وکارها رو برطرف کنه.
                 </p>
-                <p style="margin: 0; line-height: 1.95;">
-                  تمرکز اصلی من طراحی و ساخت وب‌سایت‌های اختصاصی و کاربردیه؛ جایی که طراحی رابط کاربری (UI/UX)، انیمیشن‌های روان و کدنویسی فرانت‌اند در کنار بک‌اندِ امن با Python و Django قرار می‌گیرن. برام مهمه یک وب‌سایت نه‌تنها چشم‌نواز و سریع باشه، بلکه پشت صحنه هم معماری مرتب و قابل اعتمادی داشته باشه.
-                </p>
-                <p style="margin: 0; line-height: 1.95;">
-                  در پروژه‌هام تلاش می‌کنم راهکارهایی کاربردی و متناسب با نیاز هر کسب‌وکار بسازم؛ از وب‌سایت‌های معرفی برند و فروشگاه‌های اینترنتی گرفته تا اپلیکیشن‌های تحت وب که فرایندها رو ساده‌تر می‌کنن و به ارائه بهتر خدمات کمک می‌کنن. برام مهمه محصول نهایی فقط از نظر فنی درست کار نکنه، بلکه تجربه استفاده از اون هم ساده، روان و قابل اعتماد باشه.
-                </p>
-                <p style="margin: 0; line-height: 1.95;">
-                  در کنار توسعه وب، هوش مصنوعی (AI)، یادگیری ماشین (Machine Learning) و یادگیری عمیق (Deep Learning) رو هم دنبال می‌کنم. این حوزه‌ها برام فرصتی هستن تا با روش‌های تازه تحلیل داده‌ها، شناسایی الگوها و ساخت راهکارهای هوشمند آشنا بشم و دانشم رو در زمینه‌های مختلف برنامه‌نویسی گسترش بدم.
-                </p>
-                <p style="margin: 0; line-height: 1.95;">
+                <p style="margin: 0; line-height: 1.95;" data-i18n="about.p2">
                   خارج از دنیای برنامه‌نویسی، ورزش و کتاب‌خوندن بخش مهمی از زندگی منن. یادگیری مداوم، نظم و استمرار از اصولی هستن که سعی می‌کنم در زندگی و کارم حفظشون کنم؛ چون باور دارم ساختن مهارت‌های واقعی و رسیدن به نتیجه‌های خوب، به تلاش پیوسته و بهتر شدن در طول زمان نیاز داره.
                 </p>
-                <div class="about-bio-fade" aria-hidden="true"></div>
-              </div>
-
-              <div class="about-read-more-wrap">
-                <button type="button" class="about-read-more-btn" id="aboutReadMoreBtn" aria-expanded="false" aria-controls="aboutBioTextWrap" data-cursor="hover">
-                  <span class="about-read-more-text">بیشتر بخون</span>
-                  <svg class="about-read-more-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </button>
               </div>
             </div>
 
@@ -1517,7 +1448,7 @@
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-                <span>دانلود رزومه CV</span>
+                <span data-i18n="about.downloadCv">دانلود رزومه CV</span>
               </a>
             </div>
           </div>
@@ -1527,60 +1458,60 @@
     </section>
 
     <!-- 04.5: DECISION COMPARISON SECTION (Between About and Contact — Same background as .projects-services-bridge) -->
-    <section class="about-choice-section" data-theme="dark" aria-label="تصمیم نهایی و مقایسه همکاری">
+    <section class="about-choice-section" data-theme="dark" aria-label="تصمیم نهایی و مقایسه همکاری" data-i18n-attr="aria-label:choice.aria">
       <div class="choice-container">
         <header class="choice-header">
-          <h2 class="choice-title">حالا انتخاب با توئه...</h2>
+          <h2 class="choice-title" data-i18n="choice.title">حالا انتخاب با توئه...</h2>
         </header>
 
         <div class="choice-grid">
           <!-- Right Card: Without Strategy / Alone -->
           <article class="choice-card choice-card-muted">
-            <h3 class="choice-card-title">ادامه مسیر به تنهایی</h3>
+            <h3 class="choice-card-title" data-i18n="choice.aloneTitle">ادامه مسیر به تنهایی</h3>
             <ul class="choice-list">
               <li>
                 <span class="choice-icon choice-icon-x" aria-hidden="true">✕</span>
-                <span>صرف زمان و هزینه روی طراحی‌های تکراری و غیراصولی</span>
+                <span data-i18n="choice.alone1">صرف زمان و هزینه روی طراحی‌های تکراری و غیراصولی</span>
               </li>
               <li>
                 <span class="choice-icon choice-icon-x" aria-hidden="true">✕</span>
-                <span>سرعت پایین، کدنویسی نامنظم و افت جایگاه در گوگل</span>
+                <span data-i18n="choice.alone2">سرعت پایین، کدنویسی نامنظم و افت جایگاه در گوگل</span>
               </li>
               <li>
                 <span class="choice-icon choice-icon-x" aria-hidden="true">✕</span>
-                <span>نبود معماری مقیاس‌پذیر برای رشد آینده کسب‌وکار</span>
+                <span data-i18n="choice.alone3">نبود معماری مقیاس‌پذیر برای رشد آینده کسب‌وکار</span>
               </li>
               <li>
                 <span class="choice-icon choice-icon-x" aria-hidden="true">✕</span>
-                <span>تجربه کاربری ضعیف و از دست رفتن اعتماد مخاطبان</span>
+                <span data-i18n="choice.alone4">تجربه کاربری ضعیف و از دست رفتن اعتماد مخاطبان</span>
               </li>
             </ul>
           </article>
 
           <!-- Center Divider Badge -->
           <div class="choice-or-wrap" aria-hidden="true">
-            <span class="choice-or-badge">یا</span>
+            <span class="choice-or-badge" data-i18n="choice.or">یا</span>
           </div>
 
           <!-- Left Card: Collaborating with AMIN EZ (Distinct Emerald-Glass Design) -->
           <article class="choice-card choice-card-featured">
-            <h3 class="choice-card-title">ادامه مسیر با AMIN</h3>
+            <h3 class="choice-card-title" data-i18n="choice.aminTitle">ادامه مسیر با AMIN</h3>
             <ul class="choice-list">
               <li>
                 <span class="choice-icon choice-icon-check" aria-hidden="true">✓</span>
-                <span>طراحی اختصاصی UI/UX دقیقاً متناسب با هویت برند شما</span>
+                <span data-i18n="choice.amin1">طراحی اختصاصی UI/UX دقیقاً متناسب با هویت برند شما</span>
               </li>
               <li>
                 <span class="choice-icon choice-icon-check" aria-hidden="true">✓</span>
-                <span>افزایشِ بهره‌وریِ کسب‌وکار با کمک مدل‌های هوشمند یادگیری ماشین و AI</span>
+                <span data-i18n="choice.amin2">افزایشِ بهره‌وریِ کسب‌وکار با کمک مدل‌های هوشمند یادگیری ماشین و AI</span>
               </li>
               <li>
                 <span class="choice-icon choice-icon-check" aria-hidden="true">✓</span>
-                <span>زیرساخت امن، مقیاس‌پذیر و آماده توسعه در مراحل بعدی</span>
+                <span data-i18n="choice.amin3">زیرساخت امن، مقیاس‌پذیر و آماده توسعه در مراحل بعدی</span>
               </li>
               <li>
                 <span class="choice-icon choice-icon-check" aria-hidden="true">✓</span>
-                <span>تحویل منظم، شفافیت کامل و پشتیبانی فنی مستمر</span>
+                <span data-i18n="choice.amin4">تحویل منظم، شفافیت کامل و پشتیبانی فنی مستمر</span>
               </li>
             </ul>
           </article>
@@ -1588,7 +1519,7 @@
 
         <div class="choice-cta-wrap">
           <a href="#contact" class="choice-cta-btn" data-cursor="link">
-            <span>میخوام با هم همکاری کنیم!</span>
+            <span data-i18n="choice.cta">میخوام با هم همکاری کنیم!</span>
           </a>
         </div>
       </div>
@@ -1603,20 +1534,17 @@
         <div class="contact-header-wrap">
           <div class="contact-title-stack">
             <span class="contact-bg-watermark" aria-hidden="true">CONTACT</span>
-            <h2 class="contact-title">
-              بیا با هم <span class="contact-title-gray">صحبت</span> کنیم
+            <h2 class="contact-title contact-title--compact" data-i18n-html="contact.titleHtml">
+              اگه پروژه‌ای تو ذهنته یا سوالی برات پیش اومده <span class="contact-title-gray">خوشحال می‌شم بشنوم</span>
             </h2>
           </div>
-          <p class="contact-lede">
-            اگه پروژه‌ای تو ذهنته یا سوالی برات پیش اومده، خوشحال می‌شم بشنوم.
-          </p>
         </div>
 
         <div class="contact-split-grid">
           <!-- Right Column (RTL Start): Interactive Contact Form -->
           <div class="contact-form-container">
             <div class="contact-form-title">
-              <span>ارسال پیام و شروع همکاری</span>
+              <span data-i18n="contact.formTitle">ارسال پیام و شروع همکاری</span>
             </div>
 
             <div id="contactFormStatus" class="contact-form-feedback" role="alert" aria-live="polite"></div>
@@ -1624,53 +1552,53 @@
             <form id="contactForm" novalidate>
               <!-- Invisible anti-bot honeypot field -->
               <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;">
-                <label for="cf-website">وب‌سایت</label>
+                <label for="cf-website" data-i18n="contact.honeypotLabel">وب‌سایت</label>
                 <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off" />
               </div>
               <div class="contact-form-grid">
                 <div class="contact-field-group">
-                  <label for="cf-name" class="contact-field-label">نام و نام‌خانوادگی <span class="contact-required">*</span></label>
+                  <label for="cf-name" class="contact-field-label"><span data-i18n="contact.nameLabel">نام و نام‌خانوادگی</span> <span class="contact-required">*</span></label>
                   <input type="text" id="cf-name" name="name" class="contact-input" placeholder="مثلاً: علی رضایی"
-                    required autocomplete="name" spellcheck="false" autocorrect="off" autocapitalize="off" />
+                    data-i18n-attr="placeholder:contact.namePlaceholder" required autocomplete="name" spellcheck="false" autocorrect="off" autocapitalize="off" />
                 </div>
                 <div class="contact-field-group">
-                  <label for="cf-phone" class="contact-field-label">شماره تماس <span class="contact-required">*</span></label>
+                  <label for="cf-phone" class="contact-field-label"><span data-i18n="contact.phoneLabel">شماره تماس</span> <span class="contact-required">*</span></label>
                   <input type="tel" id="cf-phone" name="phone" class="contact-input" placeholder="09123456789"
-                    required dir="ltr" inputmode="tel" autocomplete="tel" spellcheck="false" autocorrect="off" autocapitalize="off" />
+                    data-i18n-attr="placeholder:contact.phonePlaceholder" required dir="ltr" inputmode="tel" autocomplete="tel" spellcheck="false" autocorrect="off" autocapitalize="off" />
                 </div>
               </div>
 
               <div class="contact-form-grid">
                 <div class="contact-field-group">
-                  <label for="cf-email" class="contact-field-label">آدرس ایمیل <span class="contact-optional">(اختیاری)</span></label>
+                  <label for="cf-email" class="contact-field-label"><span data-i18n="contact.emailLabel">آدرس ایمیل</span> <span class="contact-optional" data-i18n="contact.optional">(اختیاری)</span></label>
                   <input type="email" id="cf-email" name="email" class="contact-input" placeholder="name@example.com"
-                    dir="ltr" autocomplete="email" spellcheck="false" autocorrect="off" autocapitalize="off" />
+                    data-i18n-attr="placeholder:contact.emailPlaceholder" dir="ltr" autocomplete="email" spellcheck="false" autocorrect="off" autocapitalize="off" />
                 </div>
                 <div class="contact-field-group">
-                  <label for="cf-subject" class="contact-field-label">موضوع یا نوع همکاری</label>
+                  <label for="cf-subject" class="contact-field-label" data-i18n="contact.subjectLabel">موضوع یا نوع همکاری</label>
                   <input type="text" id="cf-subject" name="subject" class="contact-input"
-                    placeholder="مثلاً: طراحی وب‌سایت یا توسعه بک‌اند" spellcheck="false" autocorrect="off" autocapitalize="off" />
+                    placeholder="مثلاً: طراحی وب‌سایت یا توسعه بک‌اند" data-i18n-attr="placeholder:contact.subjectPlaceholder" spellcheck="false" autocorrect="off" autocapitalize="off" />
                 </div>
               </div>
 
               <div class="contact-field-group">
-                <label for="cf-message" class="contact-field-label">متن پیام <span class="contact-required">*</span></label>
+                <label for="cf-message" class="contact-field-label"><span data-i18n="contact.messageLabel">متن پیام</span> <span class="contact-required">*</span></label>
                 <textarea id="cf-message" name="message" class="contact-textarea" rows="4"
-                  placeholder="توضیحات درخواست یا ایده همکاری..." required spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+                  placeholder="توضیحات درخواست یا ایده همکاری..." data-i18n-attr="placeholder:contact.messagePlaceholder" required spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
               </div>
 
               <div class="contact-form-submit-row">
                 <button type="submit" class="contact-submit-btn" data-cursor="link">
-                  <span>ارسال پیام</span>
+                  <span data-i18n="contact.submit">ارسال پیام</span>
                 </button>
               </div>
             </form>
           </div>
 
           <!-- Left Column (RTL End): Direct Channels, Availability & Socials -->
-          <aside class="contact-info-panel" aria-label="اطلاعات تماس مستقیم">
+          <aside class="contact-info-panel" aria-label="اطلاعات تماس مستقیم" data-i18n-attr="aria-label:contact.channelsAria">
             <div class="contact-panel-heading">
-              <h3>راه‌های ارتباط مستقیم</h3>
+              <h3 data-i18n="contact.channelsTitle">راه‌های ارتباط مستقیم</h3>
             </div>
 
             <div class="contact-panel-cards">
@@ -1683,7 +1611,7 @@
                   </svg>
                 </span>
                 <span class="contact-channel-body">
-                  <span class="contact-channel-label">ایمیل مستقیم</span>
+                  <span class="contact-channel-label" data-i18n="contact.directEmailLabel">ایمیل مستقیم</span>
                   <span class="contact-channel-value">amin.esmaeilzadehh@gmail.com</span>
                 </span>
               </a>
@@ -1698,7 +1626,7 @@
                   </svg>
                 </span>
                 <span class="contact-channel-body">
-                  <span class="contact-channel-label">شماره تماس</span>
+                  <span class="contact-channel-label" data-i18n="contact.phoneChannelLabel">شماره تماس</span>
                   <span class="contact-channel-value" dir="ltr">09011312210</span>
                 </span>
               </a>
@@ -1712,18 +1640,18 @@
                   </svg>
                 </span>
                 <span class="contact-channel-body">
-                  <span class="contact-channel-label">موقعیت و نوع همکاری</span>
-                  <span class="contact-channel-value-rtl">گرگان — همکاری ریموت و حضوری</span>
+                  <span class="contact-channel-label" data-i18n="contact.locationChannelLabel">موقعیت و نوع همکاری</span>
+                  <span class="contact-channel-value-rtl" data-i18n="contact.locationChannelVal">گرگان — همکاری ریموت و حضوری</span>
                 </span>
               </div>
             </div>
 
             <div class="contact-panel-social-wrap">
-              <span class="contact-panel-social-label">شبکه‌های اجتماعی</span>
+              <span class="contact-panel-social-label" data-i18n="contact.socialsLabel">شبکه‌های اجتماعی</span>
               <div class="contact-social-row">
                 <a href="https://t.me/AminOmade" target="_blank" rel="noopener noreferrer" class="contact-social-pill"
                   data-cursor="link">
-                  <span>تلگرام</span>
+                  <span data-i18n="social.telegram">تلگرام</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -1732,7 +1660,7 @@
                 </a>
                 <a href="https://github.com/Amin-Ezz" target="_blank" rel="noopener noreferrer" class="contact-social-pill"
                   data-cursor="link">
-                  <span>گیت‌هاب</span>
+                  <span data-i18n="social.github">گیت‌هاب</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path
@@ -1742,7 +1670,7 @@
                 </a>
                 <a href="https://www.linkedin.com/in/amin-esmaeil-zadeh-a99503431" target="_blank" rel="noopener noreferrer"
                   class="contact-social-pill" data-cursor="link">
-                  <span>لینکدین</span>
+                  <span data-i18n="social.linkedin">لینکدین</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
@@ -1760,48 +1688,48 @@
   </main>
 
   <!-- 06: FOOTER SECTION (دسترسی سریع، لوگو و اطلاعات تماس) -->
-  <footer class="portfolio-footer" data-theme="dark" aria-label="پاورقی سایت">
+  <footer class="portfolio-footer" data-theme="dark" aria-label="پاورقی سایت" data-i18n-attr="aria-label:footer.aria">
     <div class="pf-container">
       <div class="pf-grid">
         <!-- Brand & Logo Column -->
         <div class="pf-brand-col">
           <a href="#hero" class="pf-logo-link" data-cursor="link">
-            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" class="pf-logo-img" width="32" height="32" loading="lazy" decoding="async" />
+            <img src="/images/logo-transparent.png" alt="لوگوی AMIN EZ" data-i18n-attr="alt:nav.logoAria" class="pf-logo-img" width="32" height="32" loading="lazy" decoding="async" />
             <span class="pf-brand-name">AMIN <span class="pf-brand-sub">EZ</span></span>
           </a>
-          <p class="pf-brand-bio">
+          <p class="pf-brand-bio" data-i18n="footer.bio">
             امین اسماعیل زاده توسعه دهنده وب و هوش مصنوعی
           </p>
         </div>
 
         <!-- Quick Navigation Links -->
-        <nav class="pf-nav-col" aria-label="دسترسی سریع">
-          <h3 class="pf-col-title">دسترسی سریع</h3>
+        <nav class="pf-nav-col" aria-label="دسترسی سریع" data-i18n-attr="aria-label:footer.quickLinksAria">
+          <h3 class="pf-col-title" data-i18n="footer.quickLinksTitle">دسترسی سریع</h3>
           <ul class="pf-links-list">
-            <li><a href="#projects" class="pf-link" data-cursor="link">پروژه‌های منتخب</a></li>
-            <li><a href="#services" class="pf-link" data-cursor="link">راه‌های همکاری و خدمات</a></li>
-            <li><a href="#skills" class="pf-link" data-cursor="link">مهارت‌های فنی</a></li>
-            <li><a href="#experience" class="pf-link" data-cursor="link">تجربیات حرفه‌ای</a></li>
-            <li><a href="#about" class="pf-link" data-cursor="link">درباره من</a></li>
-            <li><a href="#contact" class="pf-link" data-cursor="link">تماس با من</a></li>
+            <li><a href="#projects" class="pf-link" data-cursor="link" data-i18n="footer.linkProjects">پروژه‌های منتخب</a></li>
+            <li><a href="#services" class="pf-link" data-cursor="link" data-i18n="footer.linkServices">راه‌های همکاری و خدمات</a></li>
+            <li><a href="#skills" class="pf-link" data-cursor="link" data-i18n="footer.linkSkills">مهارت‌های فنی</a></li>
+            <li><a href="#experience" class="pf-link" data-cursor="link" data-i18n="footer.linkExperience">تجربیات حرفه‌ای</a></li>
+            <li><a href="#about" class="pf-link" data-cursor="link" data-i18n="footer.linkAbout">درباره من</a></li>
+            <li><a href="#contact" class="pf-link" data-cursor="link" data-i18n="footer.linkContact">تماس با من</a></li>
           </ul>
         </nav>
 
         <!-- Contact Info Column -->
         <div class="pf-contact-col">
-          <h3 class="pf-col-title">اطلاعات تماس</h3>
+          <h3 class="pf-col-title" data-i18n="footer.contactTitle">اطلاعات تماس</h3>
           <ul class="pf-contact-list">
             <li>
-              <span class="pf-contact-label">ایمیل:</span>
+              <span class="pf-contact-label" data-i18n="footer.emailLabel">ایمیل:</span>
               <a href="mailto:amin.esmaeilzadehh@gmail.com" class="pf-contact-val" dir="ltr" data-cursor="link">amin.esmaeilzadehh@gmail.com</a>
             </li>
             <li>
-              <span class="pf-contact-label">تلفن:</span>
+              <span class="pf-contact-label" data-i18n="footer.phoneLabel">تلفن:</span>
               <a href="tel:09011312210" class="pf-contact-val" dir="ltr" data-cursor="link">09011312210</a>
             </li>
             <li>
-              <span class="pf-contact-label">موقعیت:</span>
-              <span class="pf-contact-val">گرگان، ایران (ریموت و حضوری)</span>
+              <span class="pf-contact-label" data-i18n="footer.locationLabel">موقعیت:</span>
+              <span class="pf-contact-val" data-i18n="footer.locationVal">گرگان، ایران (ریموت و حضوری)</span>
             </li>
           </ul>
         </div>
@@ -1832,7 +1760,7 @@
   </footer>
 
   <!-- Back to Top Button -->
-  <button id="backToTop" class="back-to-top-btn" aria-label="بازگشت به بالای صفحه" data-cursor="link">
+  <button id="backToTop" class="back-to-top-btn" aria-label="بازگشت به بالای صفحه" data-i18n-attr="aria-label:backToTop.aria" data-cursor="link">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
       stroke-linecap="round" stroke-linejoin="round">
       <line x1="12" y1="19" x2="12" y2="5"></line>
